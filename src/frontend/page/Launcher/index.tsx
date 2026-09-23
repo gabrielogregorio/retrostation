@@ -17,13 +17,21 @@ export const Launcher = ({ isLoaded }: { isLoaded: () => void }) => {
     handleGetOs();
   }, []);
 
-  const runnersByFolderAvailableInThisPlatform = useMemo(
-    () =>
-      globalData.runnersByFolder.filter(
-        (runnerFolder) => myPlatform && runnerFolder.runners.find((runner) => runner.platform === myPlatform.platform),
-      ),
-    [myPlatform, globalData],
-  );
+  // O filtro precisa ser por RUNNER, não por pasta: uma pasta com um runner de
+  // Windows e outro de Linux passava inteira, e a tela do jogo acabava
+  // oferecendo o executável do outro sistema, que nunca roda aqui.
+  const runnersByFolderAvailableInThisPlatform = useMemo(() => {
+    if (!myPlatform) {
+      return [];
+    }
+
+    return globalData.runnersByFolder
+      .map((runnerFolder) => ({
+        ...runnerFolder,
+        runners: runnerFolder.runners.filter((runner) => runner.platform === myPlatform.platform),
+      }))
+      .filter((runnerFolder) => runnerFolder.runners.length > 0);
+  }, [myPlatform, globalData]);
 
   const gamesByPlatform = useMemo(() => {
     if (!myPlatform?.platform || runnersByFolderAvailableInThisPlatform.length === 0) {
