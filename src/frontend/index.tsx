@@ -8,6 +8,8 @@ import { App } from './app';
 import { ContextGlobalDataProvider } from './global/contexts/ContextGlobalUtiLDataProvider';
 import { ContextInLoadingProvider } from '@/global/contexts/ContextInLoadingProvider';
 import { ContextPaginationProvider } from '@/global/contexts/ContextPaginationProvider';
+import { ContextInputProvider } from '@/global/contexts/ContextInputProvider';
+import { ContextAmbientProvider } from '@/global/contexts/ContextAmbientProvider';
 
 const root = createRoot(document.getElementById('root') as HTMLElement);
 root.render(
@@ -18,7 +20,11 @@ root.render(
           <ContextUserDataProvider>
             <ContextInLoadingProvider>
               <ContextPaginationProvider>
-                <App />
+                <ContextAmbientProvider>
+                  <ContextInputProvider>
+                    <App />
+                  </ContextInputProvider>
+                </ContextAmbientProvider>
               </ContextPaginationProvider>
             </ContextInLoadingProvider>
           </ContextUserDataProvider>

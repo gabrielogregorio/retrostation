@@ -25,4 +25,3 @@ export const FILE_PATH_GAMES = `${LOCAL_FILES}cache/games.json`;
 
 // =============== GENERICS ===============
 export const DEFAULT_API_PORT = 3333;
-export const PAGE_SIZE_GAMES_LIST = 24;

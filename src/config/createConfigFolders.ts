@@ -9,7 +9,7 @@ import {
   PATH_PLATFORM_ASSETS_FOLDER,
   PATH_CONTENT_RUNNERS_FOLDER,
 } from '@/config/index';
-import { getLocalRunNode } from '@/backend/utils';
+import { getLocalRunNode, getStaticDir } from '@/backend/utils';
 
 function createConfigFolders(folder: string): { needCreate: boolean } {
   const pathResolved = path.join(getLocalRunNode(), folder);
@@ -24,8 +24,7 @@ function createConfigFolders(folder: string): { needCreate: boolean } {
 }
 
 const getResourcePath = (...paths: string[]) => {
-  const basePath = app.isPackaged ? path.join(getLocalRunNode(), 'static') : path.join(__dirname, '../../static');
-  // FIXME: HERE
+  const basePath = app.isPackaged ? path.join(getLocalRunNode(), 'static') : getStaticDir();
 
   return path.join(basePath, ...paths);
 };

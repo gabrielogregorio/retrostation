@@ -3,6 +3,7 @@ import path from 'path';
 import { PATH_GAME_ASSETS_FOLDER, PATH_CONTENT_GAMES_FOLDER } from '@/config/index';
 import { onlyLettersAndNumbers } from '@/scrapper/utilsv2';
 import { RunnersByFolderType } from '@/types/all';
+import { getLocalRunNode } from '@/backend/utils';
 
 const getAllFiles = (dir: string) => {
   let results: string[] = [];
@@ -28,7 +29,7 @@ export const getAllImagesResolved = (): {
   urlRelative: string;
   search: string;
 }[] =>
-  getAllFiles(path.resolve(PATH_GAME_ASSETS_FOLDER))
+  getAllFiles(path.resolve(getLocalRunNode(), PATH_GAME_ASSETS_FOLDER))
     .filter((urlRelative) => {
       const shouldBeIgnore =
         urlRelative.endsWith('.git') ||
@@ -63,7 +64,7 @@ export const loadAllGamesWithPathResolvedAndFolder = ({
   const allGamesResolved: ReturnGame[] = [];
 
   runnersByFolder.forEach((runnerByFolder) => {
-    const folderResolved = path.resolve(PATH_CONTENT_GAMES_FOLDER, runnerByFolder.folder);
+    const folderResolved = path.resolve(getLocalRunNode(), PATH_CONTENT_GAMES_FOLDER, runnerByFolder.folder);
 
     if (!fs.existsSync(folderResolved)) {
       fs.mkdirSync(folderResolved, { recursive: true });

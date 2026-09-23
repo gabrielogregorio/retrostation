@@ -28,6 +28,9 @@ const config: ForgeConfig = {
   plugins: [
     new AutoUnpackNativesPlugin({}),
     new WebpackPlugin({
+      // 3000 costuma estar ocupada por outros projetos em dev
+      port: 3010,
+      loggerPort: 9010,
       mainConfig,
       renderer: {
         config: rendererConfig,
@@ -67,29 +70,41 @@ config.hooks = {
   },
 
   async postPackage() {
-    // console.log('rename retrostation-linux-x64 to out/bin');
-    // await fs.move(path.resolve('./out/retrostation-linux-x64/'), path.resolve('./out/bin/'));
+    const outDir = path.resolve('./out');
+    const winSrc = path.join(outDir, 'retrostation-win32-x64');
+    const linuxSrc = path.join(outDir, 'retrostation-linux-x64');
+    const binDir = path.join(outDir, 'bin');
 
-    console.log('rename retrostation-win32-x64 to out/bin');
-    await fs.move(path.resolve('./out/retrostation-win32-x64/'), path.resolve('./out/bin/'));
+    // empacotar no Linux não pode mais quebrar procurando a pasta do Windows
+    if (fs.existsSync(winSrc)) {
+      console.log('rename retrostation-win32-x64 to out/bin');
+      await fs.move(winSrc, binDir);
+    } else if (fs.existsSync(linuxSrc)) {
+      console.log('rename retrostation-linux-x64 to out/bin');
+      await fs.move(linuxSrc, binDir);
+    } else {
+      console.warn('no packaged folder found (win32-x64 / linux-x64)');
+      return;
+    }
 
     console.log(`copy static to bin`);
-    await fs.copy(path.resolve('./static'), path.resolve('./out/bin/', 'static'));
+    await fs.copy(path.resolve('./static'), path.join(binDir, 'static'));
 
-    console.log('copy retrostation.bat to bin');
-    await fs.copy(path.resolve('./static/initialSetup/retrostation.bat'), path.resolve('./out/retrostation.bat'));
+    console.log('copy retrostation.bat to out');
+    await fs.copy(path.resolve('./static/initialSetup/retrostation.bat'), path.join(outDir, 'retrostation.bat'));
 
-    // console.log('copy retrostation.bat to bin');
-    // await fs.copy(path.resolve('./static/initialSetup/retrostation.sh'), path.resolve('./out/retrostation.sh'));
+    const launcherShPath = path.resolve('./static/initialSetup/retrostation.sh');
+    if (fs.existsSync(launcherShPath)) {
+      console.log('copy retrostation.sh to out');
+      await fs.copy(launcherShPath, path.join(outDir, 'retrostation.sh'));
+    }
 
-    const binPath = path.resolve('./out/bin');
-    const localesPath = path.join(binPath, 'locales');
+    const localesPath = path.join(binDir, 'locales');
 
     if (fs.existsSync(localesPath)) {
       const keep = ['pt-BR.pak'];
       const allLocales = await fs.readdir(localesPath);
 
-      // eslint-disable-next-line no-restricted-syntax
       for (const file of allLocales) {
         if (!keep.includes(file)) {
           await fs.remove(path.join(localesPath, file));
@@ -98,9 +113,15 @@ config.hooks = {
       }
     }
 
-    // move to base
-    console.log('MOVE BUILD TO BASE');
-    await fs.copy(path.resolve('./out'), path.resolve('../'));
+    // o destino final deixa de ser fixo em '../': só copia se for pedido
+    const buildTarget = process.env.RETROSTATION_BUILD_TARGET;
+
+    if (buildTarget) {
+      console.log(`MOVE BUILD TO BASE: ${buildTarget}`);
+      await fs.copy(outDir, buildTarget);
+    } else {
+      console.log(`build kept at: ${outDir}`);
+    }
   },
 };
 

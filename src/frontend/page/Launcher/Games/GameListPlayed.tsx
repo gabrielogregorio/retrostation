@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { ButtonWithSound } from '@/components/organisms/ButtonSound';
 import { Icon } from '@/icons/index';
 import { GamesType } from '@/types/all';
@@ -6,6 +6,8 @@ import { formatDuration } from '@/utils/date/formatHour';
 import { resolveRelativePaths } from '@/utils/resolveRelativePaths';
 import { PATH_API_GAME_ASSETS_FOLDER } from '@/config/index';
 import { useUserData } from '@/global/contexts/ContextUserDataProvider';
+import { useAmbient } from '@/global/contexts/ContextAmbientProvider';
+import { useVirtualList } from '@/hooks/useVirtualList';
 
 type LauncerItemProps = {
   setGameSelected: React.Dispatch<React.SetStateAction<GamesType>>;
@@ -14,10 +16,21 @@ type LauncerItemProps = {
 
 export const GameListPlayed = ({ games, setGameSelected }: LauncerItemProps) => {
   const { userData } = useUserData();
+  const { setAmbientImage } = useAmbient();
+
+  const listRef = useRef<HTMLDivElement>(null);
+  const { startIndex, endIndex, topSpacer, bottomSpacer } = useVirtualList({
+    itemCount: games.length,
+    listRef,
+  });
+
+  const visibleGames = endIndex > startIndex ? games.slice(startIndex, endIndex) : games.slice(0, 12);
 
   return (
-    <div className="grid grid-cols-1 gap-6 flex-col mt-6" key="custom-cards">
-      {games.map((game) => {
+    <div className="mt-6 flex flex-col gap-3" key="custom-cards" ref={listRef}>
+      {topSpacer > 0 ? <div style={{ height: topSpacer }} aria-hidden="true" /> : undefined}
+
+      {visibleGames.map((game) => {
         const isFavorite = game.files.find((file) =>
           userData.favoriteGamePaths.includes(file.gameRelativePathOrFolder),
         );
@@ -26,57 +39,52 @@ export const GameListPlayed = ({ games, setGameSelected }: LauncerItemProps) => 
         );
 
         const pathResolved = game.files?.[0];
+        const gameImage = game.image ? resolveRelativePaths(`${PATH_API_GAME_ASSETS_FOLDER}${game.image}`) : null;
 
         return (
           <ButtonWithSound
             key={`time-game-cards-${game.name}-${pathResolved.gameRelativePathOrFolder}`}
-            onClick={() => {
-              setGameSelected(game);
-            }}
-            className="hover:bg-backgroundButtonHover transition-transform duration-75 select-none rounded-lg relative flex gap-2">
-            {isFavorite && <Icon.Star className="fill-yellow-400 stroke-white/20 absolute right-0" />}
-            <div>
-              {game.image ? (
+            onClick={() => setGameSelected(game)}
+            onFocus={() => setAmbientImage(gameImage)}
+            data-virtual-item="true"
+            className="group flex w-full select-none items-center gap-5 rounded-2xl border border-white/10 bg-white/[0.04] p-3 text-left backdrop-blur-md hover:bg-white/[0.1] focus:scale-[1.01] focus:border-white/70 focus:bg-white/[0.14] focus:shadow-focus">
+            <div className="shrink-0 overflow-hidden rounded-xl">
+              {gameImage ? (
                 <img
-                  src={resolveRelativePaths(`${PATH_API_GAME_ASSETS_FOLDER}${game.image}`)}
-                  width={160}
-                  height={90}
+                  src={gameImage}
+                  width={170}
+                  height={110}
                   draggable={false}
                   alt=""
-                  className="object-cover h-[90px] rounded-lg"
+                  loading="lazy"
+                  className="h-[110px] w-[170px] object-cover brightness-90 transition-all duration-75 group-focus:brightness-110"
                 />
               ) : (
-                <div className="flex items-center justify-center h-[90px] text-size1 select-none w-[160px]">
-                  Sem imagens
+                <div className="flex h-[110px] w-[170px] items-center justify-center bg-gradient-to-br from-deep-600 to-deep-800 text-size1 text-white/40">
+                  Sem imagem
                 </div>
               )}
             </div>
 
-            <div className="flex flex-col justify-between h-full">
-              <h3 className="text-left text-size2 font-bold  capitalize">{game.name}</h3>
-              {playHistoric ? (
-                <div className="flex justify-start items-center gap-2">
-                  <div>
-                    <Icon.Clock />
-                  </div>
+            <div className="flex flex-1 flex-col gap-2">
+              <h3 className="flex items-center gap-2 text-size4 font-semibold capitalize text-white/85 group-focus:text-white">
+                {game.name}
+                {isFavorite ? <Icon.Star className="size-5 fill-yellow-400 stroke-white/20" /> : undefined}
+              </h3>
 
-                  <div>
-                    <h4 className="uppercase text-left">Tempo jogado</h4>
-                    <p className="text-left">
-                      {' '}
-                      {formatDuration(
-                        userData.playHistory.find((playItem) =>
-                          game.files.find((file) => file.gameRelativePathOrFolder === playItem.path),
-                        )?.elapsedSeconds || 0,
-                      )}
-                    </p>
-                  </div>
+              {playHistoric ? (
+                <div className="flex items-center gap-2 text-white/55">
+                  <Icon.Clock />
+                  <span className="text-size1 uppercase tracking-[0.14em]">Tempo jogado</span>
+                  <span className="text-size2 text-white/80">{formatDuration(playHistoric.elapsedSeconds || 0)}</span>
                 </div>
               ) : undefined}
             </div>
           </ButtonWithSound>
         );
       })}
+
+      {bottomSpacer > 0 ? <div style={{ height: bottomSpacer }} aria-hidden="true" /> : undefined}
     </div>
   );
 };

@@ -14,7 +14,7 @@ const Root = ({ children, isOpen, onClose, className = '' }: RootProps) => (
     open={isOpen}
     onClose={onClose}
     className={tailwindMerge(
-      'fixed top-0 left-0 z-50 w-screen h-screen flex items-center justify-center bg-black/80 backdrop-blur-lg transition-all duration-75 animate-fadeIn',
+      'fixed top-0 left-0 z-50 w-screen h-screen flex items-center justify-center overflow-hidden bg-black/75 backdrop-blur-2xl transition-all duration-150',
       className,
     )}>
     {children}
@@ -23,7 +23,10 @@ const Root = ({ children, isOpen, onClose, className = '' }: RootProps) => (
 
 const CustomDialogPanel = ({ children, className, ...rest }: HTMLAttributes<HTMLDivElement>) => (
   <DialogPanel
-    className={tailwindMerge('space-y-4 border backdrop-blur-lg bg-black/20 rounded-lg border-white/20', className)}
+    className={tailwindMerge(
+      'relative border border-white/10 bg-white/[0.05] rounded-3xl backdrop-blur-2xl shadow-hero animate-surfaceIn',
+      className,
+    )}
     {...rest}>
     {children}
   </DialogPanel>

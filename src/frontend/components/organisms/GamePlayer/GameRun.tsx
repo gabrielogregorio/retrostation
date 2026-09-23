@@ -6,6 +6,7 @@ import { GamesType, RunnersByFolderType } from '@/types/all';
 import { formatDuration } from '@/utils/date/formatHour';
 import { PATH_CONTENT_GAMES_FOLDER } from '@/config/index';
 import { useUserData } from '@/global/contexts/ContextUserDataProvider';
+import { useInputAction } from '@/global/contexts/ContextInputProvider';
 
 type Props = {
   runnersByFolderAvailableInThisPlatform: RunnersByFolderType[];
@@ -19,6 +20,8 @@ export const GameRun = ({ file, runnersByFolderAvailableInThisPlatform }: Props)
   const runnersByFolderToThisGame = runnersByFolderAvailableInThisPlatform.filter((runnerByFolder) =>
     file.gameRelativePathOrFolder.includes(`/${runnerByFolder.folder}/`),
   );
+
+  const isFavorite = userData.favoriteGamePaths.includes(file.gameRelativePathOrFolder);
 
   const handleRunCommand = (command: string) => {
     window.electron.runCliCommand({ command, path: file.gameRelativePathOrFolder });
@@ -40,75 +43,67 @@ export const GameRun = ({ file, runnersByFolderAvailableInThisPlatform }: Props)
     handleAddGamePlayed();
   };
 
+  const handleToggleFavorite = () => {
+    updateUserData({
+      ...userData,
+      favoriteGamePaths: isFavorite
+        ? userData.favoriteGamePaths.filter((favorite) => favorite !== file.gameRelativePathOrFolder)
+        : [...userData.favoriteGamePaths, file.gameRelativePathOrFolder],
+    });
+  };
+
+  // □ / F favorita o arquivo enquanto a página do jogo está aberta
+  useInputAction(
+    'favorite',
+    () => {
+      handleToggleFavorite();
+      return true;
+    },
+    [isFavorite, userData],
+  );
+
   const historyWithThisFile = useMemo(
     () => userData.playHistory.find((playItem) => file.gameRelativePathOrFolder === playItem.path),
     [userData],
   );
 
   return (
-    <div className="border-l-4 border-white/20 mt-2 pl-2">
-      <div>
-        <div className="flex justify-start items-center gap-2 mt-2">
-          <ButtonWithSound
-            className='flex gap-2 px-2 pl-0 py-1 items-center justify-center border-b-2 cursor-pointer hover:bg-backgroundButtonHover transition-all duration-75 text-size3 font-semibold border-transparent'
-            onClick={() => {
-              updateUserData({
-                ...userData,
-                favoriteGamePaths: userData.favoriteGamePaths.includes(file.gameRelativePathOrFolder)
-                  ? userData.favoriteGamePaths.filter((favorite) => favorite !== file.gameRelativePathOrFolder)
-                  : [...userData.favoriteGamePaths, file.gameRelativePathOrFolder],
-              });
-            }}>
-            {userData.favoriteGamePaths.includes(file.gameRelativePathOrFolder) ? (
-              <Icon.Star className="fill-yellow-400 stroke-white/20" />
-            ) : (
-              <Icon.Star className="stroke-white" />
-            )}
-          </ButtonWithSound>
+    <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-md">
+      <div className="flex items-start gap-3">
+        <ButtonWithSound
+          title={isFavorite ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}
+          className="flex size-[42px] shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.05] hover:bg-white/[0.14] focus:border-white/70 focus:bg-white/[0.18] focus:shadow-focus"
+          onClick={handleToggleFavorite}>
+          {isFavorite ? (
+            <Icon.Star className="fill-yellow-400 stroke-white/20" />
+          ) : (
+            <Icon.Star className="stroke-white/80" />
+          )}
+        </ButtonWithSound>
 
-          <div className='overflow-hidden'>
-            <ButtonWithSound
-              className='break-all whitespace-nowrap gap-2 border-b-2 cursor-pointer hover:bg-backgroundButtonHover transition-all duration-75 text-size3 font-semibold border-transparent'
-              onClick={() => window.electron.openWithFileSelected(`../content/games/${file.gameRelativePathOrFolder}`)}>
-              {file.gameRelativePathOrFolder}
-            </ButtonWithSound>
+        <ButtonWithSound
+          className="min-w-0 flex-1 break-all rounded-xl px-2 py-2 text-left text-size1 text-white/55 hover:bg-white/10 hover:text-white focus:bg-white/[0.16] focus:text-white focus:shadow-focus"
+          onClick={() => window.electron.openWithFileSelected(`../content/games/${file.gameRelativePathOrFolder}`)}>
+          {file.gameRelativePathOrFolder}
+        </ButtonWithSound>
+
+        {historyWithThisFile ? (
+          <div className="flex shrink-0 items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-2 text-white/60">
+            <Icon.Clock />
+            <span className="text-size1">{formatDuration(historyWithThisFile.elapsedSeconds || 0)}</span>
           </div>
-        </div>
+        ) : undefined}
       </div>
 
-      {historyWithThisFile ? (
-        <div className="flex justify-start items-center gap-2 mt-2">
-          <div>
-            <Icon.Clock />
-          </div>
-
-          <div>
-            <h4 className="uppercase select-none">Tempo jogado</h4>
-            <p className="select-none">
-              {' '}
-              {formatDuration(
-                userData.playHistory.find((playItem) => playItem.path === file.gameRelativePathOrFolder)
-                  ?.elapsedSeconds || 0,
-              )}
-            </p>
-          </div>
-        </div>
-      ) : undefined}
-
-      <div className="mt-2 flex flex-col gap-3">
+      <div className="mt-3 flex flex-col gap-3">
         {runnersByFolderToThisGame.map((runnersByThisGame) => (
-          <div key={runnersByThisGame.id}>
+          <div key={runnersByThisGame.id} className="flex flex-col gap-3">
             {runnersByThisGame.runners.map((runner) => (
               <div key={runner.id}>
                 {runner.message ? (
-                  <div className="flex justify-start items-center gap-2">
-                    <div>
-                      <Icon.ExclamationTriangle />
-                    </div>
-
-                    <div>
-                      <h4 className="select-none">{runner.message}</h4>
-                    </div>
+                  <div className="mb-2 flex items-center gap-2 text-size1 text-amber-200/80">
+                    <Icon.ExclamationTriangle />
+                    <span>{runner.message}</span>
                   </div>
                 ) : undefined}
 
@@ -117,10 +112,12 @@ export const GameRun = ({ file, runnersByFolderAvailableInThisPlatform }: Props)
                   disabled={runnerStatus.isRunning}
                   onClick={() => {
                     if (file.type === 'file') {
-                      const parts = file.gameRelativePathOrFolder.split('/')
-                      const filename = parts[parts.length - 1]
+                      const parts = file.gameRelativePathOrFolder.split('/');
+                      const filename = parts[parts.length - 1];
                       handleStartGame(
-                        runner.command.replace('$gamePath', `${PATH_CONTENT_GAMES_FOLDER}${file.gameRelativePath}`).replace('$fileName', filename),
+                        runner.command
+                          .replace('$gamePath', `${PATH_CONTENT_GAMES_FOLDER}${file.gameRelativePath}`)
+                          .replace('$fileName', filename),
                       );
                     } else {
                       handleStartGame(
@@ -128,9 +125,10 @@ export const GameRun = ({ file, runnersByFolderAvailableInThisPlatform }: Props)
                       );
                     }
                   }}
-                  className="select-none w-full flex gap-2 items-center justify-center bg-backgroundButton px-6 py-4 rounded-lg hover:bg-backgroundButtonHover transition-colors duration-75 mt-2">
-                  {runnerStatus.isRunning ? 'Runner Executando...' : `Jogar com ${runner.name}`} <Icon.Play />
-
+                  // botão principal em pílula branca, como o "Jogar" do console
+                  className="flex w-full select-none items-center justify-center gap-3 rounded-full bg-white px-8 py-4 text-size3 font-semibold text-deep-900 hover:bg-white focus:scale-[1.02] focus:shadow-focus disabled:cursor-not-allowed disabled:bg-white/25 disabled:text-white/60">
+                  {runnerStatus.isRunning ? 'Runner executando...' : `Jogar com ${runner.name}`}
+                  <Icon.Play />
                 </ButtonWithSound>
               </div>
             ))}

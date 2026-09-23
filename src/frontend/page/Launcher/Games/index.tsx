@@ -1,89 +1,68 @@
-import { useEffect, useRef, useState } from 'react';
-import { ButtonWithSound } from '@/components/organisms/ButtonSound';
+import { useState } from 'react';
 import { GamePlayer } from '@/components/organisms/GamePlayer';
 import { useFiltersContext } from '@/global/contexts/ContextFiltersProvider';
 import { GameList } from '@/page/Launcher/Games/GameList';
 import { GameListPlayed } from '@/page/Launcher/Games/GameListPlayed';
 import { GamesType, RunnersByFolderType } from '@/types/all';
-import { useInfinitScrollObserver } from '@/hooks/useInfinitScrollObserver';
-import { useWindowSize } from '@/hooks/useWindowSize';
 import { useInLoadingContext } from '@/global/contexts/ContextInLoadingProvider';
 import { usePaginationContext } from '@/global/contexts/ContextPaginationProvider';
+import { useTabScrollMemory } from '@/hooks/useTabScrollMemory';
 
 type LauncerItemProps = {
   runnersByFolderAvailableInThisPlatform: RunnersByFolderType[];
 };
 
+const SKELETON_TILES = Array.from({ length: 12 }, (_, index) => index);
+
 export const Games = ({ runnersByFolderAvailableInThisPlatform }: LauncerItemProps) => {
   const [gameSelected, setGameSelected] = useState<GamesType | null>(null);
   const { filters } = useFiltersContext();
-  const windowSize = useWindowSize();
-  const { paginatedData, hasMore, loadMore, remainItems, gameFilteredLocal } = usePaginationContext();
-  const cardRef = useRef<HTMLDivElement>(null);
-  const targetRef = useInfinitScrollObserver({ callback: () => loadMore(), hasMoreItems: hasMore });
-  const { inLoading } = useInLoadingContext()
+  // a lista inteira vai para as listas virtualizadas: elas só montam o que cabe na tela
+  const { gameFilteredLocal } = usePaginationContext();
+  const { inLoading } = useInLoadingContext();
 
-  useEffect(() => {
-    if (cardRef.current) {
-      cardRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }, [gameFilteredLocal]);
+  // cada plataforma/tela mantém a própria posição de leitura
+  useTabScrollMemory({
+    tabKey: `${filters.screen}::${filters.platform?.folder?.join('|') ?? 'todos'}`,
+  });
+
+  const isEmpty = !inLoading && gameFilteredLocal.length === 0;
 
   return (
-    <div className="relative" ref={cardRef}>
-
+    <div className="relative">
       <GamePlayer
         isOpen={!!gameSelected}
         game={gameSelected}
         onClose={() => setGameSelected(null)}
         runnersByFolderAvailableInThisPlatform={runnersByFolderAvailableInThisPlatform}
       />
-      <div
-        className="fixed right-0 z-20 left-0  top-[196px] overflow-y-scroll px-4 vertical-scrollbar"
-        style={{
-          height: windowSize.height - 196,
-          right: '0px',
-        }}>
-        <div>
-          {!inLoading ? (
-            <div key="data">
-              <div>
-                {filters.screen === 'favorites' || filters.screen === 'home' ? (
-                  <GameList games={paginatedData} setGameSelected={setGameSelected} key={filters.screen} />
-                ) : (
-                  <GameListPlayed key="time-played" games={paginatedData} setGameSelected={setGameSelected} />
-                )}
-              </div>
-            </div>
-          ) : (
-            <div className="grid grid-cols-2 gap-4 lg:grid-cols-3 lg:gap-x-4 xl:gap-x-8 2xl:gap-x-10 xl:grid-cols-5 2xl:grid-cols-6 gap-y-6 mt-6">
-              <div className="min-h-[350px] min-w-[50px] animate-pulse bg-backgroundButtonHover rounded-lg" />
-              <div className="min-h-[350px] min-w-[50px] animate-pulse bg-backgroundButtonHover rounded-lg" />
-              <div className="min-h-[350px] min-w-[50px] animate-pulse bg-backgroundButtonHover rounded-lg" />
-              <div className="min-h-[350px] min-w-[50px] animate-pulse bg-backgroundButtonHover rounded-lg" />
-              <div className="min-h-[350px] min-w-[50px] animate-pulse bg-backgroundButtonHover rounded-lg" />
-              <div className="min-h-[350px] min-w-[50px] animate-pulse bg-backgroundButtonHover rounded-lg" />
-              <div className="min-h-[350px] min-w-[50px] animate-pulse bg-backgroundButtonHover rounded-lg" />
-              <div className="min-h-[350px] min-w-[50px] animate-pulse bg-backgroundButtonHover rounded-lg" />
-              <div className="min-h-[350px] min-w-[50px] animate-pulse bg-backgroundButtonHover rounded-lg" />
-              <div className="min-h-[350px] min-w-[50px] animate-pulse bg-backgroundButtonHover rounded-lg" />
-              <div className="min-h-[350px] min-w-[50px]  animate-pulse bg-backgroundButtonHover rounded-lg" />
-            </div>
-          )}
 
-          <div className="mt-6" ref={targetRef}>
-            {hasMore ? (
-              <ButtonWithSound
-                disabled={!hasMore}
-                onClick={() => loadMore()}
-                className="select-none w-full bg-backgroundButton mt-12 px-6 py-4 rounded-lg hover:bg-backgroundButtonHover transition-colors duration-75">
-                Ver mais {remainItems} items
-              </ButtonWithSound>
-            ) : undefined}
-          </div>
-          <div className="min-h-[100px]" />
+      {!inLoading ? (
+        <div key="data" className="animate-fadeInUp">
+          {filters.screen === 'favorites' || filters.screen === 'home' ? (
+            <GameList games={gameFilteredLocal} setGameSelected={setGameSelected} key={filters.screen} />
+          ) : (
+            <GameListPlayed key="time-played" games={gameFilteredLocal} setGameSelected={setGameSelected} />
+          )}
         </div>
-      </div>
-    </div >
+      ) : (
+        <div className="mt-6 grid grid-cols-[repeat(auto-fill,minmax(150px,230px))] justify-center gap-5 lg:gap-6">
+          {SKELETON_TILES.map((tile) => (
+            <div key={tile} className="aspect-[3/4] animate-pulse rounded-2xl bg-white/[0.06]" />
+          ))}
+        </div>
+      )}
+
+      {isEmpty ? (
+        <div className="mt-24 flex flex-col items-center justify-center gap-3 text-center">
+          <p className="text-size6 font-semibold text-white/85">Nenhum jogo por aqui</p>
+          <p className="text-size2 text-white/45">
+            Ajuste a busca, troque de plataforma ou atualize a biblioteca no ícone de sincronizar.
+          </p>
+        </div>
+      ) : undefined}
+
+      <div className="min-h-[90px]" />
+    </div>
   );
 };
