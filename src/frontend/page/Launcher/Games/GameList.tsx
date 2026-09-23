@@ -6,7 +6,6 @@ import { Icon } from '@/icons/index';
 import { resolveRelativePaths } from '@/utils/resolveRelativePaths';
 import { PATH_API_GAME_ASSETS_FOLDER, PATH_API_PLATFORMS_ASSETS_FOLDER } from '@/config/index';
 import { useUserData } from '@/global/contexts/ContextUserDataProvider';
-import { useAmbient } from '@/global/contexts/ContextAmbientProvider';
 import { useVirtualList } from '@/hooks/useVirtualList';
 
 type LauncerItemProps = {
@@ -17,7 +16,6 @@ type LauncerItemProps = {
 export const GameList = ({ games, setGameSelected }: LauncerItemProps) => {
   const { userData } = useUserData();
   const { globalData } = useGlobalDataContext();
-  const { setAmbientImage } = useAmbient();
 
   const gridRef = useRef<HTMLDivElement>(null);
   const { startIndex, endIndex, topSpacer, bottomSpacer } = useVirtualList({
@@ -54,7 +52,6 @@ export const GameList = ({ games, setGameSelected }: LauncerItemProps) => {
           <ButtonWithSound
             key={`default-cards-${game.name}-${pathResolved.gameRelativePathOrFolder}`}
             onClick={() => setGameSelected(game)}
-            onFocus={() => setAmbientImage(gameImage)}
             data-nodo={`data-nodo-${game.name}-${pathResolved.gameRelativePathOrFolder}`}
             data-virtual-item="true"
             className="group relative select-none rounded-2xl text-left focus:z-20 focus:scale-[1.06]">

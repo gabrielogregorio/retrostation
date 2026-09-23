@@ -6,7 +6,6 @@ import { formatDuration } from '@/utils/date/formatHour';
 import { resolveRelativePaths } from '@/utils/resolveRelativePaths';
 import { PATH_API_GAME_ASSETS_FOLDER } from '@/config/index';
 import { useUserData } from '@/global/contexts/ContextUserDataProvider';
-import { useAmbient } from '@/global/contexts/ContextAmbientProvider';
 import { useVirtualList } from '@/hooks/useVirtualList';
 
 type LauncerItemProps = {
@@ -16,7 +15,6 @@ type LauncerItemProps = {
 
 export const GameListPlayed = ({ games, setGameSelected }: LauncerItemProps) => {
   const { userData } = useUserData();
-  const { setAmbientImage } = useAmbient();
 
   const listRef = useRef<HTMLDivElement>(null);
   const { startIndex, endIndex, topSpacer, bottomSpacer } = useVirtualList({
@@ -45,7 +43,6 @@ export const GameListPlayed = ({ games, setGameSelected }: LauncerItemProps) => 
           <ButtonWithSound
             key={`time-game-cards-${game.name}-${pathResolved.gameRelativePathOrFolder}`}
             onClick={() => setGameSelected(game)}
-            onFocus={() => setAmbientImage(gameImage)}
             data-virtual-item="true"
             className="group flex w-full select-none items-center gap-5 rounded-2xl border border-white/10 bg-white/[0.04] p-3 text-left backdrop-blur-md hover:bg-white/[0.1] focus:scale-[1.01] focus:border-white/70 focus:bg-white/[0.14] focus:shadow-focus">
             <div className="shrink-0 overflow-hidden rounded-xl">

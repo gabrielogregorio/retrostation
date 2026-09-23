@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { PlatformReturnOsVersionType } from '@/backend/getVBersion';
 import { AmbientBackdrop } from '@/components/molecules/AmbientBackdrop';
-import { HintBar } from '@/components/molecules/HintBar';
 import { useGlobalDataContext } from '@/global/contexts/ContextGlobalUtiLDataProvider';
 import { Games } from '@/page/Launcher/Games';
 import { SearchComponent } from '@/page/Launcher/SearchComponent';
@@ -51,18 +50,6 @@ export const Launcher = ({ isLoaded }: { isLoaded: () => void }) => {
         className="vertical-scrollbar relative z-10 flex-1 overflow-y-auto px-8 pb-10 pt-2">
         <Games runnersByFolderAvailableInThisPlatform={runnersByFolderAvailableInThisPlatform} />
       </main>
-
-      <HintBar
-        hints={[
-          { glyph: 'dpad', label: 'Navegar' },
-          { glyph: 'confirm', label: 'Selecionar' },
-          { glyph: 'favorite', label: 'Favoritos' },
-          { glyph: 'options', label: 'Opções' },
-          { glyph: 'menu', label: 'Buscar' },
-          { glyph: 'shoulder-left', label: 'Sistema' },
-          { glyph: 'shoulder-right', label: 'Sistema' },
-        ]}
-      />
     </div>
   );
 };

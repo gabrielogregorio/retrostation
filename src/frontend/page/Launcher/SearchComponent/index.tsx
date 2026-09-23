@@ -39,48 +39,6 @@ const TOOL_BUTTON_CLASS =
   'flex size-[46px] items-center justify-center rounded-full border border-white/10 bg-white/[0.05] text-white/70 ' +
   'hover:bg-white/[0.14] hover:text-white focus:bg-white/[0.18] focus:text-white focus:scale-105 focus:border-white/70 focus:shadow-focus';
 
-const Clock = () => {
-  const [now, setNow] = useState(new Date());
-
-  useEffect(() => {
-    const interval = setInterval(() => setNow(new Date()), 20_000);
-    return () => clearInterval(interval);
-  }, []);
-
-  return (
-    <span className="text-size2 tabular-nums text-white/80">
-      {now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-    </span>
-  );
-};
-
-const ControllerBadge = () => {
-  const { connectedGamepads, inputMode } = useInputContext();
-
-  const label = (() => {
-    if (!connectedGamepads.length) {
-      return inputMode === 'pointer' ? 'Mouse / Toque' : 'Teclado';
-    }
-
-    const kindLabels: Record<string, string> = { playstation: 'PS5', xbox: 'Xbox', generic: 'Controle' };
-    const kinds = connectedGamepads.map((pad) => kindLabels[pad.kind] ?? 'Controle');
-
-    return Array.from(new Set(kinds)).join(' + ');
-  })();
-
-  return (
-    <span className="flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-3 py-1 text-[13px] uppercase tracking-[0.12em] text-white/65">
-      <span
-        className={tailwindMerge(
-          'size-[8px] rounded-full',
-          connectedGamepads.length ? 'bg-emerald-400 shadow-[0_0_10px_2px_rgba(52,211,153,0.6)]' : 'bg-white/40',
-        )}
-      />
-      {label}
-    </span>
-  );
-};
-
 export const SearchComponent = ({ gamesByPlatform }: { gamesByPlatform: GamesType[] }) => {
   const { filters, setFilters } = useFiltersContext();
   const { globalData } = useGlobalDataContext();
@@ -192,8 +150,6 @@ export const SearchComponent = ({ gamesByPlatform }: { gamesByPlatform: GamesTyp
     [input, devOptionsIsOpened, keyboardIsOpened],
   );
 
-  const platformLabel = filters.platform?.name ?? 'Todos os sistemas';
-
   return (
     <div>
       {/* busca com teclado na tela: dá para digitar só com o controle ou no toque */}
@@ -299,18 +255,7 @@ export const SearchComponent = ({ gamesByPlatform }: { gamesByPlatform: GamesTyp
       </Modal.Root>
 
       <header className="relative z-40 border-b border-white/10 bg-gradient-to-b from-black/55 to-black/10 px-8 pb-3 pt-4 backdrop-blur-2xl">
-        {/* linha de status, como a faixa superior do console */}
-        <div className="flex items-center justify-between">
-          <div className="flex items-baseline gap-3">
-            <h1 className="text-size4 font-semibold uppercase tracking-[0.42em] text-white">Retrostation</h1>
-            <span className="text-size1 text-white/45">{platformLabel}</span>
-          </div>
-
-          <div className="flex items-center gap-4">
-            <ControllerBadge />
-            <Clock />
-          </div>
-        </div>
+        <h1 className="text-size4 font-semibold uppercase tracking-[0.42em] text-white">Retrostation</h1>
 
         <div className="mt-2">
           <PlataformList />

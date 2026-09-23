@@ -2,7 +2,6 @@
 import { Modal } from '@/components/molecules/Modal';
 import { ButtonWithSound } from '@/components/organisms/ButtonSound';
 import { GameRun } from '@/components/organisms/GamePlayer/GameRun';
-import { HintBar } from '@/components/molecules/HintBar';
 import { PATH_API_GAME_ASSETS_FOLDER } from '@/config/index';
 import { useInputAction } from '@/global/contexts/ContextInputProvider';
 import { Icon } from '@/icons/index';
@@ -125,13 +124,6 @@ export const GamePlayer = ({
           <div className="min-h-[30px]" />
         </Modal.Content>
 
-        <HintBar
-          hints={[
-            { glyph: 'confirm', label: 'Jogar' },
-            { glyph: 'favorite', label: 'Favoritar' },
-            { glyph: 'back', label: 'Voltar' },
-          ]}
-        />
       </Modal.DialogPanel>
     </Modal.Root>
   );
