@@ -24,11 +24,13 @@ const isVisible = (element: HTMLElement) => {
 };
 
 /**
- * Quando existe um dialog aberto a navegação fica presa dentro dele,
- * assim o controle nunca "escapa" para a lista de jogos que está atrás.
+ * Controle e teclado navegam a tela inteira, do mesmo jeito: grade, busca,
+ * plataformas e atalhos. A única prisão é um dialog aberto, para o foco não
+ * escapar para a interface atrás dele.
  */
 export const getNavigationRoot = (): Document | HTMLElement => {
   const dialogs = Array.from(document.querySelectorAll<HTMLElement>('[role="dialog"]')).filter(isVisible);
+
   return dialogs.length ? dialogs[dialogs.length - 1] : document;
 };
 
@@ -45,7 +47,7 @@ const toRect = (element: HTMLElement): Rect => {
 };
 
 const MISALIGNMENT_WEIGHT = 2.2;
-const OVERLAP_BONUS = 220;
+const CENTER_TIEBREAK_WEIGHT = 0.15;
 const MIN_ADVANCE_IN_PX = 6;
 
 /**
@@ -87,13 +89,23 @@ export const findCandidateInDirection = (
       return;
     }
 
-    const misalignment = isVertical ? Math.abs(to.centerX - from.centerX) : Math.abs(to.centerY - from.centerY);
+    // Desalinhamento medido pela distância entre as BORDAS projetadas, não
+    // entre os centros: um elemento largo (a barra de busca) sobrepõe o item
+    // atual e conta como alinhado. Medindo por centro, a busca perdia para os
+    // botões estreitos acima dela e nunca era alcançada.
+    const [fromStart, fromEnd, toStart, toEnd] = isVertical
+      ? [from.left, from.right, to.left, to.right]
+      : [from.top, from.bottom, to.top, to.bottom];
 
-    const overlaps = isVertical
-      ? Math.min(from.right, to.right) - Math.max(from.left, to.left) > 0
-      : Math.min(from.bottom, to.bottom) - Math.max(from.top, to.top) > 0;
+    const misalignment = Math.max(0, Math.max(fromStart, toStart) - Math.min(fromEnd, toEnd));
 
-    const score = Math.max(advance, 0) + misalignment * MISALIGNMENT_WEIGHT - (overlaps ? OVERLAP_BONUS : 0);
+    const centerDistance = isVertical
+      ? Math.abs(to.centerX - from.centerX)
+      : Math.abs(to.centerY - from.centerY);
+
+    // o centro só desempata entre candidatos igualmente sobrepostos
+    const score =
+      Math.max(advance, 0) + misalignment * MISALIGNMENT_WEIGHT + centerDistance * CENTER_TIEBREAK_WEIGHT;
 
     if (score < bestScore) {
       bestScore = score;
@@ -221,6 +233,24 @@ export const focusElement = (element: HTMLElement | null, direction?: NavDirecti
   return true;
 };
 
+/** primeiro candidato que já está dentro da área visível do container rolável */
+const findFirstVisibleCandidate = (candidates: HTMLElement[]) => {
+  const container = candidates[0] ? findScrollableAncestor(candidates[0]) : null;
+
+  if (!container) {
+    return candidates[0] ?? null;
+  }
+
+  const containerRect = container.getBoundingClientRect();
+
+  return (
+    candidates.find((candidate) => {
+      const rect = candidate.getBoundingClientRect();
+      return rect.bottom > containerRect.top && rect.top < containerRect.bottom;
+    }) ?? null
+  );
+};
+
 export const moveFocus = (direction: NavDirection): boolean => {
   const root = getNavigationRoot();
   const candidates = getFocusables(root);
@@ -232,8 +262,10 @@ export const moveFocus = (direction: NavDirection): boolean => {
   const active = document.activeElement as HTMLElement | null;
   const origin = active && candidates.includes(active) ? active : null;
 
+  // foco fora do escopo (veio do mouse no cabeçalho, ou o item sumiu ao trocar
+  // de aba): entra pelo primeiro item visível, em vez de saltar para o começo
   if (!origin) {
-    return focusElement(candidates[0]);
+    return focusElement(findFirstVisibleCandidate(candidates) ?? candidates[0]);
   }
 
   return focusElement(findCandidateInDirection(origin, direction, candidates), direction);
