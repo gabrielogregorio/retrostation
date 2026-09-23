@@ -24,4 +24,7 @@ export const FILE_PATH_USER = `${LOCAL_FILES}config/user.json`;
 export const FILE_PATH_GAMES = `${LOCAL_FILES}cache/games.json`;
 
 // =============== GENERICS ===============
-export const DEFAULT_API_PORT = 3333;
+// Faixa dinâmica (49152-65535), fora do alcance de servidores de dev.
+// Se ainda assim estiver ocupada, o servidor cai para uma porta livre
+// qualquer e informa o renderer - ver backend/server.
+export const DEFAULT_API_PORT = 49737;

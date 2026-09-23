@@ -3,7 +3,13 @@ import express from 'express';
 import { PATH_ASSETS_FOLDER } from '@/config/index';
 import { getLocalRunNode, getStaticDir } from '@/backend/utils';
 
-export const startStaticFilesServer = ({ port, serverIsStarted }: { port: number; serverIsStarted: () => void }) => {
+type Props = {
+  port: number;
+  /** recebe a porta em que o servidor realmente subiu */
+  serverIsStarted: (actualPort: number) => void;
+};
+
+export const startStaticFilesServer = ({ port, serverIsStarted }: Props) => {
   const server = express();
 
   const publicPath = path.join(getLocalRunNode(), PATH_ASSETS_FOLDER);
@@ -14,8 +20,27 @@ export const startStaticFilesServer = ({ port, serverIsStarted }: { port: number
   server.use('/assets', express.static(publicPath));
   server.use('/static', express.static(staticPath));
 
-  server.listen(port, () => {
-    serverIsStarted();
-    console.log(`SERVER: Running in http://localhost:${port}`);
-  });
+  const listenOn = (desiredPort: number) => {
+    const listener = server.listen(desiredPort, () => {
+      const address = listener.address();
+      const actualPort = typeof address === 'object' && address ? address.port : desiredPort;
+
+      console.log(`SERVER: Running in http://localhost:${actualPort}`);
+      serverIsStarted(actualPort);
+    });
+
+    // Porta ocupada nao pode mais matar o processo principal: sobe numa porta
+    // livre qualquer (0 = o sistema escolhe) e o renderer recebe qual foi.
+    listener.on('error', (error: Error & { code?: string }) => {
+      if (error.code === 'EADDRINUSE' && desiredPort !== 0) {
+        console.warn(`SERVER: porta ${desiredPort} ocupada, subindo em porta livre`);
+        listenOn(0);
+        return;
+      }
+
+      console.error('SERVER: falha ao subir', error);
+    });
+  };
+
+  listenOn(port);
 };

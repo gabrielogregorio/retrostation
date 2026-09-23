@@ -43,6 +43,9 @@ createConfig();
 // # =================== CUSTOM SETUP =============== #
 // #####################################################
 
+// porta real do servidor de assets, definida quando ele sobe
+let apiPortInUse = DEFAULT_API_PORT;
+
 const createWindow = (): void => {
   const mainWindow = new BrowserWindow({
     title: 'Retrostation',
@@ -56,6 +59,8 @@ const createWindow = (): void => {
       nodeIntegration: false,
       contextIsolation: true,
       webSecurity: false,
+      // o renderer precisa saber em que porta o servidor de assets subiu
+      additionalArguments: [`--api-port=${apiPortInUse}`],
     },
   });
 
@@ -174,7 +179,13 @@ ipcMain.on(EVENT_NAMES.updateUserData, (_event, updatedData) => {
 app.commandLine.appendSwitch('lang', 'pt-BR');
 if (process.type !== 'renderer' && !process.env.IS_CHILD_PROCESS) {
   app.on('ready', () => {
-    startStaticFilesServer({ port: DEFAULT_API_PORT, serverIsStarted: () => createWindow() });
+    startStaticFilesServer({
+      port: DEFAULT_API_PORT,
+      serverIsStarted: (apiPort) => {
+        apiPortInUse = apiPort;
+        createWindow();
+      },
+    });
   });
 }
 

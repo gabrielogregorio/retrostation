@@ -28,9 +28,10 @@ const config: ForgeConfig = {
   plugins: [
     new AutoUnpackNativesPlugin({}),
     new WebpackPlugin({
-      // 3000 costuma estar ocupada por outros projetos em dev
-      port: 3010,
-      loggerPort: 9010,
+      // 3000 costuma estar ocupada por outros projetos em dev.
+      // As envs permitem subir uma segunda instância sem colidir com a primeira.
+      port: Number(process.env.RETROSTATION_DEV_PORT ?? 3010),
+      loggerPort: Number(process.env.RETROSTATION_DEV_LOGGER_PORT ?? 9010),
       mainConfig,
       renderer: {
         config: rendererConfig,

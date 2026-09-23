@@ -1,3 +1,6 @@
 import { DEFAULT_API_PORT } from '@/config/index';
 
-export const resolveRelativePaths = (path: string) => `http://localhost:${DEFAULT_API_PORT}${encodeURI(path)}`;
+/** A porta vem do processo principal, porque ela pode mudar se a padrão estiver ocupada. */
+const getApiPort = () => window.electron?.apiPort ?? DEFAULT_API_PORT;
+
+export const resolveRelativePaths = (path: string) => `http://localhost:${getApiPort()}${encodeURI(path)}`;
