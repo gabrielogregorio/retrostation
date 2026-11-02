@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Runs every check of the CI. RUN_E2E=1 also builds the app and opens it in the smoke test.
+set -uo pipefail
+cd "$(dirname "$0")" || exit 1
+
+run_step() {
+  echo "==> $1"
+  shift
+  if ! "$@"; then
+    echo "FAILED"
+    exit 1
+  fi
+}
+
+run_step "Types" npm run --silent typecheck
+run_step "ESLint" npm run --silent lint
+run_step "Prettier" npm run --silent format:check
+run_step "Unit tests with the coverage floor" npm run --silent unit:coverage
+
+if [[ "${RUN_E2E:-0}" == "1" ]]; then
+  run_step "Workers" npm run --silent build:workers
+  run_step "Package" npm run --silent package
+  if [[ -n "${DISPLAY:-}" ]]; then
+    run_step "Smoke test" npm run --silent smoke
+  else
+    run_step "Smoke test" xvfb-run -a npm run --silent smoke
+  fi
+fi
+
+echo "ALL GREEN"
