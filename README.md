@@ -1,57 +1,139 @@
-# Introdução
+<div align="center">
 
-![Exemplo da plataforma em funcionando](./docs/platform.webp)
+# Retrostation
 
-Está é uma plataforma que organiza emuladadores e jogos Retrô, permitindo pesquisar, filtrar e jogar em diferentes plataformas pré configuradas manualmente.
+A console-style launcher that organizes your retro games and emulators, for Windows and Linux.
 
-> Esse frontend não tem os jogos, imagens, descrições, emuladores ou qualquer dado proprietário, nem fornece apis para baixar automaticamente por questões legais, sendo apenas um frontend onde você pode adicionar os jogos, imagens, e realizar as configurações necessárias explicadas na seção de configurações. Este projeto se dedica a fins de BACKUP, preservação histórica e nostalgia!
+![Electron](https://img.shields.io/badge/Electron-45-47848F?logo=electron&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)
+![Tailwind](https://img.shields.io/badge/Tailwind-3-06B6D4?logo=tailwindcss&logoColor=white)
+![Node](https://img.shields.io/badge/Node-24-339933?logo=node.js&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green)
 
-As configurações podem ser automatizadas com scripts externos, mas não está no escopo desse repositório.
+![The platform running](./docs/platform.webp)
 
-## Para desenvolvedores
+</div>
 
-Esse projeto é feito em  [electronjs](https://www.electronjs.org/pt/) para PC Windows e Linux, e funciona em ambas as plataformas, provavelmente deve ser possível realizar compilações para MacOs.
+## About
 
-## Rodando e configurando o Retrostation 2.0
+Retrostation lets you search, filter and play games across platforms you configure yourself, with mouse, touch,
+keyboard or gamepad.
 
-Abaixo um tutorial completo sobre como configurar os jogos, runners e outros detalhes.
+> This frontend ships no games, images, descriptions, emulators or any proprietary data, and has no API to download
+> them, for legal reasons. You add the games and images and do the setup described below. The project exists for
+> backup, historical preservation and nostalgia.
 
-> Runners são qualquer forma de rodar os seus arquivos, no contexto de retro emulação, a maioria dos runners serão emuladores, dos quais você irá baixar e configurar por sua conta.
+The setup can be automated with external scripts, but that is outside the scope of this repository.
 
-1. [Baixe o retrostation.2.0.zip](https://github.com/gabrielogregorio/retrostation/releases/tag/2.0)
-2. Extraia e execute o arquivo retrostation.bat
-3. O Retrostation irá pedir algumas permissões e abrir já com alguns exemplos falsos de jogos.
+## Set up on a new PC
 
-Nesse começo, o aplicativo criará diversas pastas, ficando dessa forma
+1. Install the system packages. On Ubuntu 24.04:
+
+   ```bash
+   sudo apt install git xvfb
+   ```
+
+2. Install [nvm](https://github.com/nvm-sh/nvm), then clone and install:
+
+   ```bash
+   git clone https://github.com/gabrielogregorio/retrostation.git
+   cd retrostation
+   nvm install
+   npm ci
+   node node_modules/electron/install.js
+   ```
+
+   Install scripts are off on purpose, so the Electron binary needs that last command.
+
+3. Check that everything works:
+
+   ```bash
+   RUN_E2E=1 ./run-tests.sh
+   ```
+
+Games, emulators, images and the `assets`, `config` and `content` folders stay out of the repository. The app creates
+them next to the build on its first run.
+
+The project uses npm and not pnpm because it also has to install on a USB stick formatted as exFAT, which has no
+symlinks.
+
+## Available scripts
+
+| Command                    | What it does                                                 |
+| -------------------------- | ------------------------------------------------------------ |
+| `npm run dev`              | Runs the app in development mode, on port 3010               |
+| `npm run build`            | Builds and copies the result to the parent folder            |
+| `npm run package`          | Builds into `out/`, after `npm run build:workers`            |
+| `npm run make`             | Creates the installers                                       |
+| `npm run lint`             | ESLint                                                       |
+| `npm run typecheck`        | TypeScript                                                   |
+| `npm run format`           | Prettier                                                     |
+| `npm run unit`             | Unit tests                                                   |
+| `npm run unit:coverage`    | Unit tests with the coverage floor                           |
+| `npm run smoke`            | Opens the build from `out/` and checks the screen and memory |
+| `./run-tests.sh`           | Everything above that CI runs, except the smoke test         |
+| `RUN_E2E=1 ./run-tests.sh` | The same, plus the package and the smoke test                |
+
+`RETROSTATION_DEV_PORT` and `RETROSTATION_DEV_LOGGER_PORT` change the development ports, which lets a second instance
+run next to the first one.
+
+## Tests
+
+- **Unit:** Jest. Coverage is low, because the project grew on manual tests, so the floor in `jest.config.js` sits at
+  the current value. It only goes up, and the goal is 100%.
+- **Smoke:** `scripts/smoke.mts` opens the packaged app, fails if the launcher does not reach the screen or the page
+  throws an uncaught error, walks the platform tabs and fails above 500 MB of memory (PSS of the whole app). Idle CPU
+  is reported only. It clicks nothing but the platform tabs, because the other buttons open the file manager or start
+  games.
+
+## CI/CD
+
+| Workflow                     | Runs on                  | What it does                                           |
+| ---------------------------- | ------------------------ | ------------------------------------------------------ |
+| `check-quality.yml`          | Push and PR              | Types, lint, format, ShellCheck, audit, pinned actions |
+| `tests.yml`                  | PR to `main` and merge   | Unit tests, then the smoke test on the packaged app    |
+| `codeql-analysis.yml`        | Push, PR and weekly      | CodeQL of the code and of the workflows                |
+| `auto-complete-fields.yml`   | PR to `main`             | Validates release branches, assigns, labels, fills in  |
+| `create-tag-and-release.yml` | Merge of `release/X.Y.Z` | Builds for Linux and Windows, then tag and release     |
+
+Work happens on `dev`, with PRs to `main`. See [docs/release.md](docs/release.md) for how to publish.
+
+## Running and configuring Retrostation
+
+A runner is anything that runs your files. In retro emulation, most runners are emulators, which you download and set
+up yourself.
+
+1. [Download the release](https://github.com/gabrielogregorio/retrostation/releases).
+2. Extract it and run `retrostation.bat` on Windows or `retrostation.sh` on Linux.
+3. Retrostation asks for some permissions and opens with a few fake example games.
+
+On the first run the app creates the folders below.
 
 ### assets
 
-- assets/games/NOME_PASTA/ - coloque imagens de jogos aqui
-- assets/platforms - coloque imagens das plataformas aqui
+- `assets/games/FOLDER_NAME/`: game images
+- `assets/platforms`: platform images
 
-Exemplos
+Examples: `assets/games/SWF_FLASH/pinguinsWars.webp` and `assets/platforms/adobeFlashPlayer.webp`.
 
-**assets/games/SWF_FLASH/pinguinsWars.webp**
-**assets/platforms/adobeFlashPlayer.webp**
-
-> Otimize suas imagens, minha sugestão é você usar webp com pelo menos 80% de perda de qualidade.
+> Optimize your images. I suggest webp with at least 80% of quality loss. Game covers can be extremely heavy and slow
+> your computer down.
 
 ### bin
 
-Aqui estão os binários do retrostation, não mexa nessa pasta
+The Retrostation binaries. Do not touch this folder.
 
 ### config
 
-- descriptions.json - Você pode deixar descrições dos jogos para complemento.
-- plataforms.json - As plataformas que você tem disponível, com imagens na pasta `assets/plataforms`.
-- runnersByFolder.json - Os runners/emuladores que irão executar dentro de cada pasta.
-- user.json - Ela contém seus jogos favoritos e tempo de jogo em cada arquivo de jogo
+- `descriptions.json`: descriptions of your games.
+- `plataforms.json`: the platforms you have, with images in `assets/platforms`.
+- `runnersByFolder.json`: the runners or emulators of each folder.
+- `user.json`: your favorite games and the play time of each game file.
 
-> Otimize suas imagens, minha sugestão é você usar webp com pelo menos 80% de perda de qualidade. Capas de jogos podem ser extremamente pesadas e deixarem o seu computador lento.
+#### Mapping files in runnersByFolder.json
 
-#### Exemplo de mapemaento de arquivo no runnersByFolder.json
-
-Esse é o caso mais comum, você define uma pasta onde irá hospedar seus jogos em um determinado formato, e pode ou não deixar eles em subpastas, exemplo
+This is the most common case. You choose a folder for your games in one format, with or without subfolders:
 
 ```json
 [
@@ -74,32 +156,27 @@ Esse é o caso mais comum, você define uma pasta onde irá hospedar seus jogos 
 ]
 ```
 
-> Para windows 11, 10, 8, 7, 64bit ou 32 bit USE o  platform como "win32", isso é uma coisa do Windows. Para linux é "linux"
+> For Windows 11, 10, 8 and 7, 64 or 32 bit, use `"platform": "win32"`. For Linux, use `"linux"`.
 
-A configuração acima buscará na pasta `/content/games/SWF_FLASH` qualquer arquivo que termine com a extensão .swf, o sistema tem a inteligência de encontrar variações da sua extensão, como `.SWF` em maiúsculo.
+This looks in `/content/games/SWF_FLASH` for any file that ends in `.swf`. Variations of the extension, such as `.SWF`,
+are found too.
 
-Você pode usar o `ignoreFiles`, no exemplo `"ignoreFiles": ["bios.swf"]` ele irá ignorar arquivos que contenham o texto `"bios.swf"``, isso é útil para ignorar dependências de jogos, em especial para formatos super antigos onde cada jogo era montado com diferentes arquivos.
+`ignoreFiles` skips files that contain the given text. It is useful for the dependencies of games, above all in very
+old formats, where each game was made of several files.
 
-Note que foi usado a string `$gamePath`, ao usa-la, o retrostation irá injetar o caminho do jogo nessa string.
+`$gamePath` is replaced by the path of the game. Clicking play with Ruffle:
 
-Com a configuração acima, ao clicar jogar com Ruffle, exemplo:
+![Playing with Ruffle](docs/playWithRuffleExample.png)
 
-![alt text](docs/playWithRuffleExample.png)
+turns the command into this one and runs it on your PC:
 
-Ele irá converter esse comando:
+```text
+../content/runners/ruffle-nightly-2024_12_05-windows-x86_64/ruffle.exe ../content/games/SWF_FLASH/flashPlayerGameExample.swf
+```
 
-**../content/runners/ruffle-nightly-2024_12_05-windows-x86_64/ruffle.exe \"$gamePath\"**
+#### Mapping folders in runnersByFolder.json
 
-para
-
-**../content/runners/ruffle-nightly-2024_12_05-windows-x86_64/ruffle.exe ../content/games/SWF_FLASH/flashPlayerGameExample.swf**
-
-e irá executar isso na linha de comando do seu PC
-
-
-#### Mapeamento Runner lendo Pastas
-
-As mesmas regras se aplicam do mapeamento acima, mas com variações importantes, o exemplo:
+The same rules apply, with one important change:
 
 ```json
 [
@@ -112,7 +189,7 @@ As mesmas regras se aplicam do mapeamento acima, mas com variações importantes
       {
         "platform": "win32",
         "name": "DOSBox-X",
-        "message": "Na CLI, tente rodar o .exe ou .bat. É só digitar o nome do jogo com a extensão e pressionar Enter.",
+        "message": "In the CLI, try running the .exe or .bat. Type the game name with the extension and press Enter.",
         "command": "../content/runners/mingw-dosbox/dosbox-x.exe -conf ../content/runners/mingw-dosbox/dosbox-x.conf -c \"mount D \\\"$gameFolder\\\"\" -c \"D:\" -c \"dir\" "
       }
     ]
@@ -120,105 +197,70 @@ As mesmas regras se aplicam do mapeamento acima, mas com variações importantes
 ]
 ```
 
-Note que foi usado a string `$gameFolder`, ao usá-la, o retrostation irá injetar o caminho da pasta nessa string.
+`$gameFolder` is replaced by the folder of the game, for platforms that have no single entry file:
 
-Esse formato transforma o caminho, disso:
+```text
+../content/runners/mingw-dosbox/dosbox-x.exe ../content/games/EXE_MSDOS/mygame/
+```
 
-**../content/runners/mingw-dosbox/dosbox-x.exe \\\"$gameFolder\\\"**
+### cache
 
-Para isso
+The result of the scan that runs when you press the refresh button, with the location, descriptions and images of the
+games.
 
-**../content/runners/mingw-dosbox/dosbox-x.exe ../content/games/EXE_MSDOS/mygame/**
+![Refresh button](docs/refresh.webp)
 
-Isso é necessário para certas plataformas que não possuem ponto de entrada em um arquivo.
+Common name patterns are grouped under one image and description, and each one can still be run on its own:
 
-### cache/
-
-Esse é o resultado do scrapper que o retrostation irá realizar sempre que você apertar o botão de refresh, ele contém o mapeamento dos jogos, com a localização, as descrições, imagens e demais informações.
-
-![Botão de refresh do retrostation](docs/refresh.webp)
-
-O sistema pode abrigar jogos usando alguns padrões comuns, como
-
-- pinguinwars.swf
-- pinguinwars (br).swf
-- pinguinwars [v2].swf
-
-Todos esses jogos ficarão juntos visualmente, e você poderá rodar eles separadamente, mas eles ficarão agrupados na mesma imagem e descrição
+- `pinguinwars.swf`
+- `pinguinwars (br).swf`
+- `pinguinwars [v2].swf`
 
 ### content
 
-São nessas pastas onde você irá deixar os `runners`, abaixo alguns exemplos de runners
+Where `runners` and `games` live:
 
-- content/runners/mingw-dosbox/dosbox-x.exe
-- content/runners/ruffle-nightly-2024_12_05-windows-x86_64/ruffle.exe
+- `content/runners/mingw-dosbox/dosbox-x.exe`
+- `content/runners/ruffle-nightly-2024_12_05-windows-x86_64/ruffle.exe`
+- `content/games/SWF_FLASH/pinguinsWars.swf`
+- `content/games/DOS_MSDOS/GAME_NAME/unknowNameExample.exe`
 
-e exemplo de `games` em arquivos
+### retrostation.bat and retrostation.sh
 
-- content/games/SWF_FLASH/pinguinsWars.swf
-- content/games/SWD_FLASH/pinguinsWars.swd
+The files that start the app. The Linux one passes `--no-sandbox`: see [docs/security.md](docs/security.md).
 
-e exemplo de `games` dentro de pastas
+## Useful links
 
-- content/games/DOS_MSDOS/NOME_DO_JOGO/unknowNameExample.exe
+- [The importance of emulation in the world of games (pt-BR)](https://www.youtube.com/watch?v=XUDbvaZBX9w)
+- [Flash games](https://archive.org/details/450jogos-bestgames)
+- [Abandonware](https://www.myabandonware.com)
+- [RetroArch cores](https://buildbot.libretro.com/nightly/windows/x86_64/latest/)
+- [Flash archive](https://flashpointarchive.org/)
+- [More Flash games](https://archive.org/details/softwarelibrary_flash_games)
+- [Ruffle emulator](https://ruffle.rs/), which ran very well in tests on the 2024-12-05 nightly for windows-x86_64
 
+## Technical questions
 
-### retrostation.bat
+1. **Why is the binary over 200 MB?** That is Electron. A basic build alone reached 190 MB, without the language packs
+   and the Chromium licenses. Moving to another technology is an option.
+2. **Can I suggest other layouts?** Yes, as long as they stay minimalist.
+3. **Why so much manual setup?** To stay flexible and handle many game formats. Automation is welcome, as long as it
+   does not break any law.
+4. **Why do the first commits already have an almost finished app?** The first version was made quickly to solve a
+   personal problem with [old CDs of Flash games](https://archive.org/details/maisde500jogos). It included the games,
+   so a large refactor was needed before publishing.
 
-Esse é o arquivo usado para iniciar o app
+## Contributing
 
-## Concluindo configurações
+See [CONTRIBUTING.md](CONTRIBUTING.md). Never include descriptions, files, emulators or any other protected material,
+even if abandoned.
 
-Com as configurações acima você finalmente poderá usar e expandir o retrostation. É muita configuração, mas é a intenção desse projeto, em especial a lidar com jogos bem abandonados em diferentes formatos.
+## Legal notice
 
-## Links Úteis
+This project makes it easier to manage old games, such as those from Flash and MS-DOS CDs, and only shows how to set
+them up, without any game, ROM, emulator or copyrighted material. The images in the examples are for demonstration
+only, in low quality. All use is the responsibility of the end user.
 
-- [A Importância da EMULAÇÃO no Mundo dos Games](https://www.youtube.com/watch?v=XUDbvaZBX9w)
-- [Para baixar jogos em flash](https://archive.org/details/450jogos-bestgames)
-- [Para baixar Abandonware](https://www.myabandonware.com)
-- [Para obter núcleos do para o retro arch](https://buildbot.libretro.com/nightly/windows/x86_64/latest/)
-- [Arquivo do flashplayer](https://flashpointarchive.org/)
-- [Mais jogos em flash](https://archive.org/details/softwarelibrary_flash_games)
-- [Emulador Ruffle](https://ruffle.rs/)
+## License
 
-> Nos testes, e emulador https://ruffle.rs/ rodou muito bem na versão nightly de 2024-12_05 no windows-x86_64
-
-## Como contribuir?
-
-Você pode sugerir melhorias e até enviar pull requests, desde que não inclua descrições, arquivos, emuladores ou qualquer outro material protegido, mesmo que abandonado. Não contamine esse repositório!!!
-
-## Algumas questões técnicas
-
-1. Porque não tem testes automatizados
-
-Esse era um projeto orignamente para agrupar jogos em flash, e posteriormente .exe do msdos que fiz em poucos minutos sem intenção de publicar ou crescer, mas ele acabou sendo muito útil, e os testes manuais se monstraram muito faceis de serem feitos, por isso optei por ir por esse caminho por enqunto.
-
-2. Por que o app binário tem mais de 200 mb?
-
-Infelizmente é o electron, alguns testes com uma versão básica dele, sozinho chegava a 190MB, sem incluir os pacotes de idiomas e licenças do chrome. É uma opção migrarmos para outra tecnologia.
-
-3. Posso sugerir outros layouts?
-Com certeza, mas é preciso ser minimalista
-
-4. Por que tantas configurações manuais?
-
-Foi feito assim para ser flexivel e para que ele lidasse com formatos diferentes de jogos, podemos sim criar automações, mas sem violar questões legais
-
-5. Porque os primeiros commits já tem a aplicação praticamente toda pronta?
-
-Porque a versão inicial foi feita rapidamente pra resolver um problema pessoal com [cds antigos com jogos flash](https://archive.org/details/maisde500jogos), e a versão original tinha os jogos flash incluso na aplicação, o que tornou necessário uma grande refatoração que entregou a aplicação bem avançada.
-
-
-## Aviso legal
-
-Esse projeto foi feito para fins de facilitar a gestão de jogos antigos, como aqueles de cd flash, msdos e outros mais antigos e apenas demonstra a forma de ser configurado, sem incluir nenhum jogo, ROM, emulador ou material protegido por direitos autorais. As imagens usadas nos exemplos são apenas para fins de demonstração e em baixa qualidade, todo o uso fica por conta do usuário final.
-
-Os arquivos .exe e .swf na pasta static são apenas arquivos de texto, apenas com a extensão ajustada para servir como exemplo.
-
-## Licenças de conteudo de terceiros
-
-**Som de digitando**
-PSS560_Perc1_PROCESSED.aif by Crabflag -- https://freesound.org/s/559408/ -- License: Creative Commons 0
-
-**Som de click**
-jump2.wav by LloydEvans09 -- https://freesound.org/s/187024/ -- License: Attribution 4.0
+[MIT](LICENSE)
