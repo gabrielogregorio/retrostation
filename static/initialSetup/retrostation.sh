@@ -1,5 +1,5 @@
 #!/bin/bash
-cd bin
+cd bin || exit 1
 
 # O Chromium exige que bin/chrome-sandbox seja root:root com modo 4755, e o
 # exFAT do pendrive não guarda dono nem bit setuid - então essa exigência é
