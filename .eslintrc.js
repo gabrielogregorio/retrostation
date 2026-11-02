@@ -29,6 +29,14 @@ module.exports = {
         '@typescript-eslint/no-magic-numbers': 'off',
       },
     },
+    {
+      files: ['scripts/**/*.mts'],
+      rules: {
+        'no-await-in-loop': 'off',
+        'no-continue': 'off',
+        'no-restricted-syntax': 'off',
+      },
+    },
   ],
   parser: '@typescript-eslint/parser',
   plugins: ['@typescript-eslint', 'import', 'sonarjs'],
@@ -60,7 +68,6 @@ module.exports = {
     'import/prefer-default-export': 'off',
     'import/no-unresolved': 'off',
     'react/require-default-props': [2, { functions: 'defaultArguments' }],
-    indent: ['error', 2],
     'no-shadow': 'off',
     'react/function-component-definition': [
       2,

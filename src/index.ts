@@ -29,7 +29,7 @@ declare const MAIN_WINDOW_WEBPACK_ENTRY: string;
 declare const MAIN_WINDOW_PRELOAD_WEBPACK_ENTRY: string;
 
 // Handle creating/removing shortcuts on Windows when installing/uninstalling.
-// eslint-disable-next-line global-require
+// eslint-disable-next-line global-require, @typescript-eslint/no-require-imports
 if (require('electron-squirrel-startup')) {
   app.quit();
 }
@@ -84,8 +84,6 @@ ipcMain.handle('openFolder', async (_event, relativePathToOpen) => {
 ipcMain.handle('openWithFileSelected', async (_event, relativePathToOpen) => {
   await shell.showItemInFolder(path.resolve('./', relativePathToOpen));
 });
-
-
 
 ipcMain.on(EVENT_NAMES.runCliCommands, (event, payload) => {
   console.log(`CLI: ${payload.command}`);
