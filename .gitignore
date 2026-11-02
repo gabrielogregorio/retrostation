@@ -96,3 +96,10 @@ out/
 jsons
 static/workers/**/*.js
 
+
+# Files on their way out of the project, kept out of git
+trash/
+
+# Keys
+*.pem
+*.key

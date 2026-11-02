@@ -1,0 +1,80 @@
+name: check lint
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main, dev]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Lint (ESLint, TypeScript, Prettier, ShellCheck)
+    timeout-minutes: 8
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup-environment
+
+      - name: TypeScript
+        run: npm run typecheck
+
+      - name: ESLint
+        run: npm run lint
+
+      - name: Prettier (also parses the workflow files)
+        run: |
+          npm run format:check
+          node node_modules/prettier/bin/prettier.cjs --check ".github/**/*.yml"
+
+      - name: ShellCheck
+        run: shellcheck --severity=warning run-tests.sh .github/scripts/*.sh static/initialSetup/retrostation.sh
+
+      - name: Scripts are executable in git
+        run: |
+          bad=$(git ls-files -s '*.sh' | awk '$1 != "100755" {print $4}')
+          if [[ -n "$bad" ]]; then
+            for f in $bad; do echo "::error file=$f::not executable in git: git update-index --chmod=+x $f"; done
+            exit 1
+          fi
+
+      - name: React and React DOM are the same version
+        run: |
+          react=$(node -p "require('./node_modules/react/package.json').version")
+          react_dom=$(node -p "require('./node_modules/react-dom/package.json').version")
+          if [[ "$react" != "$react_dom" ]]; then
+            echo "::error::react is $react and react-dom is $react_dom: the app opens as a blank screen"
+            exit 1
+          fi
+
+      - name: Actions are pinned to a commit hash
+        run: |
+          bad=$(grep -rnE '^\s*(- )?uses:\s' .github | grep -vE 'uses:\s+\./' | grep -vE '@[0-9a-f]{40}( |$)' || true)
+          if [[ -n "$bad" ]]; then
+            echo "$bad" | while IFS=: read -r f l _; do echo "::error file=$f,line=$l::pin this action to a full commit hash (# vX.Y.Z as comment)"; done
+            exit 1
+          fi
+
+      - name: Jobs that write to the repository do not leave the token to the build
+        run: |
+          bad=$(grep -lE 'contents: write' .github/workflows/*.yml | xargs -r grep -lE 'setup-environment|npm (ci|install|run)' | xargs -r grep -LE 'persist-credentials: false' || true)
+          if [[ -n "$bad" ]]; then
+            echo "$bad" | while read -r f; do echo "::error file=$f::set persist-credentials: false on the checkout of this workflow"; done
+            exit 1
+          fi
+
+  audit:
+    name: Audit dependencies
+    if: github.event_name == 'pull_request'
+    timeout-minutes: 5
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Packages that ship with the app (no known vulnerability)
+        run: npm audit --omit=dev
+
+      - name: Build tools (no high or critical vulnerability)
+        run: npm audit --audit-level=high

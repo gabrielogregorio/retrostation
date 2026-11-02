@@ -1,0 +1,134 @@
+name: create tag and release on merge pr
+
+on:
+  pull_request:
+    types: [closed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  version:
+    name: read the version
+    # A release comes only from a PR of a release/X.Y.Z branch of this repository.
+    if: >-
+      github.event.pull_request.merged == true
+      && startsWith(github.event.pull_request.head.ref, 'release/')
+      && github.event.pull_request.head.repo.full_name == github.repository
+    timeout-minutes: 3
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.release.outputs.version }}
+    steps:
+      - name: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.merge_commit_sha }}
+          persist-credentials: false
+
+      - name: validate the release branch
+        id: release
+        env:
+          RELEASE_BRANCH: ${{ github.event.pull_request.head.ref }}
+        run: echo "version=$(.github/scripts/release-version.sh "$RELEASE_BRANCH")" >> "$GITHUB_OUTPUT"
+
+  build:
+    name: build for ${{ matrix.target }}
+    needs: version
+    timeout-minutes: 20
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            target: linux-x64
+          - runner: windows-2025
+            target: windows-x64
+    steps:
+      - name: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.merge_commit_sha }}
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup-environment
+        with:
+          electron: 'true'
+
+      - name: package the app
+        shell: bash
+        run: |
+          npm run build:workers
+          npm run package
+
+      - name: zip the Linux build
+        if: ${{ runner.os == 'Linux' }}
+        env:
+          ARCHIVE: retrostation-${{ needs.version.outputs.version }}-${{ matrix.target }}.zip
+        run: (cd out && zip -qr "../$ARCHIVE" .)
+
+      - name: zip the Windows build
+        if: ${{ runner.os == 'Windows' }}
+        shell: pwsh
+        env:
+          ARCHIVE: retrostation-${{ needs.version.outputs.version }}-${{ matrix.target }}.zip
+        run: Compress-Archive -Path out/* -DestinationPath $env:ARCHIVE
+
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: build-${{ matrix.target }}
+          path: retrostation-*.zip
+          if-no-files-found: error
+          retention-days: 14
+
+  publish:
+    name: create tag and release
+    needs: [version, build]
+    timeout-minutes: 5
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.merge_commit_sha }}
+          persist-credentials: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: write the checksums and the notes
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          VERSION: ${{ needs.version.outputs.version }}
+        run: |
+          (cd dist && sha256sum ./* > SHA256SUMS)
+          cat dist/SHA256SUMS
+          # PR text goes through env + a file, never straight into the script
+          printf '%s\n\n%s\n' "${PR_TITLE#Release v$VERSION - }" "${PR_BODY//\[...autoGenerate\]/}" > release-notes.md
+
+      - name: create tag and release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MERGE_SHA: ${{ github.event.pull_request.merge_commit_sha }}
+          VERSION: ${{ needs.version.outputs.version }}
+        run: |
+          prerelease=false
+          [[ "$VERSION" == *-* ]] && prerelease=true
+          gh release create "v$VERSION" dist/* \
+            --target "$MERGE_SHA" \
+            --title "Retrostation v$VERSION" \
+            --notes-file release-notes.md \
+            --generate-notes \
+            --prerelease="$prerelease" \
+            --latest="$([[ $prerelease == true ]] && echo false || echo true)"

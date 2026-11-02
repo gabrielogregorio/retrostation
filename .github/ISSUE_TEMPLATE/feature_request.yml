@@ -1,0 +1,22 @@
+name: Feature request
+description: A new way to browse, filter or start games, or a better setup
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What you are trying to do and what gets in the way today
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: The solution you would like
+      description: The launcher ships no games, emulators or copyrighted material, and has no feature that downloads them.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered

@@ -1,0 +1,29 @@
+version: 2
+updates:
+  - package-ecosystem: 'github-actions'
+    directories: ['/', '/.github/actions/*']
+    schedule:
+      interval: 'monthly'
+    cooldown:
+      default-days: 3
+    labels: ['ci', 'dependencies']
+    commit-message:
+      prefix: 'Bump'
+
+  - package-ecosystem: 'npm'
+    directory: '/'
+    schedule:
+      interval: 'monthly'
+    cooldown:
+      default-days: 3
+    labels: ['dependencies']
+    commit-message:
+      prefix: 'Bump'
+    # These only work when they move together: different versions open a blank screen or break the build.
+    groups:
+      react:
+        patterns: ['react', 'react-dom', '@types/react', '@types/react-dom']
+      electron-forge:
+        patterns: ['@electron-forge/*', '@electron/fuses']
+      typescript-eslint:
+        patterns: ['@typescript-eslint/*']

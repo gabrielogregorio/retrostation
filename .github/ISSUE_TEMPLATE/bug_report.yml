@@ -1,0 +1,54 @@
+name: Bug report
+description: The launcher does not open, a game does not start or the library does not refresh
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Include the error shown on the screen or in the terminal.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the launcher
+        2. Pick a platform
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The version in the release you downloaded
+      placeholder: 2.0.0
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System
+      description: Operating system, and the file system of the drive when it runs from a USB stick
+      placeholder: Ubuntu 24.04 on exFAT / Windows 11 on NTFS
+    validations:
+      required: true
+  - type: textarea
+    id: runner
+    attributes:
+      label: Runner entry
+      description: The entry of runnersByFolder.json, with personal paths removed
+      render: json
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Never attach games, ROMs, BIOS files or links to them.
