@@ -101,9 +101,7 @@ export const GameList = ({ games, setGameSelected }: LauncerItemProps) => {
         );
       })}
 
-      {bottomSpacer > 0 ? (
-        <div style={{ gridColumn: '1 / -1', height: bottomSpacer }} aria-hidden="true" />
-      ) : undefined}
+      {bottomSpacer > 0 ? <div style={{ gridColumn: '1 / -1', height: bottomSpacer }} aria-hidden="true" /> : undefined}
     </div>
   );
 };

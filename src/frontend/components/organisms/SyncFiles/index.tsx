@@ -47,23 +47,18 @@ export const SyncFiles = () => {
         scrapperFinished: true,
         inScrapping: false,
       }));
-
     });
 
     return () => unsubscribe();
   }, []);
 
   return (
-
     <ButtonWithSound
       type="button"
-      title='Atualizar biblioteca'
+      title="Atualizar biblioteca"
       onClick={() => handleRunScrapper()}
       className="group flex size-[46px] items-center justify-center rounded-full border border-white/10 bg-white/[0.05] text-white/70 hover:bg-white/[0.14] hover:text-white focus:scale-105 focus:border-white/70 focus:bg-white/[0.18] focus:text-white focus:shadow-focus">
-      <Icon.Refresh
-        className={`transition-all text-size5 ${scrapperResult.inScrapping ? 'animate-spin' : ''}`}
-      />
+      <Icon.Refresh className={`transition-all text-size5 ${scrapperResult.inScrapping ? 'animate-spin' : ''}`} />
     </ButtonWithSound>
-
   );
 };

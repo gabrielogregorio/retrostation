@@ -11,8 +11,8 @@ type ContextPaginationReturnType = {
 };
 
 const ContextPaginationStatus = createContext<ContextPaginationReturnType>({
-  updateGameFilteredLocal: () => { },
-  resetPagination: () => { },
+  updateGameFilteredLocal: () => {},
+  resetPagination: () => {},
   gameFilteredLocal: [],
   resetToken: 0,
 });

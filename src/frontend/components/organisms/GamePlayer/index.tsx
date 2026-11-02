@@ -123,7 +123,6 @@ export const GamePlayer = ({
 
           <div className="min-h-[30px]" />
         </Modal.Content>
-
       </Modal.DialogPanel>
     </Modal.Root>
   );

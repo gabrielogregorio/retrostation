@@ -55,7 +55,7 @@ export const PlataformList = () => {
   // "TODOS" na primeira posição, igual a uma aba fixa
   const orderedPlatforms = useMemo<(PlatformsType | null)[]>(
     () => [null, ...globalData.platforms],
-  [globalData.platforms],
+    [globalData.platforms],
   );
 
   const currentIndex = useMemo(

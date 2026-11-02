@@ -61,8 +61,7 @@ export const useVirtualList = ({ itemCount, listRef, overscanRows = DEFAULT_OVER
 
     const totalRows = Math.ceil(itemCount / columns);
     // distância entre o topo do conteúdo rolável e o começo da lista
-    const listOffset =
-      list.getBoundingClientRect().top - container.getBoundingClientRect().top + container.scrollTop;
+    const listOffset = list.getBoundingClientRect().top - container.getBoundingClientRect().top + container.scrollTop;
 
     const scrolledRows = Math.floor(Math.max(container.scrollTop - listOffset, 0) / rowHeight);
     const visibleRows = Math.ceil(container.clientHeight / rowHeight) + 1;

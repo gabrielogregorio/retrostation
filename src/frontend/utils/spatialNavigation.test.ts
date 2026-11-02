@@ -16,7 +16,7 @@ const createElement = (label: string, left: number, top: number, width = 200, he
       width,
       height,
     }),
-  } as unknown as FakeElement);
+  }) as unknown as FakeElement;
 
 // grade de 3 colunas x 2 linhas, como a lista de jogos
 const tiles = {

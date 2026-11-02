@@ -18,22 +18,21 @@ const KEY_CLASS =
   'text-size3 font-semibold text-white/80 hover:bg-white/[0.14] hover:text-white ' +
   'focus:scale-110 focus:border-white focus:bg-white/[0.2] focus:text-white focus:shadow-focus';
 
-const Key = ({
-  label,
-  onClick,
-  className = '',
-}: {
-  label: ReactNode;
-  onClick: () => void;
-  className?: string;
-}) => (
+const Key = ({ label, onClick, className = '' }: { label: ReactNode; onClick: () => void; className?: string }) => (
   <ButtonWithSound onClick={onClick} className={tailwindMerge(KEY_CLASS, className)}>
     {label}
   </ButtonWithSound>
 );
 
 const IconBackspace = () => (
-  <svg viewBox="0 0 24 18" className="size-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+  <svg
+    viewBox="0 0 24 18"
+    className="size-6"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round">
     <path d="M22 3H7L1 9l6 6h15a2 2 0 002-2V5a2 2 0 00-2-2zM18 9l-4 4M14 9l4 4" />
   </svg>
 );

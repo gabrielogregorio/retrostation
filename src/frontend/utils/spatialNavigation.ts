@@ -74,14 +74,14 @@ export const findCandidateInDirection = (
 
     const advance = (() => {
       switch (direction) {
-      case 'up':
-        return from.top - to.bottom;
-      case 'down':
-        return to.top - from.bottom;
-      case 'left':
-        return from.left - to.right;
-      default:
-        return to.left - from.right;
+        case 'up':
+          return from.top - to.bottom;
+        case 'down':
+          return to.top - from.bottom;
+        case 'left':
+          return from.left - to.right;
+        default:
+          return to.left - from.right;
       }
     })();
 
@@ -99,13 +99,10 @@ export const findCandidateInDirection = (
 
     const misalignment = Math.max(0, Math.max(fromStart, toStart) - Math.min(fromEnd, toEnd));
 
-    const centerDistance = isVertical
-      ? Math.abs(to.centerX - from.centerX)
-      : Math.abs(to.centerY - from.centerY);
+    const centerDistance = isVertical ? Math.abs(to.centerX - from.centerX) : Math.abs(to.centerY - from.centerY);
 
     // o centro só desempata entre candidatos igualmente sobrepostos
-    const score =
-      Math.max(advance, 0) + misalignment * MISALIGNMENT_WEIGHT + centerDistance * CENTER_TIEBREAK_WEIGHT;
+    const score = Math.max(advance, 0) + misalignment * MISALIGNMENT_WEIGHT + centerDistance * CENTER_TIEBREAK_WEIGHT;
 
     if (score < bestScore) {
       bestScore = score;

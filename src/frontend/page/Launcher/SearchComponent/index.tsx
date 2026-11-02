@@ -110,10 +110,14 @@ export const SearchComponent = ({ gamesByPlatform }: { gamesByPlatform: GamesTyp
   );
 
   // □ / F alterna favoritos, △ e Options abrem as opções rápidas
-  useInputAction('favorite', () => {
-    toggleScreen('favorites');
-    return true;
-  }, [toggleScreen]);
+  useInputAction(
+    'favorite',
+    () => {
+      toggleScreen('favorites');
+      return true;
+    },
+    [toggleScreen],
+  );
 
   useInputAction('options', () => {
     setDevOptionsIsOppened((prev) => !prev);
@@ -198,25 +202,35 @@ export const SearchComponent = ({ gamesByPlatform }: { gamesByPlatform: GamesTyp
 
             <div className="my-4 h-px w-full bg-white/10" />
 
-            <ButtonWithSound onClick={() => window.electron.openFolder(PATH_GAME_ASSETS_FOLDER)} className={QUICK_OPTION_CLASS}>
+            <ButtonWithSound
+              onClick={() => window.electron.openFolder(PATH_GAME_ASSETS_FOLDER)}
+              className={QUICK_OPTION_CLASS}>
               <Icon.Galery /> Abrir Game Assets
             </ButtonWithSound>
 
-            <ButtonWithSound onClick={() => window.electron.openFolder(PATH_PLATFORM_ASSETS_FOLDER)} className={QUICK_OPTION_CLASS}>
+            <ButtonWithSound
+              onClick={() => window.electron.openFolder(PATH_PLATFORM_ASSETS_FOLDER)}
+              className={QUICK_OPTION_CLASS}>
               <Icon.Galery /> Abrir Plataforms Assets
             </ButtonWithSound>
 
             <div className="my-4 h-px w-full bg-white/10" />
 
-            <ButtonWithSound onClick={() => window.electron.openFolder(FILE_PATH_PLATFORMS)} className={QUICK_OPTION_CLASS}>
+            <ButtonWithSound
+              onClick={() => window.electron.openFolder(FILE_PATH_PLATFORMS)}
+              className={QUICK_OPTION_CLASS}>
               <Icon.Json /> Abrir plataforms.json
             </ButtonWithSound>
 
-            <ButtonWithSound onClick={() => window.electron.openFolder(FILE_PATH_DESCRIPTIONS)} className={QUICK_OPTION_CLASS}>
+            <ButtonWithSound
+              onClick={() => window.electron.openFolder(FILE_PATH_DESCRIPTIONS)}
+              className={QUICK_OPTION_CLASS}>
               <Icon.Json /> Abrir descriptions.json
             </ButtonWithSound>
 
-            <ButtonWithSound onClick={() => window.electron.openFolder(FILE_PATH_RUNNER_BY_FOLDER)} className={QUICK_OPTION_CLASS}>
+            <ButtonWithSound
+              onClick={() => window.electron.openFolder(FILE_PATH_RUNNER_BY_FOLDER)}
+              className={QUICK_OPTION_CLASS}>
               <Icon.Json /> Abrir runnersByFolder.json
             </ButtonWithSound>
 
@@ -230,11 +244,15 @@ export const SearchComponent = ({ gamesByPlatform }: { gamesByPlatform: GamesTyp
 
             <div className="my-4 h-px w-full bg-white/10" />
 
-            <ButtonWithSound onClick={() => window.electron.openFolder(PATH_CONTENT_GAMES_FOLDER)} className={QUICK_OPTION_CLASS}>
+            <ButtonWithSound
+              onClick={() => window.electron.openFolder(PATH_CONTENT_GAMES_FOLDER)}
+              className={QUICK_OPTION_CLASS}>
               <Icon.Game /> Abrir pasta de jogos
             </ButtonWithSound>
 
-            <ButtonWithSound onClick={() => window.electron.openFolder(PATH_CONTENT_RUNNERS_FOLDER)} className={QUICK_OPTION_CLASS}>
+            <ButtonWithSound
+              onClick={() => window.electron.openFolder(PATH_CONTENT_RUNNERS_FOLDER)}
+              className={QUICK_OPTION_CLASS}>
               <Icon.Emulator /> Abrir pasta de emuladores
             </ButtonWithSound>
 
@@ -304,7 +322,10 @@ export const SearchComponent = ({ gamesByPlatform }: { gamesByPlatform: GamesTyp
               className="ml-1 flex size-9 items-center justify-center rounded-full text-white/60 hover:bg-white/10 hover:text-white focus:bg-white/20 focus:text-white">
               <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.7">
                 <rect x="2" y="5.5" width="20" height="13" rx="2.5" />
-                <path d="M6 9.5h.01M10 9.5h.01M14 9.5h.01M18 9.5h.01M6 13h.01M18 13h.01M9 15.8h6" strokeLinecap="round" />
+                <path
+                  d="M6 9.5h.01M10 9.5h.01M14 9.5h.01M18 9.5h.01M6 13h.01M18 13h.01M9 15.8h6"
+                  strokeLinecap="round"
+                />
               </svg>
             </ButtonWithSound>
           </div>

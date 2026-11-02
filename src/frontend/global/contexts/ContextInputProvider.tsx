@@ -25,8 +25,7 @@ const ContextInput = createContext<ContextInputType>({
 const TEXT_INPUT_TAGS = ['INPUT', 'TEXTAREA'];
 
 const isTypingTarget = (element: Element | null) =>
-  Boolean(element && TEXT_INPUT_TAGS.includes(element.tagName)) ||
-  Boolean((element as HTMLElement)?.isContentEditable);
+  Boolean(element && TEXT_INPUT_TAGS.includes(element.tagName)) || Boolean((element as HTMLElement)?.isContentEditable);
 
 const KEY_DIRECTIONS: Record<string, NavDirection> = {
   ArrowUp: 'up',
@@ -236,8 +235,5 @@ export const useInputAction = (type: InputActionType, handler: ActionHandler, de
     handlerRef.current = handler;
   });
 
-  useEffect(
-    () => subscribe(type, (action) => handlerRef.current(action)),
-    [subscribe, type, ...deps],
-  );
+  useEffect(() => subscribe(type, (action) => handlerRef.current(action)), [subscribe, type, ...deps]);
 };
