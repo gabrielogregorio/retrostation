@@ -47,5 +47,8 @@ Run what the change can break: lint for a config tweak, unit for logic, the smok
   desktop through D-Bus even under Xvfb: a run that clicked every button opened dozens of file manager windows. The test
   also starts the app with `DBUS_SESSION_BUS_ADDRESS=disabled:`. Never widen that selector.
 - **Forge 8 changed the main entry** to `.webpack/main/index.cjs`.
+- **No `backdrop-filter` in the interface.** A 6 px blur on the top bar, over the moving bubbles, took the idle CPU of
+  the smoke test from 29% to 103% of a core. Use the fake glass of `aero.css`. Look and feel rules are in
+  `docs/look-and-feel.md`.
 - **A build for testing does not go to the USB stick.** A cluster there is 256 KB, so `node_modules` takes 11 GB against
   about 550 MB on ext4. Validate on an internal disk.
