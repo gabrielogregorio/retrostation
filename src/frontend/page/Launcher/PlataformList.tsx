@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef } from 'react';
+import { playSound } from '@/components/organisms/ButtonSound/sound';
 import { ButtonWithSound } from '@/components/organisms/ButtonSound';
 import { useFiltersContext } from '@/global/contexts/ContextFiltersProvider';
 import { useGlobalDataContext } from '@/global/contexts/ContextGlobalUtiLDataProvider';
@@ -23,7 +24,7 @@ const IconArrow = ({ className = '' }: { className?: string }) => (
 );
 
 const IconAllPlatforms = () => (
-  <svg viewBox="0 0 24 24" className="size-8" fill="none" stroke="currentColor" strokeWidth="1.6">
+  <svg viewBox="0 0 24 24" className="size-6 text-[#1a63cf]" fill="none" stroke="currentColor" strokeWidth="1.8">
     <rect x="3" y="3" width="7.5" height="7.5" rx="2" />
     <rect x="13.5" y="3" width="7.5" height="7.5" rx="2" />
     <rect x="3" y="13.5" width="7.5" height="7.5" rx="2" />
@@ -31,9 +32,7 @@ const IconAllPlatforms = () => (
   </svg>
 );
 
-const TILE_BASE_CLASS =
-  'group relative shrink-0 select-none rounded-[20px] border border-white/10 bg-white/[0.04] px-5 py-3 backdrop-blur-md ' +
-  'hover:bg-white/[0.12] focus:bg-white/[0.14] focus:scale-[1.06] focus:border-white/70 focus:shadow-focus';
+const TILE_BASE_CLASS = 'aero-gel aero-focus group shrink-0 select-none py-[7px] pl-[10px] pr-5 focus:scale-[1.06]';
 
 export const PlataformList = () => {
   const { filters, setFilters } = useFiltersContext();
@@ -47,6 +46,7 @@ export const PlataformList = () => {
   // sem resetPagination aqui: a memória de cada aba devolve a página certa
   const selectPlatform = useCallback(
     (platform: PlatformsType | null) => {
+      playSound('tab');
       setFilters((prev) => ({ ...prev, platform }));
     },
     [setFilters],
@@ -93,13 +93,13 @@ export const PlataformList = () => {
       <ButtonWithSound
         onClick={scrollLeft}
         aria-label="rolar plataformas para a esquerda"
-        className="absolute left-0 z-20 flex h-[74px] w-[52px] items-center justify-center rounded-full bg-gradient-to-r from-deep-900/90 to-transparent text-white/60 hover:text-white focus:text-white">
-        <IconArrow className="text-size6" />
+        className="aero-orb aero-focus absolute left-1 z-20 size-[40px]">
+        <IconArrow className="text-size4" />
       </ButtonWithSound>
 
       <div
         ref={scrollRef}
-        className="horizontal-hidden-scrollbar flex w-full items-center gap-3 overflow-x-auto px-[56px] py-2">
+        className="horizontal-hidden-scrollbar flex w-full items-center gap-3 overflow-x-auto px-[60px] py-3">
         {orderedPlatforms.map((platform) => {
           const isSelected =
             platform === null ? filters.platform === null : filters.platform?.folder === platform.folder;
@@ -110,12 +110,9 @@ export const PlataformList = () => {
               ref={isSelected ? selectedRef : undefined}
               title={platform ? platform.folder.join('  |  ') : 'Todas as plataformas'}
               onClick={() => selectPlatform(platform)}
-              className={tailwindMerge(
-                TILE_BASE_CLASS,
-                isSelected ? 'border-white/60 bg-white/[0.16] shadow-tile' : '',
-              )}>
+              className={tailwindMerge(TILE_BASE_CLASS, isSelected ? 'aero-gel-blue' : '')}>
               <div className="flex items-center gap-3">
-                <div className="flex size-[42px] items-center justify-center text-white/80">
+                <div className="aero-badge flex size-[40px] items-center justify-center rounded-full">
                   {platform?.imageSrc ? (
                     <img
                       src={resolveRelativePaths(`${PATH_API_PLATFORMS_ASSETS_FOLDER}${platform.imageSrc}`)}
@@ -123,29 +120,20 @@ export const PlataformList = () => {
                       height={120}
                       draggable={false}
                       alt=""
-                      className="size-[42px] object-contain drop-shadow-[0_4px_10px_rgba(0,0,0,0.6)]"
+                      className="size-[30px] object-contain drop-shadow-[0_2px_3px_rgba(0,40,90,0.45)]"
                     />
                   ) : (
                     <IconAllPlatforms />
                   )}
                 </div>
 
-                <div className="flex flex-col items-start">
-                  <span
-                    className={tailwindMerge(
-                      'whitespace-nowrap text-[15px] uppercase tracking-[0.14em] text-white/60 transition-colors',
-                      isSelected ? 'text-white' : 'group-hover:text-white/90 group-focus:text-white',
-                    )}>
-                    {platform?.name ?? 'Todos'}
-                  </span>
-
-                  <span
-                    className={tailwindMerge(
-                      'mt-1 h-[3px] rounded-full bg-white transition-all duration-75 ease-console',
-                      isSelected ? 'w-full opacity-100' : 'w-0 opacity-0',
-                    )}
-                  />
-                </div>
+                <span
+                  className={tailwindMerge(
+                    'whitespace-nowrap text-[15px] font-semibold tracking-[0.04em]',
+                    isSelected ? '' : 'text-[color:var(--aero-ink-soft)] group-focus:text-[color:var(--aero-ink)]',
+                  )}>
+                  {platform?.name ?? 'Todos'}
+                </span>
               </div>
             </ButtonWithSound>
           );
@@ -155,8 +143,8 @@ export const PlataformList = () => {
       <ButtonWithSound
         onClick={scrollRight}
         aria-label="rolar plataformas para a direita"
-        className="absolute right-0 z-20 flex h-[74px] w-[52px] items-center justify-center rounded-full bg-gradient-to-l from-deep-900/90 to-transparent text-white/60 hover:text-white focus:text-white">
-        <IconArrow className="rotate-180 text-size6" />
+        className="aero-orb aero-focus absolute right-1 z-20 size-[40px]">
+        <IconArrow className="rotate-180 text-size4" />
       </ButtonWithSound>
     </div>
   );

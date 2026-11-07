@@ -19,7 +19,7 @@ const MILLISECONDS_PER_SECOND = 1000;
 const STAT_UTIME_INDEX = 11;
 const STAT_STIME_INDEX = 12;
 const STAT_PARENT_INDEX = 1;
-const EXPECTED_TITLE = 'RETROSTATION';
+const EXPECTED_TITLE = 'Retrostation';
 // Only these tabs: other buttons open folders in the file manager of the real desktop or start games.
 const PLATFORM_TAB_SELECTOR = '.horizontal-hidden-scrollbar button';
 

@@ -31,11 +31,11 @@ export const GameList = ({ games, setGameSelected }: LauncerItemProps) => {
       ref={gridRef}
       // card 20% menor em w e h (289x385 -> 230x307): a grade encaixa
       // quantas colunas couberem, em vez de esticar o card para preencher
-      className="mt-6 grid grid-cols-[repeat(auto-fill,minmax(150px,230px))] justify-center gap-5 lg:gap-6"
+      className="mt-6 grid grid-cols-[repeat(auto-fill,minmax(150px,230px))] justify-center gap-x-6 gap-y-14"
       key="default-cards">
       {topSpacer > 0 ? <div style={{ gridColumn: '1 / -1', height: topSpacer }} aria-hidden="true" /> : undefined}
 
-      {visibleGames.map((game) => {
+      {visibleGames.map((game, index) => {
         const isFavorite = game.files.find((file) => {
           if (!userData) {
             return false;
@@ -54,9 +54,10 @@ export const GameList = ({ games, setGameSelected }: LauncerItemProps) => {
             onClick={() => setGameSelected(game)}
             data-nodo={`data-nodo-${game.name}-${pathResolved.gameRelativePathOrFolder}`}
             data-virtual-item="true"
-            className="group relative select-none rounded-2xl text-left focus:z-20 focus:scale-[1.06]">
-            {/* capa */}
-            <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] shadow-tile transition-all duration-75 ease-console group-hover:border-white/40 group-focus:border-white group-focus:shadow-focus">
+            // cards enter one after the other on the first screen; while scrolling they just appear
+            style={startIndex === 0 ? { animationDelay: `${Math.min(index, 18) * 28}ms` } : undefined}
+            className={`aero-card group relative select-none text-left ${startIndex === 0 ? 'aero-card-in' : ''}`}>
+            <div className="aero-card-frame">
               {gameImage ? (
                 <img
                   src={gameImage}
@@ -65,38 +66,37 @@ export const GameList = ({ games, setGameSelected }: LauncerItemProps) => {
                   draggable={false}
                   alt=""
                   loading="lazy"
-                  className="aspect-[3/4] w-full object-cover brightness-[0.88] transition-all duration-75 ease-console group-hover:brightness-100 group-focus:scale-[1.04] group-focus:brightness-110"
+                  className="aspect-[3/4] w-full object-cover"
                 />
               ) : (
-                <div className="flex aspect-[3/4] w-full items-center justify-center bg-gradient-to-br from-deep-600 to-deep-800 text-size1 text-white/40">
-                  Sem imagem
+                <div className="aero-card-empty flex aspect-[3/4] w-full items-center justify-center px-3 text-center text-size2 font-semibold">
+                  {game.name}
                 </div>
               )}
 
-              {/* brilho que aparece quando o item está selecionado */}
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-80" />
+              <div className="aero-card-gloss" />
 
               {isFavorite ? (
-                <Icon.Star className="absolute right-2 top-2 size-[34px] rounded-full bg-black/60 p-[6px] fill-yellow-400 stroke-white/30 backdrop-blur-md" />
+                <span className="aero-badge absolute right-3 top-3 grid size-[34px] place-items-center rounded-full">
+                  <Icon.Star className="size-[22px] fill-[#ffc21a] stroke-[#a77700]" />
+                </span>
               ) : undefined}
 
               {findPlatform ? (
-                <div className="absolute bottom-2 right-2 rounded-full border border-white/15 bg-black/45 p-[6px] backdrop-blur-md">
+                <span className="aero-badge absolute bottom-3 right-3 grid size-[38px] place-items-center rounded-full">
                   <img
                     src={resolveRelativePaths(`${PATH_API_PLATFORMS_ASSETS_FOLDER}${findPlatform.imageSrc}`)}
                     width={120}
                     height={120}
                     draggable={false}
                     alt=""
-                    className="size-[28px] object-contain"
+                    className="size-[26px] object-contain"
                   />
-                </div>
+                </span>
               ) : undefined}
             </div>
 
-            <div className="mt-3 truncate px-1 text-size2 font-semibold text-white/65 transition-colors duration-75 group-hover:text-white group-focus:text-white">
-              {game.name}
-            </div>
+            <div className="aero-card-title mt-2 truncate px-1 text-size2 font-semibold">{game.name}</div>
           </ButtonWithSound>
         );
       })}

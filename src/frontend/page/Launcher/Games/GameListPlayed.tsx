@@ -44,8 +44,8 @@ export const GameListPlayed = ({ games, setGameSelected }: LauncerItemProps) => 
             key={`time-game-cards-${game.name}-${pathResolved.gameRelativePathOrFolder}`}
             onClick={() => setGameSelected(game)}
             data-virtual-item="true"
-            className="group flex w-full select-none items-center gap-5 rounded-2xl border border-white/10 bg-white/[0.04] p-3 text-left backdrop-blur-md hover:bg-white/[0.1] focus:scale-[1.01] focus:border-white/70 focus:bg-white/[0.14] focus:shadow-focus">
-            <div className="shrink-0 overflow-hidden rounded-xl">
+            className="aero-glass aero-focus aero-card-in group flex w-full select-none items-center gap-5 rounded-2xl p-3 text-left transition-transform duration-200 focus:scale-[1.01]">
+            <div className="relative shrink-0 overflow-hidden rounded-xl border border-white shadow-[0_0_0_1px_rgba(70,130,190,0.45)]">
               {gameImage ? (
                 <img
                   src={gameImage}
@@ -54,26 +54,28 @@ export const GameListPlayed = ({ games, setGameSelected }: LauncerItemProps) => 
                   draggable={false}
                   alt=""
                   loading="lazy"
-                  className="h-[110px] w-[170px] object-cover brightness-90 transition-all duration-75 group-focus:brightness-110"
+                  className="h-[110px] w-[170px] object-cover"
                 />
               ) : (
-                <div className="flex h-[110px] w-[170px] items-center justify-center bg-gradient-to-br from-deep-600 to-deep-800 text-size1 text-white/40">
+                <div className="aero-card-empty flex h-[110px] w-[170px] items-center justify-center text-size1">
                   Sem imagem
                 </div>
               )}
             </div>
 
-            <div className="flex flex-1 flex-col gap-2">
-              <h3 className="flex items-center gap-2 text-size4 font-semibold capitalize text-white/85 group-focus:text-white">
+            <div className="relative flex flex-1 flex-col gap-2">
+              <h3 className="flex items-center gap-2 text-size4 font-semibold capitalize text-[color:var(--aero-ink)]">
                 {game.name}
-                {isFavorite ? <Icon.Star className="size-5 fill-yellow-400 stroke-white/20" /> : undefined}
+                {isFavorite ? <Icon.Star className="size-5 fill-[#ffc21a] stroke-[#a77700]" /> : undefined}
               </h3>
 
               {playHistoric ? (
-                <div className="flex items-center gap-2 text-white/55">
+                <div className="flex items-center gap-2 text-[color:var(--aero-ink-soft)]">
                   <Icon.Clock />
-                  <span className="text-size1 uppercase tracking-[0.14em]">Tempo jogado</span>
-                  <span className="text-size2 text-white/80">{formatDuration(playHistoric.elapsedSeconds || 0)}</span>
+                  <span className="text-size1 tracking-[0.06em]">Tempo jogado</span>
+                  <span className="aero-gel aero-gel-green px-3 py-[2px] text-size2 font-semibold">
+                    {formatDuration(playHistoric.elapsedSeconds || 0)}
+                  </span>
                 </div>
               ) : undefined}
             </div>

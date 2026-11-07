@@ -1,4 +1,4 @@
-<html>
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <title>Retrostation</title>
@@ -15,7 +15,7 @@
       }
 
       * {
-        font-family: 'Segoe UI', 'SF Pro Display', 'Inter', sans-serif !important;
+        font-family: 'Segoe UI', 'Selawik', system-ui, 'Noto Sans', Tahoma, sans-serif !important;
         font-weight: 500;
         font-style: normal;
 
@@ -28,17 +28,9 @@
         width: 100vw;
         font-size: 16px;
         overflow: hidden;
-        color: #e7ecf5;
         letter-spacing: 0.01em;
-        background-color: #060a14;
-        /* fundo em gradiente azul profundo, no clima da home do console */
-        background-image:
-          radial-gradient(120% 80% at 50% -15%, #29456f 0%, rgba(19, 32, 56, 0) 60%),
-          radial-gradient(90% 60% at 100% 100%, rgba(61, 139, 255, 0.18) 0%, rgba(6, 10, 20, 0) 70%),
-          linear-gradient(180deg, #132038 0%, #0b1222 45%, #060a14 100%);
-        background-size: cover;
-        background-attachment: fixed;
-        background-repeat: no-repeat;
+        /* sky colors live in aero.css */
+        background-color: #e6f5ff;
       }
 
       /* anel de foco único para teclado, mouse, toque e controle */
@@ -52,25 +44,6 @@
       textarea:focus-visible,
       [tabindex]:focus-visible {
         outline: none;
-      }
-
-      .vertical-scrollbar::-webkit-scrollbar {
-        width: 10px;
-      }
-
-      .vertical-scrollbar::-webkit-scrollbar-track {
-        border: none;
-        background: rgba(255, 255, 255, 0.04);
-      }
-
-      .vertical-scrollbar::-webkit-scrollbar-thumb {
-        border: none;
-        background: rgba(255, 255, 255, 0.35);
-        border-radius: 999px;
-      }
-
-      .vertical-scrollbar::-webkit-scrollbar-thumb:hover {
-        background: rgba(255, 255, 255, 0.6);
       }
 
       .horizontal-hidden-scrollbar::-webkit-scrollbar {

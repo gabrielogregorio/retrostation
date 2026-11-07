@@ -8,24 +8,7 @@ module.exports = {
         backgroundButton: 'rgb(255 255 255 / 0.08)',
         backgroundButtonHover: 'rgb(255 255 255 / 0.16)',
 
-        // paleta inspirada na interface do PS5 (sem copiar as cores exatas)
-        deep: {
-          900: '#060a14',
-          800: '#0b1222',
-          700: '#132038',
-          600: '#1b2c4c',
-          500: '#24395f',
-        },
-        accent: {
-          DEFAULT: '#3d8bff',
-          soft: '#7db4ff',
-          deep: '#1b4fb0',
-        },
-        surface: {
-          DEFAULT: 'rgb(255 255 255 / 0.06)',
-          strong: 'rgb(255 255 255 / 0.12)',
-          line: 'rgb(255 255 255 / 0.14)',
-        },
+        // the Frutiger Aero palette lives in src/frontend/aero.css as CSS variables
       },
       fontSize: {
         size1: '15px',
@@ -34,11 +17,6 @@ module.exports = {
         size4: '21px',
         size5: '23px',
         size6: '30px',
-      },
-      boxShadow: {
-        focus: '0 0 0 3px rgba(255,255,255,0.95), 0 18px 45px -12px rgba(0,0,0,0.85)',
-        tile: '0 16px 40px -18px rgba(0,0,0,0.9)',
-        hero: '0 40px 80px -30px rgba(0,0,0,0.95)',
       },
       animation: {
         fadeIn: 'fadeIn .15s ease-in-out',

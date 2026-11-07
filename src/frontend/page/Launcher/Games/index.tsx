@@ -38,7 +38,7 @@ export const Games = ({ runnersByFolderAvailableInThisPlatform }: LauncerItemPro
       />
 
       {!inLoading ? (
-        <div key="data" className="animate-fadeInUp">
+        <div key="data">
           {filters.screen === 'favorites' || filters.screen === 'home' ? (
             <GameList games={gameFilteredLocal} setGameSelected={setGameSelected} key={filters.screen} />
           ) : (
@@ -48,15 +48,15 @@ export const Games = ({ runnersByFolderAvailableInThisPlatform }: LauncerItemPro
       ) : (
         <div className="mt-6 grid grid-cols-[repeat(auto-fill,minmax(150px,230px))] justify-center gap-5 lg:gap-6">
           {SKELETON_TILES.map((tile) => (
-            <div key={tile} className="aspect-[3/4] animate-pulse rounded-2xl bg-white/[0.06]" />
+            <div key={tile} className="aero-glass aspect-[3/4] animate-pulse rounded-[14px]" />
           ))}
         </div>
       )}
 
       {isEmpty ? (
-        <div className="mt-24 flex flex-col items-center justify-center gap-3 text-center">
-          <p className="text-size6 font-semibold text-white/85">Nenhum jogo por aqui</p>
-          <p className="text-size2 text-white/45">
+        <div className="aero-glass aero-window-in mx-auto mt-20 flex max-w-[560px] flex-col items-center justify-center gap-3 rounded-2xl px-10 py-8 text-center">
+          <p className="relative text-size6 font-semibold">Nenhum jogo por aqui</p>
+          <p className="relative text-size2 text-[color:var(--aero-ink-soft)]">
             Ajuste a busca, troque de plataforma ou atualize a biblioteca no ícone de sincronizar.
           </p>
         </div>

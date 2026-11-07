@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ButtonWithSound } from '@/components/organisms/ButtonSound';
 import { useFiltersContext } from '@/global/contexts/ContextFiltersProvider';
 import { useGlobalDataContext } from '@/global/contexts/ContextGlobalUtiLDataProvider';
-import { handleClickSound, handleKeyboardSound } from '@/components/organisms/ButtonSound/sound';
+import { handleClickSound, handleKeyboardSound, playSound } from '@/components/organisms/ButtonSound/sound';
 import { SyncFiles } from '@/components/organisms/SyncFiles';
 import { callFilterWorker } from '@/frontend/workers/callFilterWorker';
 import { useDebounce } from '@/hooks/useDebounce';
@@ -14,9 +14,12 @@ import { usePaginationContext } from '@/global/contexts/ContextPaginationProvide
 import { useInputAction, useInputContext } from '@/global/contexts/ContextInputProvider';
 import { GamesType } from '@/types/all';
 import { PlataformList } from '@/page/Launcher/PlataformList';
+import { ControllerStatus } from '@/components/organisms/ControllerStatus';
 import { Modal } from '@/components/molecules/Modal';
 import { VirtualKeyboard } from '@/components/organisms/VirtualKeyboard';
 import { tailwindMerge } from '@/libs/tailwindMerge';
+import { AeroLogo } from '@/components/molecules/AeroLogo';
+import { SoundToggle } from '@/components/organisms/SoundToggle';
 import {
   FILE_PATH_DESCRIPTIONS,
   FILE_PATH_GAMES,
@@ -32,12 +35,11 @@ import {
 const seedDay = Number(new Date().toLocaleString().split(',')[0].replace(/\//g, ''));
 
 const QUICK_OPTION_CLASS =
-  'flex w-full items-center justify-start gap-3 rounded-xl px-4 py-3 text-size2 font-semibold text-white/75 ' +
-  'hover:bg-white/10 hover:text-white focus:bg-white/[0.16] focus:text-white focus:shadow-focus';
+  'aero-gel aero-focus flex w-full items-center justify-start gap-3 rounded-[10px] px-4 py-[10px] text-size2 font-semibold';
 
-const TOOL_BUTTON_CLASS =
-  'flex size-[46px] items-center justify-center rounded-full border border-white/10 bg-white/[0.05] text-white/70 ' +
-  'hover:bg-white/[0.14] hover:text-white focus:bg-white/[0.18] focus:text-white focus:scale-105 focus:border-white/70 focus:shadow-focus';
+const TOOL_BUTTON_CLASS = 'aero-orb aero-focus size-[48px]';
+
+const SEPARATOR = <div className="my-3 h-px w-full bg-gradient-to-r from-transparent via-[#7fb2e0] to-transparent" />;
 
 export const SearchComponent = ({ gamesByPlatform }: { gamesByPlatform: GamesType[] }) => {
   const { filters, setFilters } = useFiltersContext();
@@ -104,6 +106,7 @@ export const SearchComponent = ({ gamesByPlatform }: { gamesByPlatform: GamesTyp
 
   const toggleScreen = useCallback(
     (screen: 'favorites' | 'time-game') => {
+      playSound('toggle');
       setFilters((prev) => ({ ...prev, screen: prev.screen === screen ? 'home' : screen }));
     },
     [setFilters],
@@ -159,16 +162,18 @@ export const SearchComponent = ({ gamesByPlatform }: { gamesByPlatform: GamesTyp
       {/* busca com teclado na tela: dá para digitar só com o controle ou no toque */}
       <Modal.Root isOpen={keyboardIsOpened} onClose={() => setKeyboardIsOpened(false)}>
         <Modal.Content>
-          <Modal.DialogPanel className="flex w-[min(900px,94vw)] flex-col items-center px-10 py-8">
-            <Modal.DialogTitle className="text-size1 uppercase tracking-[0.18em] text-white/50">
-              Pesquisar
-            </Modal.DialogTitle>
+          <Modal.DialogPanel
+            windowTitle="Pesquisar"
+            onClose={() => setKeyboardIsOpened(false)}
+            className="w-[min(900px,94vw)]"
+            bodyClassName="items-center px-10 py-7">
+            <Modal.DialogTitle className="sr-only">Pesquisar</Modal.DialogTitle>
 
-            <div className="mt-4 flex min-h-[64px] w-full items-center gap-3 rounded-2xl border border-white/15 bg-black/40 px-6">
-              <span className="flex-1 truncate text-[28px] font-semibold text-white">
-                {input || <span className="text-white/30">Digite o nome do jogo...</span>}
+            <div className="aero-field flex min-h-[60px] w-full items-center gap-3 px-6">
+              <span className="flex-1 truncate text-[26px] font-semibold">
+                {input || <span className="text-[color:var(--aero-ink-faint)]">Digite o nome do jogo...</span>}
               </span>
-              <span className="shrink-0 text-size1 uppercase tracking-[0.14em] text-white/45">
+              <span className="shrink-0 text-size1 text-[color:var(--aero-ink-soft)]">
                 {gamesFiltered.length} {gamesFiltered.length === 1 ? 'resultado' : 'resultados'}
               </span>
             </div>
@@ -186,7 +191,7 @@ export const SearchComponent = ({ gamesByPlatform }: { gamesByPlatform: GamesTyp
 
             <ButtonWithSound
               onClick={() => setKeyboardIsOpened(false)}
-              className="mt-7 rounded-full bg-white px-10 py-3 text-size2 font-semibold text-deep-900 focus:scale-[1.03] focus:shadow-focus">
+              className="aero-gel aero-gel-blue aero-focus mt-7 px-12 py-3 text-size2 font-semibold">
               Ver resultados
             </ButtonWithSound>
           </Modal.DialogPanel>
@@ -195,12 +200,12 @@ export const SearchComponent = ({ gamesByPlatform }: { gamesByPlatform: GamesTyp
 
       <Modal.Root isOpen={devOptionsIsOpened} onClose={() => setDevOptionsIsOppened(false)}>
         <Modal.Content>
-          <Modal.DialogPanel className="flex max-h-[86vh] w-[620px] flex-col overflow-y-auto vertical-scrollbar px-8 py-7">
-            <Modal.DialogTitle className="text-center text-size6 font-semibold tracking-wide">
-              Opções Rápidas
-            </Modal.DialogTitle>
-
-            <div className="my-4 h-px w-full bg-white/10" />
+          <Modal.DialogPanel
+            windowTitle="Opções rápidas"
+            onClose={() => setDevOptionsIsOppened(false)}
+            className="max-h-[86vh] w-[620px]"
+            bodyClassName="aero-scrollbar gap-2 overflow-y-auto px-7 py-5">
+            <Modal.DialogTitle className="sr-only">Opções rápidas</Modal.DialogTitle>
 
             <ButtonWithSound
               onClick={() => window.electron.openFolder(PATH_GAME_ASSETS_FOLDER)}
@@ -214,7 +219,7 @@ export const SearchComponent = ({ gamesByPlatform }: { gamesByPlatform: GamesTyp
               <Icon.Galery /> Abrir Plataforms Assets
             </ButtonWithSound>
 
-            <div className="my-4 h-px w-full bg-white/10" />
+            {SEPARATOR}
 
             <ButtonWithSound
               onClick={() => window.electron.openFolder(FILE_PATH_PLATFORMS)}
@@ -242,7 +247,7 @@ export const SearchComponent = ({ gamesByPlatform }: { gamesByPlatform: GamesTyp
               <Icon.Json /> Abrir cache de games, games.json
             </ButtonWithSound>
 
-            <div className="my-4 h-px w-full bg-white/10" />
+            {SEPARATOR}
 
             <ButtonWithSound
               onClick={() => window.electron.openFolder(PATH_CONTENT_GAMES_FOLDER)}
@@ -257,14 +262,14 @@ export const SearchComponent = ({ gamesByPlatform }: { gamesByPlatform: GamesTyp
             </ButtonWithSound>
 
             <div className="mt-6 flex flex-col">
-              <div className="text-size1 uppercase tracking-[0.14em] text-white/50">
+              <div className="text-size1 text-[color:var(--aero-ink-soft)]">
                 Games sem imagem nesse filtro: {gamesWithoutImages.length}
               </div>
 
               <textarea
                 rows={8}
                 readOnly
-                className="vertical-scrollbar mt-2 rounded-xl border border-white/15 bg-black/30 p-3 text-white/80"
+                className="aero-scrollbar mt-2 rounded-lg border border-[#7fb2e0] bg-white p-3 text-[color:var(--aero-ink)] shadow-[inset_0_2px_4px_rgba(0,50,110,0.15)]"
                 value={gamesWithoutImages.join('\n')}
               />
             </div>
@@ -272,17 +277,20 @@ export const SearchComponent = ({ gamesByPlatform }: { gamesByPlatform: GamesTyp
         </Modal.Content>
       </Modal.Root>
 
-      <header className="relative z-40 border-b border-white/10 bg-gradient-to-b from-black/55 to-black/10 px-8 pb-3 pt-4 backdrop-blur-2xl">
-        <h1 className="text-size4 font-semibold uppercase tracking-[0.42em] text-white">Retrostation</h1>
+      <header className="aero-bar relative z-40 px-8 pb-2 pt-3">
+        <div className="flex items-center justify-between">
+          <AeroLogo />
+          <ControllerStatus />
+        </div>
 
-        <div className="mt-2">
+        <div className="mt-1">
           <PlataformList />
         </div>
 
         {/* busca + atalhos principais */}
-        <div className="mt-3 flex items-center gap-4">
-          <div className="group relative flex h-[52px] flex-1 items-center rounded-full border border-white/10 bg-white/[0.05] px-5 backdrop-blur-md focus-within:border-white/60 focus-within:bg-white/[0.12] focus-within:shadow-focus">
-            <Icon.CursorArrowRipple className="mr-3 size-6 shrink-0 text-white/50" />
+        <div className="mt-1 flex items-center gap-4">
+          <div className="aero-field aero-focus-within group relative flex h-[50px] flex-1 items-center px-5">
+            <Icon.MagnifyingGlass className="mr-3 size-6 shrink-0 text-[#2f7fd0]" />
 
             <input
               ref={inputRef}
@@ -303,15 +311,15 @@ export const SearchComponent = ({ gamesByPlatform }: { gamesByPlatform: GamesTyp
                 handleKeyboardSound();
               }}
               placeholder="Pesquisar jogos..."
-              className="w-full bg-transparent text-size4 text-white placeholder:text-white/35 focus:outline-none"
+              className="w-full bg-transparent text-size4 text-[color:var(--aero-ink)] placeholder:text-[color:var(--aero-ink-faint)] focus:outline-none"
             />
 
             {input ? (
               <ButtonWithSound
-                className="ml-2 flex size-9 items-center justify-center rounded-full text-white/60 hover:bg-white/10 hover:text-white focus:bg-white/20 focus:text-white"
+                className="aero-orb aero-focus ml-2 size-8"
                 aria-label="limpar busca"
                 onClick={() => setInput('')}>
-                <Icon.XCircle className="size-6" />
+                <Icon.XMark className="size-5" />
               </ButtonWithSound>
             ) : undefined}
 
@@ -319,8 +327,8 @@ export const SearchComponent = ({ gamesByPlatform }: { gamesByPlatform: GamesTyp
               title="Teclado na tela"
               aria-label="abrir teclado na tela"
               onClick={() => setKeyboardIsOpened(true)}
-              className="ml-1 flex size-9 items-center justify-center rounded-full text-white/60 hover:bg-white/10 hover:text-white focus:bg-white/20 focus:text-white">
-              <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.7">
+              className="aero-orb aero-focus ml-2 size-8">
+              <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8">
                 <rect x="2" y="5.5" width="20" height="13" rx="2.5" />
                 <path
                   d="M6 9.5h.01M10 9.5h.01M14 9.5h.01M18 9.5h.01M6 13h.01M18 13h.01M9 15.8h6"
@@ -330,45 +338,30 @@ export const SearchComponent = ({ gamesByPlatform }: { gamesByPlatform: GamesTyp
             </ButtonWithSound>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3 pr-1">
             <SyncFiles />
 
             <ButtonWithSound
               onClick={() => toggleScreen('favorites')}
               name="favoritos"
               title="Favoritos"
-              className={tailwindMerge(
-                TOOL_BUTTON_CLASS,
-                filters.screen === 'favorites' ? 'border-white/60 bg-white/[0.18] text-white' : '',
-              )}>
-              {filters.screen === 'favorites' ? (
-                <Icon.Star className="fill-yellow-400 stroke-white/30" />
-              ) : (
-                <Icon.Star className="stroke-current" />
-              )}
+              aria-pressed={filters.screen === 'favorites'}
+              className={tailwindMerge(TOOL_BUTTON_CLASS, filters.screen === 'favorites' ? 'aero-orb-on' : '')}>
+              <Icon.Star
+                className={filters.screen === 'favorites' ? 'fill-[#ffd23f] stroke-[#a77700]' : 'stroke-current'}
+              />
             </ButtonWithSound>
 
             <ButtonWithSound
               onClick={() => toggleScreen('time-game')}
               name="por-tempo-de-jogo"
               title="Por tempo de jogo"
-              className={tailwindMerge(
-                TOOL_BUTTON_CLASS,
-                filters.screen === 'time-game' ? 'border-white/60 bg-white/[0.18] text-white' : '',
-              )}>
-              <svg
-                stroke="currentColor"
-                fill="currentColor"
-                strokeWidth="0"
-                viewBox="0 0 24 24"
-                height="23px"
-                width="23px"
-                xmlns="http://www.w3.org/2000/svg">
-                <path fill="none" d="M0 0h24v24H0z" />
-                <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z" />
-                <path d="M12.5 7H11v6l5.25 3.15.75-1.23-4.5-2.67z" />
-              </svg>
+              aria-pressed={filters.screen === 'time-game'}
+              className={tailwindMerge(TOOL_BUTTON_CLASS, filters.screen === 'time-game' ? 'aero-orb-on' : '')}>
+              <Icon.Clock />
             </ButtonWithSound>
+
+            <SoundToggle className={TOOL_BUTTON_CLASS} />
 
             <ButtonWithSound
               onClick={() => setDevOptionsIsOppened(true)}
@@ -381,16 +374,18 @@ export const SearchComponent = ({ gamesByPlatform }: { gamesByPlatform: GamesTyp
         </div>
 
         {/* resumo dos resultados */}
-        <div className="mt-2 flex min-h-[34px] select-none items-center gap-3 text-size1 text-white/50">
-          <span className="uppercase tracking-[0.14em]">{gamesFiltered.length} jogos</span>
+        <div className="mt-1 flex min-h-[34px] select-none items-center gap-3 text-size1 text-[color:var(--aero-ink-soft)]">
+          <span className="font-semibold">
+            {gamesFiltered.length} {gamesFiltered.length === 1 ? 'jogo' : 'jogos'}
+          </span>
 
           {filters.platform?.folder?.length ? (
             <div className="flex items-center gap-2">
-              <span className="text-white/25">•</span>
+              <span className="text-[color:var(--aero-ink-faint)]">•</span>
               {filters.platform.folder.map((folder) => (
                 <ButtonWithSound
                   key={folder}
-                  className="flex items-center gap-2 rounded-full px-3 py-1 text-white/55 hover:bg-white/10 hover:text-white focus:bg-white/[0.18] focus:text-white focus:shadow-focus"
+                  className="aero-gel aero-focus flex items-center gap-2 px-3 py-[3px] text-size1"
                   onClick={() => window.electron.openFolder(`${PATH_CONTENT_GAMES_FOLDER}/${folder}`)}>
                   <Icon.Folder />
                   {folder}

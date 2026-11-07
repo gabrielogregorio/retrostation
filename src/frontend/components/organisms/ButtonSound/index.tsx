@@ -36,7 +36,7 @@ export const ButtonWithSound = ({ onClick, className, focusOnHover = true, onMou
 
   return (
     <button
-      className={tailwindMerge('outline-none focus:outline-none transition-all duration-75 ease-console', className)}
+      className={tailwindMerge('outline-none focus:outline-none', className)}
       type="button"
       data-focusable="true"
       onClick={handleClick}

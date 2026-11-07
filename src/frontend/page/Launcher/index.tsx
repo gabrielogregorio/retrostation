@@ -4,6 +4,7 @@ import { AmbientBackdrop } from '@/components/molecules/AmbientBackdrop';
 import { useGlobalDataContext } from '@/global/contexts/ContextGlobalUtiLDataProvider';
 import { Games } from '@/page/Launcher/Games';
 import { SearchComponent } from '@/page/Launcher/SearchComponent';
+import { ControllerHints } from '@/components/organisms/ControllerStatus';
 
 export const Launcher = ({ isLoaded }: { isLoaded: () => void }) => {
   const [myPlatform, setMyPlatform] = useState<PlatformReturnOsVersionType | null>(null);
@@ -55,9 +56,11 @@ export const Launcher = ({ isLoaded }: { isLoaded: () => void }) => {
 
       <main
         data-scroll-container="true"
-        className="vertical-scrollbar relative z-10 flex-1 overflow-y-auto px-8 pb-10 pt-2">
+        className="aero-scrollbar relative z-10 flex-1 overflow-y-auto px-8 pb-10 pt-2">
         <Games runnersByFolderAvailableInThisPlatform={runnersByFolderAvailableInThisPlatform} />
       </main>
+
+      <ControllerHints />
     </div>
   );
 };

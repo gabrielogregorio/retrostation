@@ -14,9 +14,8 @@ const SECOND_ROW = ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L'];
 const THIRD_ROW = ['Z', 'X', 'C', 'V', 'B', 'N', 'M'];
 
 const KEY_CLASS =
-  'flex h-[52px] min-w-[52px] items-center justify-center rounded-xl border border-white/10 bg-white/[0.06] ' +
-  'text-size3 font-semibold text-white/80 hover:bg-white/[0.14] hover:text-white ' +
-  'focus:scale-110 focus:border-white focus:bg-white/[0.2] focus:text-white focus:shadow-focus';
+  'aero-gel aero-focus flex h-[50px] min-w-[52px] items-center justify-center rounded-[10px] ' +
+  'text-size3 font-semibold focus:scale-110';
 
 const Key = ({ label, onClick, className = '' }: { label: ReactNode; onClick: () => void; className?: string }) => (
   <ButtonWithSound onClick={onClick} className={tailwindMerge(KEY_CLASS, className)}>
@@ -67,7 +66,7 @@ export const VirtualKeyboard = ({ onKey, onBackspace, onClear }: Props) => (
     <div className="mt-1 flex gap-2">
       <Key label="ESPAÇO" onClick={() => onKey(' ')} className="w-[300px] text-size1 tracking-[0.2em]" />
       <Key label={<IconBackspace />} onClick={onBackspace} className="w-[110px]" aria-label="apagar" />
-      <Key label="LIMPAR" onClick={onClear} className="w-[130px] text-size1 tracking-[0.12em]" />
+      <Key label="LIMPAR" onClick={onClear} className="aero-gel-red w-[130px] text-size1 tracking-[0.12em]" />
     </div>
   </div>
 );
