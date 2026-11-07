@@ -59,6 +59,8 @@ const createWindow = (): void => {
       nodeIntegration: false,
       contextIsolation: true,
       webSecurity: false,
+      // the startup chime plays before any click
+      autoplayPolicy: 'no-user-gesture-required',
       // o renderer precisa saber em que porta o servidor de assets subiu
       additionalArguments: [`--api-port=${apiPortInUse}`],
     },

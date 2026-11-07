@@ -256,7 +256,58 @@ const Emulator = () => (
   </svg>
 );
 
+const MagnifyingGlass = ({ className = '' }: { className?: string }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
+    viewBox="0 0 24 24"
+    strokeWidth={2}
+    stroke="currentColor"
+    className={tailwindMerge('size-6', className)}>
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      d="m21 21-5.2-5.2m0 0A7.5 7.5 0 1 0 5.2 5.2a7.5 7.5 0 0 0 10.6 10.6Z"
+    />
+  </svg>
+);
+
+const SpeakerWave = ({ className = '' }: { className?: string }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
+    viewBox="0 0 24 24"
+    strokeWidth={1.8}
+    stroke="currentColor"
+    className={tailwindMerge('size-6', className)}>
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      d="M19.1 4.9a10 10 0 0 1 0 14.2M15.5 8.5a5 5 0 0 1 0 7M6.8 8.3 11 4.8v14.4l-4.2-3.5H4a1 1 0 0 1-1-1V9.3a1 1 0 0 1 1-1h2.8Z"
+    />
+  </svg>
+);
+
+const SpeakerMuted = ({ className = '' }: { className?: string }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
+    viewBox="0 0 24 24"
+    strokeWidth={1.8}
+    stroke="currentColor"
+    className={tailwindMerge('size-6', className)}>
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      d="m16 9 5 6m0-6-5 6M6.8 8.3 11 4.8v14.4l-4.2-3.5H4a1 1 0 0 1-1-1V9.3a1 1 0 0 1 1-1h2.8Z"
+    />
+  </svg>
+);
+
 export const Icon = {
+  MagnifyingGlass,
+  SpeakerWave,
+  SpeakerMuted,
   CursorArrowRipple,
   Folder,
   Emulator,
