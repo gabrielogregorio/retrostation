@@ -26,11 +26,8 @@ const IconController = ({ className = '' }: { className?: string }) => (
 
 type Toast = { id: number; text: string; connected: boolean };
 
-/**
- * Shows which controller is plugged in, and pops a balloon with a sound when one
- * connects or leaves, like the tray balloons of the time.
- */
-export const ControllerStatus = () => {
+/** Pops a balloon with a sound when a controller connects or leaves, like the tray balloons of the time. */
+export const ControllerToast = () => {
   const { connectedGamepads } = useInputContext();
   const [toast, setToast] = useState<Toast | null>(null);
   const previousIds = useRef<string[] | null>(null);
@@ -64,37 +61,43 @@ export const ControllerStatus = () => {
     return () => window.clearTimeout(timer);
   }, [connectedGamepads]);
 
+  if (!toast) {
+    return null;
+  }
+
+  return (
+    <div
+      key={toast.id}
+      role="status"
+      className="aero-glass aero-toast-in fixed right-8 top-6 z-[60] flex items-center gap-3 rounded-xl px-5 py-3">
+      <span
+        className={tailwindMerge(
+          'relative grid size-10 place-items-center rounded-full text-white',
+          toast.connected ? 'aero-key aero-key-a' : 'aero-key aero-key-b',
+        )}>
+        <IconController className="size-6" />
+      </span>
+      <span className="relative text-size2 font-semibold">{toast.text}</span>
+    </div>
+  );
+};
+
+/** Which controller is plugged in. */
+export const ControllerStatus = () => {
+  const { connectedGamepads } = useInputContext();
   const first = connectedGamepads[0];
 
   return (
-    <>
-      <div
-        className={tailwindMerge(
-          'aero-gel flex items-center gap-2 py-[5px] pl-2 pr-4 text-size1 font-semibold',
-          first ? 'aero-gel-green aero-pulse' : '',
-        )}
-        title={first?.id ?? 'Nenhum controle conectado'}>
-        <IconController className="size-6" />
-        <span>{first ? controllerName(first.kind) : 'Sem controle'}</span>
-        {connectedGamepads.length > 1 ? <span>+{connectedGamepads.length - 1}</span> : undefined}
-      </div>
-
-      {toast ? (
-        <div
-          key={toast.id}
-          role="status"
-          className="aero-glass aero-toast-in fixed right-8 top-6 z-[60] flex items-center gap-3 rounded-xl px-5 py-3">
-          <span
-            className={tailwindMerge(
-              'relative grid size-10 place-items-center rounded-full text-white',
-              toast.connected ? 'aero-key aero-key-a' : 'aero-key aero-key-b',
-            )}>
-            <IconController className="size-6" />
-          </span>
-          <span className="relative text-size2 font-semibold">{toast.text}</span>
-        </div>
-      ) : undefined}
-    </>
+    <div
+      className={tailwindMerge(
+        'aero-gel flex items-center gap-2 py-[5px] pl-2 pr-4 text-size1 font-semibold',
+        first ? 'aero-gel-green aero-pulse' : '',
+      )}
+      title={first?.id ?? 'Nenhum controle conectado'}>
+      <IconController className="size-6" />
+      <span>{first ? controllerName(first.kind) : 'Sem controle'}</span>
+      {connectedGamepads.length > 1 ? <span>+{connectedGamepads.length - 1}</span> : undefined}
+    </div>
   );
 };
 

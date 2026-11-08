@@ -14,7 +14,7 @@ import { usePaginationContext } from '@/global/contexts/ContextPaginationProvide
 import { useInputAction, useInputContext } from '@/global/contexts/ContextInputProvider';
 import { GamesType } from '@/types/all';
 import { PlataformList } from '@/page/Launcher/PlataformList';
-import { ControllerStatus } from '@/components/organisms/ControllerStatus';
+import { ControllerStatus, ControllerToast } from '@/components/organisms/ControllerStatus';
 import { Modal } from '@/components/molecules/Modal';
 import { VirtualKeyboard } from '@/components/organisms/VirtualKeyboard';
 import { tailwindMerge } from '@/libs/tailwindMerge';
@@ -44,12 +44,6 @@ const IconKeyboard = ({ className = 'size-5' }: { className?: string }) => (
   <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.8">
     <rect x="2" y="5.5" width="20" height="13" rx="2.5" />
     <path d="M6 9.5h.01M10 9.5h.01M14 9.5h.01M18 9.5h.01M6 13h.01M18 13h.01M9 15.8h6" strokeLinecap="round" />
-  </svg>
-);
-
-const IconMenu = () => (
-  <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-    <path d="M4 7h16M4 12h16M4 17h16" />
   </svg>
 );
 
@@ -352,6 +346,10 @@ export const SearchComponent = ({ gamesByPlatform }: { gamesByPlatform: GamesTyp
             bodyClassName="gap-5 px-8 py-7">
             <Modal.DialogTitle className="sr-only">Menu</Modal.DialogTitle>
 
+            <div className="flex justify-end">
+              <ControllerStatus />
+            </div>
+
             <section className="flex flex-col gap-2">
               <span className="text-size1 font-semibold text-[color:var(--aero-ink-soft)]">Pesquisar</span>
 
@@ -459,14 +457,13 @@ export const SearchComponent = ({ gamesByPlatform }: { gamesByPlatform: GamesTyp
           <AeroLogo />
 
           <div className="flex items-center gap-3">
-            <ControllerStatus />
+            <ControllerToast />
 
             <ButtonWithSound
               onClick={() => setMenuIsOpened(true)}
               title="Menu"
               aria-label="abrir o menu"
-              className="aero-gel aero-gel-blue aero-focus flex items-center gap-2 py-[7px] pl-4 pr-5 text-size2 font-semibold">
-              <IconMenu />
+              className="aero-gel aero-gel-blue aero-focus flex items-center gap-2 px-5 py-[7px] text-size2 font-semibold">
               Menu
             </ButtonWithSound>
           </div>
