@@ -11,9 +11,9 @@ describe('controller labels', () => {
       'Selecionar',
       'Voltar',
       'Favoritos',
-      'Opções',
-      'Plataformas',
       'Buscar',
+      'Plataformas',
+      'Menu',
     ]);
   });
 

@@ -10,9 +10,9 @@ const ACTION_LABELS = {
   confirm: 'Selecionar',
   back: 'Voltar',
   favorite: 'Favoritos',
-  options: 'Opções',
+  options: 'Buscar',
   tabs: 'Plataformas',
-  menu: 'Buscar',
+  menu: 'Menu',
 };
 
 // The standard gamepad layout puts the same action on the same spot of every controller,
@@ -24,7 +24,7 @@ const BUTTON_NAMES: Record<
   xbox: { confirm: 'A', back: 'B', favorite: 'X', options: 'Y', tabs: 'LB RB', menu: '☰' },
   playstation: { confirm: '✕', back: '◯', favorite: '□', options: '△', tabs: 'L1 R1', menu: 'Options' },
   generic: { confirm: '1', back: '2', favorite: '3', options: '4', tabs: 'L R', menu: 'Start' },
-  keyboard: { confirm: 'Enter', back: 'Esc', favorite: 'F', options: 'O', tabs: 'Q E', menu: '/' },
+  keyboard: { confirm: 'Enter', back: 'Esc', favorite: 'F', options: '/', tabs: 'Q E', menu: 'M' },
 };
 
 // Colors follow the Xbox buttons, which are the ones painted on the controller.

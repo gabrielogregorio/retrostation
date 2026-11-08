@@ -122,14 +122,14 @@ const ComputerDesktop = ({ className = '' }: { className?: string }) => (
   </svg>
 );
 
-const Play = () => (
+const Play = ({ className = '' }: { className?: string }) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     fill="none"
     viewBox="0 0 24 24"
     strokeWidth={1.5}
     stroke="currentColor"
-    className="size-6">
+    className={tailwindMerge('size-6', className)}>
     <path
       strokeLinecap="round"
       strokeLinejoin="round"

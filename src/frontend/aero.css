@@ -40,8 +40,8 @@ body {
     var(--aero-sky-top) 0%,
     var(--aero-sky-mid) 34%,
     var(--aero-sky-low) 62%,
-    #7cc4ee 82%,
-    #4fae27 100%
+    #6dbcf0 82%,
+    #1f6fc4 100%
   );
 }
 
@@ -227,6 +227,11 @@ body {
   border-color: #a77700;
   color: #3d2a00;
   background: var(--gel-gold);
+}
+
+/* big square gel tiles of the menu */
+.aero-gel.aero-tile {
+  border-radius: 18px;
 }
 
 /* round orb buttons, the same family as the Safira toolbar; the size comes from a utility class */

@@ -42,8 +42,8 @@ const SIMPLE_KEY_ACTIONS: Record<string, InputActionType> = {
   f: 'favorite',
   q: 'tab-prev',
   e: 'tab-next',
-  o: 'options',
-  '/': 'menu',
+  '/': 'options',
+  m: 'menu',
   pageup: 'page-up',
   pagedown: 'page-down',
 };

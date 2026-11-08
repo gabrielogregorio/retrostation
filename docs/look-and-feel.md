@@ -28,7 +28,11 @@ orbs, bubbles and interface sounds. This page holds the rules, so a change does 
   inputs look the same.
 - **Game cards stay clean.** No floor reflection and no white gloss over the cover; the focus is a thin blue ring and
   a 1 px lift. Stronger versions read as forced, and a Windows XP Luna restyle was tried and rejected.
-- **The foot of the screen is not white.** The sky ends in the grass and the hint bar is blue glass.
+- **Blue, not green.** The sky runs blue all the way down into blue water with glossy wave crests; the hint bar is
+  blue glass. Green hills were replaced because the screen read as mostly green.
+- **One Menu window.** The top bar holds only the logo, the platform tabs, the controller badge and the Menu button.
+  Search, Favorites, Time played, Refresh library, Sound and Settings live in the Menu window. ☰ (M on the keyboard)
+  opens it, Y (/ on the keyboard) opens the search keyboard. Active filters show as chips under the tabs.
 - **Entry animations use `backwards`, never `both`.** A held last frame pins `transform` and the card no longer lifts
   on focus.
 - **Reduced motion and reduced transparency are honored.** Bubbles stay still, entry animations are skipped, glass

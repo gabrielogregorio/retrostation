@@ -5,7 +5,14 @@ import { Icon } from '@/icons/index';
 import { tailwindMerge } from '@/libs/tailwindMerge';
 
 /** Orb that turns every interface sound on and off; the choice survives a restart. */
-export const SoundToggle = ({ className = '' }: { className?: string }) => {
+type Props = {
+  className?: string;
+  /** class added while the sound is on */
+  activeClassName?: string;
+  showLabel?: boolean;
+};
+
+export const SoundToggle = ({ className = '', activeClassName = 'aero-orb-on', showLabel = false }: Props) => {
   const muted = useSyncExternalStore(subscribeSoundMuted, isSoundMuted);
 
   return (
@@ -20,8 +27,13 @@ export const SoundToggle = ({ className = '' }: { className?: string }) => {
           playSound('toggle');
         }
       }}
-      className={tailwindMerge(className, muted ? '' : 'aero-orb-on')}>
-      {muted ? <Icon.SpeakerMuted /> : <Icon.SpeakerWave />}
+      className={tailwindMerge(className, muted ? '' : activeClassName)}>
+      {muted ? (
+        <Icon.SpeakerMuted className={showLabel ? 'size-8' : ''} />
+      ) : (
+        <Icon.SpeakerWave className={showLabel ? 'size-8' : ''} />
+      )}
+      {showLabel ? <span className="font-semibold">{muted ? 'Som desligado' : 'Som ligado'}</span> : undefined}
     </ButtonWithSound>
   );
 };

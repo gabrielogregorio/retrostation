@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ButtonWithSound } from '@/components/organisms/ButtonSound';
 import { Icon } from '@/icons/index';
 import { playSound } from '@/components/organisms/ButtonSound/sound';
+import { tailwindMerge } from '@/libs/tailwindMerge';
 
 const runScrapperAsync = async () => {
   console.log('FRONTEND: CALL SCRAPPER ');
@@ -12,7 +13,13 @@ const runScrapperAsync = async () => {
   });
 };
 
-export const SyncFiles = () => {
+type Props = {
+  className?: string;
+  /** text under the icon; without it the button is icon only */
+  label?: string;
+};
+
+export const SyncFiles = ({ className = 'aero-orb aero-focus size-[48px]', label = '' }: Props) => {
   const [scrapperResult, setScrapperResult] = useState({
     inScrapping: false,
     scrapperFinished: false,
@@ -60,8 +67,13 @@ export const SyncFiles = () => {
       type="button"
       title="Atualizar biblioteca"
       onClick={() => handleRunScrapper()}
-      className={`aero-orb aero-focus size-[48px] ${scrapperResult.inScrapping ? 'aero-orb-on' : ''}`}>
-      <Icon.Refresh className={`transition-all text-size5 ${scrapperResult.inScrapping ? 'animate-spin' : ''}`} />
+      className={tailwindMerge(className, scrapperResult.inScrapping ? 'aero-gel-blue aero-orb-on' : '')}>
+      <Icon.Refresh
+        className={`transition-all ${label ? 'text-[32px]' : 'text-size5'} ${scrapperResult.inScrapping ? 'animate-spin' : ''}`}
+      />
+      {label ? (
+        <span className="font-semibold">{scrapperResult.inScrapping ? 'Atualizando...' : label}</span>
+      ) : undefined}
     </ButtonWithSound>
   );
 };

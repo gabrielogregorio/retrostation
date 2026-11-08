@@ -17,8 +17,8 @@ export const AeroLogo = () => (
           <stop offset="1" stopColor="#ffffff" stopOpacity="0.05" />
         </linearGradient>
         <radialGradient id="aero-logo-grass" cx="50%" cy="100%" r="60%">
-          <stop offset="0" stopColor="#b8f28c" stopOpacity="0.9" />
-          <stop offset="1" stopColor="#5cc531" stopOpacity="0" />
+          <stop offset="0" stopColor="#bfeaff" stopOpacity="0.9" />
+          <stop offset="1" stopColor="#5fb4f6" stopOpacity="0" />
         </radialGradient>
       </defs>
       <circle cx="32" cy="32" r="29" fill="url(#aero-logo-body)" stroke="#0b4a94" strokeWidth="1.2" />

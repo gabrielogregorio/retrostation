@@ -119,7 +119,7 @@ const BubbleLayer = () => {
 };
 
 /**
- * Fixed Frutiger Aero scenery: sky, sun, light rays, the Vista swoosh, grass hills and rising bubbles.
+ * Fixed Frutiger Aero scenery: blue sky, sun, light rays, the Vista swoosh, blue water and rising bubbles.
  * Only the bubbles move; the big layers stay still because a full-width animated layer is expensive
  * without a GPU.
  */
@@ -154,9 +154,9 @@ export const AmbientBackdrop = () => (
           <stop offset="1" stopColor="#ffffff" stopOpacity="0" />
         </linearGradient>
         <linearGradient id="aero-swoosh-green" x1="0" x2="1">
-          <stop offset="0" stopColor="#b8f28c" stopOpacity="0" />
-          <stop offset="0.6" stopColor="#8be35a" stopOpacity="0.45" />
-          <stop offset="1" stopColor="#b8f28c" stopOpacity="0" />
+          <stop offset="0" stopColor="#bfeaff" stopOpacity="0" />
+          <stop offset="0.6" stopColor="#9fdcff" stopOpacity="0.5" />
+          <stop offset="1" stopColor="#bfeaff" stopOpacity="0" />
         </linearGradient>
       </defs>
       <path d="M0 260 C 360 120, 760 340, 1440 110 L 1440 150 C 780 370, 380 170, 0 300 Z" fill="url(#aero-swoosh)" />
@@ -167,35 +167,42 @@ export const AmbientBackdrop = () => (
       <path d="M0 230 C 380 90, 720 300, 1440 80" fill="none" stroke="#ffffff" strokeOpacity="0.8" strokeWidth="1.5" />
     </svg>
 
-    {/* grass hills with gloss on top */}
-    <svg className="absolute inset-x-0 bottom-0 h-[30vh] w-full" viewBox="0 0 1440 300" preserveAspectRatio="none">
+    {/* blue water with glossy wave crests, where the bubbles come from */}
+    <svg className="absolute inset-x-0 bottom-0 h-[34vh] w-full" viewBox="0 0 1440 340" preserveAspectRatio="none">
       <defs>
-        <linearGradient id="aero-hill-back" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#bdf08e" />
-          <stop offset="1" stopColor="#5cb835" />
+        <linearGradient id="aero-water-back" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#8fd0f7" />
+          <stop offset="1" stopColor="#3b95dd" />
         </linearGradient>
-        <linearGradient id="aero-hill-front" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#9be35d" />
-          <stop offset="0.5" stopColor="#4fae27" />
-          <stop offset="1" stopColor="#2f8a1a" />
+        <linearGradient id="aero-water-front" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#5db4ee" />
+          <stop offset="0.55" stopColor="#1f7fd3" />
+          <stop offset="1" stopColor="#0d58a8" />
         </linearGradient>
-        <linearGradient id="aero-hill-gloss" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#ffffff" stopOpacity="0.7" />
+        <linearGradient id="aero-water-gloss" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#ffffff" stopOpacity="0.75" />
           <stop offset="1" stopColor="#ffffff" stopOpacity="0" />
         </linearGradient>
       </defs>
       <path
-        d="M0 150 C 260 70, 520 110, 760 130 C 1000 150, 1220 60, 1440 100 L1440 300 L0 300 Z"
-        fill="url(#aero-hill-back)"
-        opacity="0.85"
+        d="M0 150 C 240 100, 480 190, 720 150 C 960 110, 1200 180, 1440 130 L1440 340 L0 340 Z"
+        fill="url(#aero-water-back)"
+        opacity="0.8"
       />
       <path
-        d="M0 210 C 300 140, 640 230, 980 180 C 1180 150, 1320 170, 1440 160 L1440 300 L0 300 Z"
-        fill="url(#aero-hill-front)"
+        d="M0 210 C 260 160, 520 250, 800 205 C 1060 165, 1260 230, 1440 195 L1440 340 L0 340 Z"
+        fill="url(#aero-water-front)"
       />
       <path
-        d="M0 210 C 300 140, 640 230, 980 180 C 1180 150, 1320 170, 1440 160 L1440 190 C 1320 198, 1180 180, 980 208 C 640 256, 300 168, 0 236 Z"
-        fill="url(#aero-hill-gloss)"
+        d="M0 210 C 260 160, 520 250, 800 205 C 1060 165, 1260 230, 1440 195 L1440 222 C 1260 256, 1060 192, 800 232 C 520 276, 260 186, 0 236 Z"
+        fill="url(#aero-water-gloss)"
+      />
+      <path
+        d="M0 150 C 240 100, 480 190, 720 150 C 960 110, 1200 180, 1440 130"
+        fill="none"
+        stroke="#ffffff"
+        strokeOpacity="0.6"
+        strokeWidth="1.5"
       />
     </svg>
 
