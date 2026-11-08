@@ -1,33 +1,35 @@
 /*
- * Frutiger Aero look: light sky, glass, gel buttons, bubbles.
+ * Look: Windows XP Luna with a touch of Frutiger Aero. Bliss sky and hills, beige buttons with a blue border and
+ * the orange hot track, blue title bars, the blue taskbar, Tahoma.
  *
  * Rules that came from measurements (see docs/look-and-feel.md):
- * - no backdrop-filter anywhere: over the bubbles it took a whole core without a GPU, fake glass is free;
- * - white text only over the dark half of a gel, so it passes WCAG AA;
+ * - no backdrop-filter anywhere: over the bubbles it took a whole core without a GPU;
+ * - white text only over the dark blue or green, so it passes WCAG AA;
  * - nothing animates while the window is not focused, because the emulator runs on top of it.
  */
 
 :root {
-  --aero-ink: #0c3560;
-  --aero-ink-soft: #2f5c88;
-  --aero-ink-faint: #5b7fa3;
-  --aero-sky-top: #3f9fe8;
-  --aero-sky-mid: #9fd6fb;
-  --aero-sky-low: #e6f5ff;
-  --aero-line: rgb(255 255 255 / 0.95);
-  --aero-edge: rgb(70 130 190 / 0.45);
-  --aero-glow: rgb(80 180 255 / 0.7);
-  --aero-focus-ring: #2f8fe6;
+  --aero-ink: #0c2d5e;
+  --aero-ink-soft: #2a4f80;
+  --aero-ink-faint: #6b84a3;
+  --aero-sky-top: #2a6fd0;
+  --aero-sky-mid: #5aa6ec;
+  --aero-sky-low: #a9d6f7;
 
-  /* gel blue: light top half, dark bottom half where the text sits (6.5:1 with white) */
-  --gel-blue: linear-gradient(180deg, #8fd0fb 0%, #3a9ae2 49%, #0f62ad 50%, #0c4f8f 100%);
-  --gel-green: linear-gradient(180deg, #c8f7a6 0%, #5cc531 49%, #1e7d22 50%, #17641b 100%);
-  --gel-red: linear-gradient(180deg, #ffc9bd 0%, #f0644a 49%, #b52a15 50%, #8f1f0f 100%);
-  --gel-gold: linear-gradient(180deg, #fff3b8 0%, #ffd23f 49%, #e0a100 50%, #b98300 100%);
-  --gel-silver: linear-gradient(180deg, #ffffff 0%, #f1f7fd 49%, #d9e8f6 50%, #e9f2fb 100%);
+  /* XP Luna pieces */
+  --xp-border: #003c74;
+  --xp-face: linear-gradient(180deg, #ffffff 0%, #f4f3ee 45%, #ecebe6 55%, #d6d0c5 100%);
+  --xp-face-pressed: linear-gradient(180deg, #d1ccc1 0%, #e3e2da 30%, #ecebe5 100%);
+  --xp-hot: #f8b33a;
+  --xp-hot-soft: #ffd88a;
+  --xp-beige: #ece9d8;
+  --xp-select: #316ac5;
+  --xp-blue: linear-gradient(180deg, #3f8cf3 0%, #2268e6 8%, #0e54d9 50%, #0b4bc8 92%, #08399f 100%);
+  --xp-green: linear-gradient(180deg, #5fbb46 0%, #3d9b2a 10%, #2f8b24 50%, #2a7d20 90%, #1f6118 100%);
+  --xp-red: linear-gradient(180deg, #f39a7d 0%, #e5603f 30%, #cc3a18 70%, #b52a10 100%);
+  --xp-gold: linear-gradient(180deg, #fff3b8 0%, #ffd23f 50%, #e8ad10 100%);
 
   --aero-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --aero-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 /* ---------- page ---------- */
@@ -39,396 +41,296 @@ body {
     180deg,
     var(--aero-sky-top) 0%,
     var(--aero-sky-mid) 34%,
-    var(--aero-sky-low) 68%,
-    #ffffff 100%
+    var(--aero-sky-low) 70%,
+    #4fae27 100%
   );
 }
 
-::selection {
-  background: rgb(58 154 226 / 0.35);
+* {
+  font-family: Tahoma, 'Segoe UI', 'Selawik', Verdana, system-ui, sans-serif !important;
 }
 
+::selection {
+  background: var(--xp-select);
+  color: #ffffff;
+}
+
+/* XP scrollbar: light track, blue thumb */
 .aero-scrollbar::-webkit-scrollbar {
-  width: 14px;
+  width: 17px;
 }
 
 .aero-scrollbar::-webkit-scrollbar-track {
-  margin: 6px 0;
-  border-radius: 999px;
-  background: linear-gradient(90deg, rgb(255 255 255 / 0.35), rgb(255 255 255 / 0.6));
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.7);
+  background: linear-gradient(90deg, #eeede5, #f7f7f2);
+  border-left: 1px solid #d6d3c5;
 }
 
 .aero-scrollbar::-webkit-scrollbar-thumb {
-  border: 3px solid transparent;
-  border-radius: 999px;
-  background: var(--gel-blue) padding-box;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7);
+  border: 1px solid #fff;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #c9d8fc 0%, #b8cdf9 50%, #a9c1f5 100%);
+  box-shadow: inset 0 0 0 1px #9eb6ee;
 }
 
 .aero-scrollbar::-webkit-scrollbar-thumb:hover {
-  filter: brightness(1.1);
+  background: linear-gradient(90deg, #dbe5fe 0%, #c9d9fd 50%, #b8cdf9 100%);
 }
 
-/* ---------- focus: one halo for mouse, keyboard, touch and controller ---------- */
+/* ---------- focus: the orange XP hot track, the same for mouse, keyboard, touch and controller ---------- */
 
 .aero-focus:focus,
 .aero-focus-within:focus-within {
   box-shadow:
-    0 0 0 2px #ffffff,
-    0 0 0 4px var(--aero-focus-ring),
-    0 0 22px 6px var(--aero-glow);
+    inset 0 0 0 1px var(--xp-hot-soft),
+    0 0 0 2px var(--xp-hot);
 }
 
-/* ---------- glass ---------- */
+/* ---------- panels ---------- */
 
 .aero-glass {
   position: relative;
-  border: 1px solid var(--aero-line);
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.78) 0%, rgb(255 255 255 / 0.42) 100%);
-  box-shadow:
-    0 0 0 1px var(--aero-edge),
-    0 14px 34px -18px rgb(0 50 110 / 0.55),
-    inset 0 1px 0 #ffffff;
+  border: 1px solid #7f9db9;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #ffffff 0%, #f6f5ef 100%);
+  box-shadow: 2px 3px 6px rgb(0 30 80 / 0.25);
 }
 
-.aero-glass::before {
-  content: '';
-  position: absolute;
-  inset: 1px 1px 55% 1px;
-  border-radius: inherit;
-  border-bottom-left-radius: 50% 18px;
-  border-bottom-right-radius: 50% 18px;
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.05));
-  pointer-events: none;
-}
-
+/* the top bar: light XP toolbar under a blue strip */
 .aero-bar {
-  border-bottom: 1px solid var(--aero-line);
-  /* fake glass: a real backdrop-filter over the moving bubbles cost a whole core without a GPU */
-  background: linear-gradient(
-    180deg,
-    rgb(255 255 255 / 0.9) 0%,
-    rgb(255 255 255 / 0.66) 50%,
-    rgb(214 236 255 / 0.66) 51%,
-    rgb(240 248 255 / 0.78) 100%
-  );
-  box-shadow:
-    0 1px 0 rgb(60 130 200 / 0.35),
-    0 12px 30px -16px rgb(0 60 130 / 0.45);
+  border-top: 4px solid #2463d9;
+  border-bottom: 1px solid #a5a28f;
+  background: linear-gradient(180deg, #f8f7f2 0%, var(--xp-beige) 100%);
+  box-shadow: 0 2px 6px rgb(0 30 80 / 0.25);
 }
 
-/* ---------- gel buttons ---------- */
+/* XP Luna taskbar, used by the bottom hint bar */
+.aero-taskbar {
+  border-top: 1px solid #0c3a9c;
+  background: linear-gradient(180deg, #3168d5 0%, #4993e6 4%, #2157d7 8%, #2663e0 12%, #245edb 88%, #1941a5 100%);
+  box-shadow: inset 0 1px 0 #5a9cf0;
+  color: #ffffff;
+}
+
+/* ---------- buttons ---------- */
 
 .aero-gel {
   position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  border: 1px solid rgb(40 100 160 / 0.55);
-  border-radius: 999px;
+  border: 1px solid var(--xp-border);
+  border-radius: 4px;
   color: var(--aero-ink);
-  background: var(--gel-silver);
+  background: var(--xp-face);
+  box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.08);
+}
+
+.aero-gel:hover:not(:disabled) {
   box-shadow:
-    inset 0 1px 0 #ffffff,
-    inset 0 -2px 4px rgb(90 150 210 / 0.25),
-    0 2px 6px rgb(0 50 110 / 0.22);
-  transition:
-    transform 160ms var(--aero-spring),
-    box-shadow 160ms ease,
-    filter 160ms ease;
-}
-
-.aero-gel::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: 1px 7% 52% 7%;
-  border-radius: 999px 999px 45% 45%;
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.12));
-  pointer-events: none;
-}
-
-/* the shine that sweeps across once when the button gets focus */
-.aero-gel::after {
-  content: '';
-  position: absolute;
-  z-index: 1;
-  top: -20%;
-  bottom: -20%;
-  left: -60%;
-  width: 40%;
-  transform: skewX(-20deg) translateX(0);
-  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.75), transparent);
-  opacity: 0;
-  pointer-events: none;
-}
-
-.aero-gel:focus::after {
-  animation: aeroSweep 700ms var(--aero-ease) 1;
-}
-
-.aero-gel:hover:not(:disabled),
-.aero-gel:focus:not(:disabled) {
-  filter: saturate(1.2) brightness(1.05);
+    inset 0 0 0 1px var(--xp-hot-soft),
+    inset 0 0 0 2px var(--xp-hot);
 }
 
 .aero-gel:active:not(:disabled) {
-  transform: translateY(1px) scale(0.97);
-  box-shadow:
-    inset 0 3px 6px rgb(0 40 100 / 0.35),
-    0 1px 2px rgb(0 50 110 / 0.2);
+  background: var(--xp-face-pressed);
+  transform: translateY(1px);
 }
 
 .aero-gel:disabled {
   cursor: not-allowed;
-  filter: saturate(0.3);
-  opacity: 0.65;
+  color: #a19e8f;
+  border-color: #c9c7ba;
+  background: #f4f3ee;
 }
 
 .aero-gel-blue,
 .aero-gel-green,
 .aero-gel-red {
   color: #ffffff;
-  text-shadow: 0 1px 1px rgb(0 20 50 / 0.55);
+  text-shadow: 1px 1px 1px rgb(0 20 60 / 0.6);
 }
 
 .aero-gel-blue {
-  border-color: #0b4f8a;
-  background: var(--gel-blue);
+  border-color: #0a2f8a;
+  background: var(--xp-blue);
 }
 
 .aero-gel-green {
-  border-color: #17641b;
-  background: var(--gel-green);
+  border-color: #1a5214;
+  background: var(--xp-green);
 }
 
 .aero-gel-red {
-  border-color: #8f1f0f;
-  background: var(--gel-red);
+  border-color: #7a1a0c;
+  background: var(--xp-red);
 }
 
 .aero-gel-gold {
   border-color: #a77700;
   color: #3d2a00;
-  background: var(--gel-gold);
+  background: var(--xp-gold);
 }
 
-/* round orb buttons, the same family as the Safira toolbar; the size comes from a utility class */
+/* toolbar buttons: square with rounded corners, like the XP Explorer toolbar */
 .aero-orb {
   display: inline-grid;
   flex: none;
   place-items: center;
   padding: 0;
-  transition:
-    transform 180ms var(--aero-spring),
-    box-shadow 160ms ease,
-    filter 160ms ease;
-  border-radius: 50%;
-  color: #1a63cf;
-  background: radial-gradient(ellipse 90% 70% at 50% 20%, #ffffff 0%, #ffffff 40%, #dcefff 66%, #a9d3fb 100%);
-  box-shadow:
-    0 0 0 3px rgb(255 255 255 / 0.6),
-    0 0 0 4px rgb(58 128 218 / 0.55),
-    0 3px 8px 2px rgb(6 50 100 / 0.28),
-    inset 0 -4px 7px rgb(84 156 240 / 0.45),
-    inset 0 2px 2px rgb(255 255 255 / 0.95);
-}
-
-.aero-orb.aero-focus:focus {
-  box-shadow:
-    0 0 0 3px #ffffff,
-    0 0 0 5px var(--aero-focus-ring),
-    0 0 22px 7px var(--aero-glow),
-    inset 0 -4px 7px rgb(84 156 240 / 0.45),
-    inset 0 2px 2px rgb(255 255 255 / 0.95);
-  transform: scale(1.08);
+  border: 1px solid var(--xp-border);
+  border-radius: 5px;
+  color: #1c4fae;
+  background: var(--xp-face);
 }
 
 .aero-orb:hover:not(:disabled) {
-  filter: saturate(1.25) brightness(1.06);
+  box-shadow:
+    inset 0 0 0 1px var(--xp-hot-soft),
+    inset 0 0 0 2px var(--xp-hot);
 }
 
 .aero-orb:active:not(:disabled) {
-  transform: translateY(1px) scale(0.94);
+  background: var(--xp-face-pressed);
+  transform: translateY(1px);
 }
 
 .aero-orb-on {
   color: #ffffff;
-  background: radial-gradient(ellipse 90% 70% at 50% 18%, #bfe6ff 0%, #5fb4f6 42%, #1f7be0 72%, #0d57bd 100%);
+  border-color: #0a2f8a;
+  background: var(--xp-blue);
 }
 
 .aero-orb-on svg {
-  filter: drop-shadow(0 1px 1px rgb(6 40 90 / 0.7));
+  filter: drop-shadow(1px 1px 0 rgb(0 20 60 / 0.6));
 }
 
 /* ---------- inputs ---------- */
 
 .aero-field {
-  border: 1px solid rgb(60 120 180 / 0.55);
-  border-radius: 999px;
-  background: linear-gradient(180deg, #e9f4fd 0%, #ffffff 40%);
-  box-shadow:
-    inset 0 2px 4px rgb(0 50 110 / 0.18),
-    0 1px 0 #ffffff;
+  border: 1px solid #7f9db9;
+  border-radius: 3px;
+  background: #ffffff;
 }
 
 /* ---------- game cards ---------- */
 
+/* crisp white frame and the blue XP selection; the focus effect is kept small on purpose */
 .aero-card {
-  border-radius: 14px;
-  /* the classic reflection on the glossy floor, under cover and title together (Chromium only) */
-  -webkit-box-reflect: below 2px linear-gradient(transparent 86%, rgb(255 255 255 / 0.3));
-  transition:
-    transform 260ms var(--aero-spring),
-    filter 200ms ease;
+  border-radius: 6px;
+  transition: transform 160ms ease-out;
 }
 
 .aero-card-frame {
   position: relative;
   overflow: hidden;
-  border: 1px solid #ffffff;
-  border-radius: 14px;
-  padding: 5px;
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.95), rgb(220 238 255 / 0.75));
-  box-shadow:
-    0 0 0 1px var(--aero-edge),
-    0 16px 30px -16px rgb(0 50 110 / 0.6);
-  transition: box-shadow 200ms ease;
+  border: 1px solid #7f9db9;
+  border-radius: 6px;
+  padding: 4px;
+  background: #ffffff;
+  box-shadow: 2px 3px 6px rgb(0 30 80 / 0.35);
 }
 
 .aero-card-frame img,
 .aero-card-frame .aero-card-empty {
-  border-radius: 9px;
-}
-
-.aero-card-gloss {
-  position: absolute;
-  inset: 5px 5px 58% 5px;
-  border-radius: 9px 9px 60% 60% / 9px 9px 30px 30px;
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0));
-  pointer-events: none;
+  border-radius: 3px;
 }
 
 .aero-card:focus {
   z-index: 20;
-  transform: translateY(-6px) scale(1.06);
+  transform: translateY(-1px) scale(1.008);
 }
 
 .aero-card:focus .aero-card-frame {
-  box-shadow:
-    0 0 0 2px #ffffff,
-    0 0 0 4px var(--aero-focus-ring),
-    0 0 26px 8px var(--aero-glow),
-    0 24px 36px -16px rgb(0 50 110 / 0.7);
-}
-
-.aero-card:focus .aero-card-gloss::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.8) 50%, transparent 70%);
-  background-size: 250% 100%;
-  animation: aeroShine 900ms var(--aero-ease) 1 both;
+  border-color: var(--xp-select);
+  background: var(--xp-select);
 }
 
 .aero-card-title {
-  color: var(--aero-ink-soft);
-  text-shadow: 0 1px 0 rgb(255 255 255 / 0.9);
+  margin-left: -4px;
+  margin-right: -4px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  color: #ffffff;
+  text-shadow: 1px 1px 2px rgb(0 20 60 / 0.85);
 }
 
+/* the selected label turns into the blue XP highlight */
 .aero-card:focus .aero-card-title {
-  color: var(--aero-ink);
+  background: var(--xp-select);
+  text-shadow: none;
 }
 
 .aero-card-empty {
-  background:
-    radial-gradient(circle at 30% 25%, rgb(255 255 255 / 0.9), transparent 40%),
-    linear-gradient(160deg, #bfe3ff 0%, #6fb6ef 55%, #3e8fd6 100%);
-  color: rgb(255 255 255 / 0.95);
-  text-shadow: 0 1px 2px rgb(0 40 90 / 0.6);
+  background: linear-gradient(160deg, #a6caf0 0%, #5b8fd6 100%);
+  color: #ffffff;
+  text-shadow: 1px 1px 2px rgb(0 30 80 / 0.7);
 }
 
 .aero-badge {
-  border: 1px solid #ffffff;
-  background: radial-gradient(ellipse 90% 70% at 50% 20%, #ffffff 0%, #e8f4ff 55%, #b8dcfb 100%);
-  box-shadow:
-    0 0 0 1px rgb(58 128 218 / 0.5),
-    0 3px 6px rgb(0 50 110 / 0.3);
+  border: 1px solid #7f9db9;
+  background: linear-gradient(180deg, #ffffff 0%, #ecebe6 100%);
+  box-shadow: 1px 1px 3px rgb(0 30 80 / 0.3);
 }
 
-/* ---------- Vista style window ---------- */
+/* ---------- XP window ---------- */
 
 .aero-window {
-  border: 1px solid rgb(255 255 255 / 0.95);
-  border-radius: 12px;
-  background: linear-gradient(180deg, rgb(214 236 255 / 0.92) 0, rgb(186 220 250 / 0.88) 44px, #f7fbff 44px);
-  box-shadow:
-    0 0 0 1px rgb(30 80 140 / 0.55),
-    0 30px 70px -20px rgb(0 40 100 / 0.65),
-    inset 0 1px 0 #ffffff;
+  border: 3px solid #0831d9;
+  border-top: none;
+  border-radius: 8px 8px 0 0;
+  background: var(--xp-beige);
+  box-shadow: 4px 6px 18px rgb(0 20 70 / 0.45);
 }
 
 .aero-window-title {
   position: relative;
-  height: 44px;
-  color: var(--aero-ink);
-  text-shadow:
-    0 0 10px #ffffff,
-    0 1px 0 #ffffff;
-}
-
-.aero-window-title::before {
-  content: '';
-  position: absolute;
-  inset: 1px 1px 50% 1px;
-  border-radius: 11px 11px 0 0;
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.2));
-  pointer-events: none;
+  height: 32px;
+  margin: 0 -3px;
+  border-radius: 8px 8px 0 0;
+  color: #ffffff;
+  font-weight: 700;
+  text-shadow: 1px 1px 1px #0a1f5c;
+  background: linear-gradient(180deg, #0997ff 0%, #0053ee 8%, #0050ee 40%, #0066ff 88%, #0047d6 100%);
 }
 
 .aero-window-body {
-  border-top: 1px solid rgb(120 170 220 / 0.6);
-  background: linear-gradient(180deg, #ffffff 0%, #f1f8ff 100%);
+  background: var(--xp-beige);
 }
 
 .aero-caption-close {
-  width: 46px;
+  width: 22px;
   height: 22px;
-  border: 1px solid #7a1a0c;
-  border-radius: 0 0 6px 6px;
-  border-top: none;
-  background: var(--gel-red);
+  margin-top: 5px;
+  border: 1px solid #ffffff;
+  border-radius: 3px;
   color: #ffffff;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6);
+  background: var(--xp-red);
 }
 
-.aero-caption-close:focus {
-  box-shadow:
-    0 0 0 2px #ffffff,
-    0 0 14px 5px rgb(255 110 80 / 0.75);
+.aero-caption-close:focus,
+.aero-caption-close:hover {
+  filter: brightness(1.12);
+  box-shadow: 0 0 0 2px var(--xp-hot);
 }
 
 .aero-overlay {
-  background: radial-gradient(ellipse at 50% 40%, rgb(190 225 255 / 0.35), rgb(20 70 130 / 0.45));
+  background: rgb(10 40 100 / 0.35);
 }
 
-/* ---------- controller hint bar ---------- */
+/* ---------- controller hint keys ---------- */
 
 .aero-key {
   display: inline-grid;
   place-items: center;
-  min-width: 30px;
-  height: 30px;
-  padding: 0 8px;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 7px;
   border-radius: 999px;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
   color: #ffffff;
   text-shadow: 0 1px 1px rgb(0 0 0 / 0.45);
   box-shadow:
-    inset 0 -3px 5px rgb(0 0 0 / 0.25),
-    inset 0 2px 2px rgb(255 255 255 / 0.7),
-    0 2px 4px rgb(0 40 90 / 0.35);
+    inset 0 -2px 4px rgb(0 0 0 / 0.25),
+    inset 0 2px 2px rgb(255 255 255 / 0.6),
+    0 1px 2px rgb(0 20 60 / 0.5);
 }
 
 .aero-key-a {
@@ -450,71 +352,43 @@ body {
 }
 
 .aero-key-neutral {
-  color: #ffffff;
-  background: radial-gradient(ellipse at 50% 25%, #a8b8c8 0%, #56687c 55%, #2b3948 100%);
+  color: #0c2d5e;
+  text-shadow: none;
+  background: linear-gradient(180deg, #ffffff 0%, #ecebe6 100%);
 }
 
 /* ---------- keyframes ---------- */
 
-@keyframes aeroSweep {
-  0% {
-    opacity: 0;
-    transform: skewX(-20deg) translateX(0);
-  }
-  20% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: skewX(-20deg) translateX(420%);
-  }
-}
-
-@keyframes aeroShine {
-  from {
-    background-position: 120% 0;
-  }
-  to {
-    background-position: -120% 0;
-  }
-}
-
 @keyframes aeroWindowIn {
   0% {
     opacity: 0;
-    transform: perspective(900px) rotateX(8deg) scale(0.88) translateY(24px);
-  }
-  60% {
-    opacity: 1;
+    transform: scale(0.94);
   }
   100% {
     opacity: 1;
-    transform: perspective(900px) rotateX(0) scale(1) translateY(0);
+    transform: scale(1);
   }
 }
 
 @keyframes aeroCardIn {
   0% {
     opacity: 0;
-    transform: translateY(26px) scale(0.92);
+    transform: translateY(14px);
   }
   100% {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
 @keyframes aeroToastIn {
   0% {
     opacity: 0;
-    transform: translateY(-30px) scale(0.9);
-  }
-  70% {
-    transform: translateY(4px) scale(1.02);
+    transform: translateY(-16px);
   }
   100% {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
@@ -524,35 +398,31 @@ body {
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-4px);
+    transform: translateY(-3px);
   }
 }
 
 @keyframes aeroPulse {
   0%,
   100% {
-    box-shadow:
-      0 0 0 0 rgb(80 200 90 / 0.55),
-      inset 0 1px 0 #ffffff;
+    box-shadow: 0 0 0 0 rgb(80 200 90 / 0.5);
   }
   50% {
-    box-shadow:
-      0 0 0 10px rgb(80 200 90 / 0),
-      inset 0 1px 0 #ffffff;
+    box-shadow: 0 0 0 6px rgb(80 200 90 / 0);
   }
-}
-
-.aero-window-in {
-  animation: aeroWindowIn 380ms var(--aero-ease) backwards;
 }
 
 /* backwards, never both: a held last frame would pin the transform and kill the lift on focus */
+.aero-window-in {
+  animation: aeroWindowIn 200ms var(--aero-ease) backwards;
+}
+
 .aero-card-in {
-  animation: aeroCardIn 520ms var(--aero-spring) backwards;
+  animation: aeroCardIn 380ms var(--aero-ease) backwards;
 }
 
 .aero-toast-in {
-  animation: aeroToastIn 520ms var(--aero-ease) both;
+  animation: aeroToastIn 300ms var(--aero-ease) both;
 }
 
 .aero-float {
@@ -574,21 +444,11 @@ body[data-window-focused='false'] .aero-pulse {
   .aero-pulse,
   .aero-card-in,
   .aero-window-in,
-  .aero-toast-in,
-  .aero-gel:focus::after,
-  .aero-card:focus .aero-card-gloss::after {
+  .aero-toast-in {
     animation: none !important;
   }
 
   .aero-card:focus {
     transform: none;
-  }
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  .aero-bar,
-  .aero-glass {
-    background: #f4faff;
-    backdrop-filter: none;
   }
 }

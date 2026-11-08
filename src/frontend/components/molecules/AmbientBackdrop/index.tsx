@@ -118,70 +118,61 @@ const BubbleLayer = () => {
   return <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />;
 };
 
+const CLOUDS = [
+  { left: '6%', top: '9%', width: 340, height: 90, opacity: 0.85 },
+  { left: '34%', top: '4%', width: 260, height: 70, opacity: 0.7 },
+  { left: '58%', top: '15%', width: 420, height: 110, opacity: 0.8 },
+  { left: '82%', top: '6%', width: 240, height: 64, opacity: 0.65 },
+  { left: '18%', top: '30%', width: 300, height: 76, opacity: 0.55 },
+  { left: '70%', top: '36%', width: 280, height: 70, opacity: 0.5 },
+];
+
 /**
- * Fixed Frutiger Aero scenery: sky, sun, light rays, the Vista swoosh, grass hills and rising bubbles.
- * Only the bubbles move; the big layers stay still because a full-width animated layer is expensive
- * without a GPU.
+ * Fixed scenery in the spirit of the XP Bliss wallpaper: blue sky, soft clouds, green hills, and a few bubbles
+ * as the Frutiger Aero touch. Only the bubbles move; the big layers stay still because a full-width animated
+ * layer is expensive without a GPU.
  */
 export const AmbientBackdrop = () => (
   <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
-    {/* sun */}
-    <div
-      className="absolute -right-[10vw] -top-[18vh] h-[70vh] w-[70vh] rounded-full"
-      style={{
-        background:
-          'radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(255,250,215,0.7) 18%, rgba(255,255,255,0) 62%)',
-      }}
-    />
-
-    {/* light rays from the sun */}
-    <div
-      className="absolute -right-[20vw] -top-[40vh] h-[150vh] w-[150vh] opacity-60"
-      style={{
-        background:
-          'repeating-conic-gradient(from 200deg at 50% 50%, rgba(255,255,255,0.22) 0deg 6deg, rgba(255,255,255,0) 6deg 18deg)',
-        maskImage: 'radial-gradient(circle, black 0%, transparent 60%)',
-        WebkitMaskImage: 'radial-gradient(circle, black 0%, transparent 60%)',
-      }}
-    />
-
-    {/* the classic swoosh across the sky */}
-    <svg className="absolute inset-x-0 top-[22vh] h-[45vh] w-full" viewBox="0 0 1440 400" preserveAspectRatio="none">
-      <defs>
-        <linearGradient id="aero-swoosh" x1="0" x2="1">
-          <stop offset="0" stopColor="#ffffff" stopOpacity="0" />
-          <stop offset="0.45" stopColor="#ffffff" stopOpacity="0.75" />
-          <stop offset="1" stopColor="#ffffff" stopOpacity="0" />
-        </linearGradient>
-        <linearGradient id="aero-swoosh-green" x1="0" x2="1">
-          <stop offset="0" stopColor="#b8f28c" stopOpacity="0" />
-          <stop offset="0.6" stopColor="#8be35a" stopOpacity="0.45" />
-          <stop offset="1" stopColor="#b8f28c" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      <path d="M0 260 C 360 120, 760 340, 1440 110 L 1440 150 C 780 370, 380 170, 0 300 Z" fill="url(#aero-swoosh)" />
-      <path
-        d="M0 300 C 420 190, 820 360, 1440 170 L 1440 186 C 820 380, 420 214, 0 316 Z"
-        fill="url(#aero-swoosh-green)"
-      />
-      <path d="M0 230 C 380 90, 720 300, 1440 80" fill="none" stroke="#ffffff" strokeOpacity="0.8" strokeWidth="1.5" />
-    </svg>
+    {/* soft clouds, each a few blurred white ellipses */}
+    {CLOUDS.map((cloud) => (
+      <div
+        key={`${cloud.left}-${cloud.top}`}
+        className="absolute"
+        style={{ left: cloud.left, top: cloud.top, width: cloud.width, height: cloud.height, opacity: cloud.opacity }}>
+        <div
+          className="absolute inset-0 rounded-[50%]"
+          style={{
+            background:
+              'radial-gradient(ellipse at 50% 60%, #ffffff 0%, rgba(255,255,255,0.75) 40%, rgba(255,255,255,0) 70%)',
+          }}
+        />
+        <div
+          className="absolute left-[18%] top-[-30%] h-[90%] w-[40%] rounded-[50%]"
+          style={{
+            background: 'radial-gradient(ellipse, #ffffff 0%, rgba(255,255,255,0.6) 45%, rgba(255,255,255,0) 70%)',
+          }}
+        />
+        <div
+          className="absolute left-[46%] top-[-15%] h-[80%] w-[34%] rounded-[50%]"
+          style={{
+            background: 'radial-gradient(ellipse, #ffffff 0%, rgba(255,255,255,0.6) 45%, rgba(255,255,255,0) 70%)',
+          }}
+        />
+      </div>
+    ))}
 
     {/* grass hills with gloss on top */}
     <svg className="absolute inset-x-0 bottom-0 h-[30vh] w-full" viewBox="0 0 1440 300" preserveAspectRatio="none">
       <defs>
         <linearGradient id="aero-hill-back" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#bdf08e" />
+          <stop offset="0" stopColor="#8fd65a" />
           <stop offset="1" stopColor="#5cb835" />
         </linearGradient>
         <linearGradient id="aero-hill-front" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#9be35d" />
+          <stop offset="0" stopColor="#6cc63a" />
           <stop offset="0.5" stopColor="#4fae27" />
           <stop offset="1" stopColor="#2f8a1a" />
-        </linearGradient>
-        <linearGradient id="aero-hill-gloss" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#ffffff" stopOpacity="0.7" />
-          <stop offset="1" stopColor="#ffffff" stopOpacity="0" />
         </linearGradient>
       </defs>
       <path
@@ -193,15 +184,10 @@ export const AmbientBackdrop = () => (
         d="M0 210 C 300 140, 640 230, 980 180 C 1180 150, 1320 170, 1440 160 L1440 300 L0 300 Z"
         fill="url(#aero-hill-front)"
       />
-      <path
-        d="M0 210 C 300 140, 640 230, 980 180 C 1180 150, 1320 170, 1440 160 L1440 190 C 1320 198, 1180 180, 980 208 C 640 256, 300 168, 0 236 Z"
-        fill="url(#aero-hill-gloss)"
-      />
     </svg>
 
-    <BubbleLayer />
-
-    {/* white haze behind the content, so the text never sits on the strong sky */}
-    <div className="absolute inset-x-0 top-0 h-[40vh] bg-gradient-to-b from-white/25 to-transparent" />
+    <div className="absolute inset-0 opacity-60">
+      <BubbleLayer />
+    </div>
   </div>
 );

@@ -15,7 +15,7 @@ const THIRD_ROW = ['Z', 'X', 'C', 'V', 'B', 'N', 'M'];
 
 const KEY_CLASS =
   'aero-gel aero-focus flex h-[50px] min-w-[52px] items-center justify-center rounded-[10px] ' +
-  'text-size3 font-semibold focus:scale-110';
+  'text-size3 font-semibold';
 
 const Key = ({ label, onClick, className = '' }: { label: ReactNode; onClick: () => void; className?: string }) => (
   <ButtonWithSound onClick={onClick} className={tailwindMerge(KEY_CLASS, className)}>

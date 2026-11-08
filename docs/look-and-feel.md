@@ -1,7 +1,8 @@
 # Look and feel
 
-Retrostation uses the Frutiger Aero look of the late 2000s: a light sky, grass hills, glass panels, gel buttons, round
-orbs, bubbles and interface sounds. This page holds the rules, so a change does not undo a decision that was measured.
+Retrostation looks like Windows XP Luna with a touch of Frutiger Aero: the Bliss sky with clouds and green hills, beige
+buttons with a blue border and the orange hot track, blue title bars, the blue taskbar, Tahoma, a few bubbles and
+interface sounds. This page holds the rules, so a change does not undo a decision that was measured.
 
 ## Where it lives
 
@@ -26,6 +27,8 @@ orbs, bubbles and interface sounds. This page holds the rules, so a change does 
   `--gel-red`) passes WCAG AA with white text. The top half is decoration.
 - **One focus halo** (`.aero-focus`) for mouse, keyboard, touch and controller. Hovering focuses the element, so all
   inputs look the same.
+- **Game cards stay crisp.** No floor reflection and no white gloss over the cover; focus is the blue XP selection
+  with a 1 px lift. A stronger effect was rejected as forced.
 - **Entry animations use `backwards`, never `both`.** A held last frame pins `transform` and the card no longer lifts
   on focus.
 - **Reduced motion and reduced transparency are honored.** Bubbles stay still, entry animations are skipped, glass

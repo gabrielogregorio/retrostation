@@ -101,7 +101,7 @@ export const ControllerStatus = () => {
 const HintKey = ({ hint }: { hint: Hint }) => (
   <span className="flex items-center gap-2">
     <span className={`aero-key aero-key-${hint.tone}`}>{hint.key}</span>
-    <span className="text-size1 font-semibold text-[color:var(--aero-ink)]">{hint.label}</span>
+    <span className="text-size1 font-semibold text-white [text-shadow:1px_1px_1px_rgb(0_20_60/0.7)]">{hint.label}</span>
   </span>
 );
 
@@ -112,7 +112,7 @@ export const ControllerHints = () => {
   const source = kind && inputMode !== 'keyboard' ? kind : 'keyboard';
 
   return (
-    <footer className="aero-bar relative z-30 flex items-center justify-center gap-7 border-b-0 border-t border-white px-8 py-2">
+    <footer className="aero-taskbar relative z-30 flex items-center justify-center gap-7 px-8 py-[6px]">
       {hintsFor(source).map((hint) => (
         <HintKey key={hint.label} hint={hint} />
       ))}

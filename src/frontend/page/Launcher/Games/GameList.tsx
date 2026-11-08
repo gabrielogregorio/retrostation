@@ -31,7 +31,7 @@ export const GameList = ({ games, setGameSelected }: LauncerItemProps) => {
       ref={gridRef}
       // card 20% menor em w e h (289x385 -> 230x307): a grade encaixa
       // quantas colunas couberem, em vez de esticar o card para preencher
-      className="mt-6 grid grid-cols-[repeat(auto-fill,minmax(150px,230px))] justify-center gap-x-6 gap-y-14"
+      className="mt-6 grid grid-cols-[repeat(auto-fill,minmax(150px,230px))] justify-center gap-x-6 gap-y-8"
       key="default-cards">
       {topSpacer > 0 ? <div style={{ gridColumn: '1 / -1', height: topSpacer }} aria-hidden="true" /> : undefined}
 
@@ -73,8 +73,6 @@ export const GameList = ({ games, setGameSelected }: LauncerItemProps) => {
                   {game.name}
                 </div>
               )}
-
-              <div className="aero-card-gloss" />
 
               {isFavorite ? (
                 <span className="aero-badge absolute right-3 top-3 grid size-[34px] place-items-center rounded-full">

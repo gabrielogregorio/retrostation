@@ -129,7 +129,7 @@ export const GameRun = ({ file, runnersByFolderAvailableInThisPlatform }: Props)
                     }
                   }}
                   // the big green gel button, the "Play" of the era
-                  className="aero-gel aero-gel-green aero-focus flex w-full select-none items-center justify-center gap-3 px-8 py-4 text-size3 font-semibold focus:scale-[1.02]">
+                  className="aero-gel aero-gel-green aero-focus flex w-full select-none items-center justify-center gap-3 px-8 py-4 text-size3 font-semibold">
                   {runnerStatus.isRunning ? 'Runner executando...' : `Jogar com ${runner.name}`}
                   <Icon.Play />
                 </ButtonWithSound>

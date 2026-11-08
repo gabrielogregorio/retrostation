@@ -87,7 +87,6 @@ export const GamePlayer = ({
                       Sem imagem
                     </div>
                   )}
-                  <div className="aero-card-gloss" />
                 </div>
               </ButtonWithSound>
             </div>
