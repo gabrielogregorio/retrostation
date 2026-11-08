@@ -55,6 +55,45 @@ const IconMenu = () => (
 
 const SEPARATOR = <div className="my-3 h-px w-full bg-gradient-to-r from-transparent via-[#7fb2e0] to-transparent" />;
 
+type ActiveFiltersProps = {
+  input: string;
+  screen: string;
+  onClearInput: () => void;
+  onClearScreen: () => void;
+};
+
+/** Active filters under the platform tabs; each one goes away with a click. */
+const ActiveFilters = ({ input, screen, onClearInput, onClearScreen }: ActiveFiltersProps) => {
+  if (!input && screen === 'home') {
+    return null;
+  }
+
+  return (
+    <div className="flex min-h-[34px] select-none flex-wrap items-center gap-3 text-size1 text-[color:var(--aero-ink-soft)]">
+      {input ? (
+        <ButtonWithSound
+          className="aero-gel aero-focus flex items-center gap-2 px-3 py-[3px] text-size1"
+          title="limpar busca"
+          onClick={onClearInput}>
+          <Icon.MagnifyingGlass className="size-4" />
+          {input}
+          <Icon.XMark className="size-4" />
+        </ButtonWithSound>
+      ) : undefined}
+
+      {screen !== 'home' ? (
+        <ButtonWithSound
+          className="aero-gel aero-gel-blue aero-focus flex items-center gap-2 px-3 py-[3px] text-size1"
+          title="voltar para todos os jogos"
+          onClick={onClearScreen}>
+          {screen === 'favorites' ? 'Favoritos' : 'Tempo de jogo'}
+          <Icon.XMark className="size-4" />
+        </ButtonWithSound>
+      ) : undefined}
+    </div>
+  );
+};
+
 export const SearchComponent = ({ gamesByPlatform }: { gamesByPlatform: GamesType[] }) => {
   const { filters, setFilters } = useFiltersContext();
   const { globalData } = useGlobalDataContext();
@@ -437,48 +476,12 @@ export const SearchComponent = ({ gamesByPlatform }: { gamesByPlatform: GamesTyp
           <PlataformList />
         </div>
 
-        {/* resumo: quantos jogos e o que está filtrando, cada filtro sai com um clique */}
-        <div className="flex min-h-[34px] select-none flex-wrap items-center gap-3 text-size1 text-[color:var(--aero-ink-soft)]">
-          <span className="font-semibold">
-            {gamesFiltered.length} {gamesFiltered.length === 1 ? 'jogo' : 'jogos'}
-          </span>
-
-          {input ? (
-            <ButtonWithSound
-              className="aero-gel aero-focus flex items-center gap-2 px-3 py-[3px] text-size1"
-              title="limpar busca"
-              onClick={() => setInput('')}>
-              <Icon.MagnifyingGlass className="size-4" />
-              {input}
-              <Icon.XMark className="size-4" />
-            </ButtonWithSound>
-          ) : undefined}
-
-          {filters.screen !== 'home' ? (
-            <ButtonWithSound
-              className="aero-gel aero-gel-blue aero-focus flex items-center gap-2 px-3 py-[3px] text-size1"
-              title="voltar para todos os jogos"
-              onClick={() => toggleScreen(filters.screen as 'favorites' | 'time-game')}>
-              {filters.screen === 'favorites' ? 'Favoritos' : 'Tempo de jogo'}
-              <Icon.XMark className="size-4" />
-            </ButtonWithSound>
-          ) : undefined}
-
-          {filters.platform?.folder?.length ? (
-            <div className="flex items-center gap-2">
-              <span className="text-[color:var(--aero-ink-faint)]">•</span>
-              {filters.platform.folder.map((folder) => (
-                <ButtonWithSound
-                  key={folder}
-                  className="aero-gel aero-focus flex items-center gap-2 px-3 py-[3px] text-size1"
-                  onClick={() => window.electron.openFolder(`${PATH_CONTENT_GAMES_FOLDER}/${folder}`)}>
-                  <Icon.Folder />
-                  {folder}
-                </ButtonWithSound>
-              ))}
-            </div>
-          ) : undefined}
-        </div>
+        <ActiveFilters
+          input={input}
+          screen={filters.screen}
+          onClearInput={() => setInput('')}
+          onClearScreen={() => toggleScreen(filters.screen as 'favorites' | 'time-game')}
+        />
       </header>
     </div>
   );
