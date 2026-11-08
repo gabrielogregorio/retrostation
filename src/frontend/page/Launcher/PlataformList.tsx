@@ -32,7 +32,7 @@ const IconAllPlatforms = () => (
   </svg>
 );
 
-const TILE_BASE_CLASS = 'aero-gel aero-focus group shrink-0 select-none py-[5px] pl-[8px] pr-4';
+const TILE_BASE_CLASS = 'aero-gel aero-focus group shrink-0 select-none py-[7px] pl-[10px] pr-5 focus:scale-[1.06]';
 
 export const PlataformList = () => {
   const { filters, setFilters } = useFiltersContext();

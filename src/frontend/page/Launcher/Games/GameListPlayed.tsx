@@ -44,7 +44,7 @@ export const GameListPlayed = ({ games, setGameSelected }: LauncerItemProps) => 
             key={`time-game-cards-${game.name}-${pathResolved.gameRelativePathOrFolder}`}
             onClick={() => setGameSelected(game)}
             data-virtual-item="true"
-            className="aero-glass aero-focus aero-card-in group flex w-full select-none items-center gap-5 rounded-md p-3 text-left">
+            className="aero-glass aero-focus aero-card-in group flex w-full select-none items-center gap-5 rounded-2xl p-3 text-left transition-transform duration-200 focus:scale-[1.01]">
             <div className="relative shrink-0 overflow-hidden rounded-xl border border-white shadow-[0_0_0_1px_rgba(70,130,190,0.45)]">
               {gameImage ? (
                 <img
