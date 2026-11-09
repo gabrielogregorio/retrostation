@@ -6,6 +6,7 @@ import { Icon } from '@/icons/index';
 import { resolveRelativePaths } from '@/utils/resolveRelativePaths';
 import { PATH_API_GAME_ASSETS_FOLDER, PATH_API_PLATFORMS_ASSETS_FOLDER } from '@/config/index';
 import { useUserData } from '@/global/contexts/ContextUserDataProvider';
+import { useFiltersContext } from '@/global/contexts/ContextFiltersProvider';
 import { useVirtualList } from '@/hooks/useVirtualList';
 
 type LauncerItemProps = {
@@ -16,6 +17,9 @@ type LauncerItemProps = {
 export const GameList = ({ games, setGameSelected }: LauncerItemProps) => {
   const { userData } = useUserData();
   const { globalData } = useGlobalDataContext();
+  const { filters } = useFiltersContext();
+  // with one console picked every card is from it, so the badge only says it again
+  const showPlatformBadge = filters.platform === null;
 
   const gridRef = useRef<HTMLDivElement>(null);
   const { startIndex, endIndex, topSpacer, bottomSpacer } = useVirtualList({
@@ -44,7 +48,9 @@ export const GameList = ({ games, setGameSelected }: LauncerItemProps) => {
           return userData.favoriteGamePaths.includes(file.gameRelativePathOrFolder);
         });
 
-        const findPlatform = globalData.platforms.find((item) => item.folder.includes(game.folder));
+        const findPlatform = showPlatformBadge
+          ? globalData.platforms.find((item) => item.folder.includes(game.folder))
+          : undefined;
         const pathResolved = game.files[0];
         const gameImage = game.image ? resolveRelativePaths(`${PATH_API_GAME_ASSETS_FOLDER}${game.image}`) : null;
 
