@@ -80,22 +80,3 @@ export const ControllerToast = () => {
     </div>
   );
 };
-
-/** Which controller is plugged in. */
-export const ControllerStatus = () => {
-  const { connectedGamepads } = useInputContext();
-  const first = connectedGamepads[0];
-
-  return (
-    <div
-      className={tailwindMerge(
-        'aero-gel flex items-center gap-2 py-[5px] pl-2 pr-4 text-size1 font-semibold',
-        first ? 'aero-gel-green aero-pulse' : '',
-      )}
-      title={first?.id ?? 'Nenhum controle conectado'}>
-      <IconController className="size-6" />
-      <span>{first ? controllerName(first.kind) : 'Sem controle'}</span>
-      {connectedGamepads.length > 1 ? <span>+{connectedGamepads.length - 1}</span> : undefined}
-    </div>
-  );
-};

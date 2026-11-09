@@ -15,7 +15,7 @@ import { useInputAction, useInputContext } from '@/global/contexts/ContextInputP
 import { GamesType } from '@/types/all';
 import { PlataformList } from '@/page/Launcher/PlataformList';
 import { isDialogOpen } from '@/utils/spatialNavigation';
-import { ControllerStatus, ControllerToast } from '@/components/organisms/ControllerStatus';
+import { ControllerToast } from '@/components/organisms/ControllerStatus';
 import { Modal } from '@/components/molecules/Modal';
 import { VirtualKeyboard } from '@/components/organisms/VirtualKeyboard';
 import { tailwindMerge } from '@/libs/tailwindMerge';
@@ -345,16 +345,8 @@ export const SearchComponent = ({ gamesByPlatform }: { gamesByPlatform: GamesTyp
       {/* the menu: search, views, library, sound and settings in one Aero window */}
       <Modal.Root isOpen={menuIsOpened} onClose={() => setMenuIsOpened(false)}>
         <Modal.Content>
-          <Modal.DialogPanel
-            windowTitle="Menu"
-            onClose={() => setMenuIsOpened(false)}
-            className="w-[min(760px,94vw)]"
-            bodyClassName="gap-5 px-8 py-7">
+          <Modal.DialogPanel windowTitle="Menu" className="w-[min(760px,94vw)]" bodyClassName="gap-5 px-8 py-7">
             <Modal.DialogTitle className="sr-only">Menu</Modal.DialogTitle>
-
-            <div className="flex justify-end">
-              <ControllerStatus />
-            </div>
 
             <section className="flex flex-col gap-2">
               <span className="text-size1 font-semibold text-[color:var(--aero-ink-soft)]">Pesquisar</span>
