@@ -15,7 +15,6 @@ import { useInputAction, useInputContext } from '@/global/contexts/ContextInputP
 import { GamesType } from '@/types/all';
 import { PlataformList } from '@/page/Launcher/PlataformList';
 import { isDialogOpen } from '@/utils/spatialNavigation';
-import { ControllerToast } from '@/components/organisms/ControllerStatus';
 import { Modal } from '@/components/molecules/Modal';
 import { VirtualKeyboard } from '@/components/organisms/VirtualKeyboard';
 import { tailwindMerge } from '@/libs/tailwindMerge';
@@ -451,7 +450,6 @@ export const SearchComponent = ({ gamesByPlatform }: { gamesByPlatform: GamesTyp
       </Modal.Root>
 
       <header className="aero-bar relative z-40 px-8 pb-1 pt-2">
-        <ControllerToast />
         <PlataformList />
 
         <ActiveFilters

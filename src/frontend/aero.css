@@ -401,50 +401,6 @@ body {
   background: radial-gradient(ellipse at 50% 40%, rgb(190 225 255 / 0.35), rgb(20 70 130 / 0.45));
 }
 
-/* ---------- controller hint bar ---------- */
-
-.aero-key {
-  display: inline-grid;
-  place-items: center;
-  min-width: 30px;
-  height: 30px;
-  padding: 0 8px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 700;
-  color: #ffffff;
-  text-shadow: 0 1px 1px rgb(0 0 0 / 0.45);
-  box-shadow:
-    inset 0 -3px 5px rgb(0 0 0 / 0.25),
-    inset 0 2px 2px rgb(255 255 255 / 0.7),
-    0 2px 4px rgb(0 40 90 / 0.35);
-}
-
-.aero-key-a {
-  background: radial-gradient(circle at 50% 25%, #b7f59a 0%, #3fae2a 55%, #1d6f17 100%);
-}
-
-.aero-key-b {
-  background: radial-gradient(circle at 50% 25%, #ffb5a6 0%, #e0402a 55%, #8f1f0f 100%);
-}
-
-.aero-key-x {
-  background: radial-gradient(circle at 50% 25%, #a9d8ff 0%, #2a83dc 55%, #0d4a96 100%);
-}
-
-.aero-key-y {
-  color: #3d2a00;
-  text-shadow: 0 1px 0 rgb(255 255 255 / 0.6);
-  background: radial-gradient(circle at 50% 25%, #fff3b8 0%, #f2c21a 55%, #a77700 100%);
-}
-
-.aero-key-neutral {
-  color: #ffffff;
-  background: radial-gradient(ellipse at 50% 25%, #a8b8c8 0%, #56687c 55%, #2b3948 100%);
-}
-
-/* ---------- keyframes ---------- */
-
 @keyframes aeroSweep {
   0% {
     opacity: 0;
@@ -493,20 +449,6 @@ body {
   }
 }
 
-@keyframes aeroToastIn {
-  0% {
-    opacity: 0;
-    transform: translateY(-30px) scale(0.9);
-  }
-  70% {
-    transform: translateY(4px) scale(1.02);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
 @keyframes aeroFloat {
   0%,
   100% {
@@ -514,20 +456,6 @@ body {
   }
   50% {
     transform: translateY(-4px);
-  }
-}
-
-@keyframes aeroPulse {
-  0%,
-  100% {
-    box-shadow:
-      0 0 0 0 rgb(80 200 90 / 0.55),
-      inset 0 1px 0 #ffffff;
-  }
-  50% {
-    box-shadow:
-      0 0 0 10px rgb(80 200 90 / 0),
-      inset 0 1px 0 #ffffff;
   }
 }
 
@@ -540,30 +468,19 @@ body {
   animation: aeroCardIn 520ms var(--aero-spring) backwards;
 }
 
-.aero-toast-in {
-  animation: aeroToastIn 520ms var(--aero-ease) both;
-}
-
 .aero-float {
   animation: aeroFloat 5s ease-in-out infinite;
 }
 
-.aero-pulse {
-  animation: aeroPulse 2.2s ease-out infinite;
-}
-
 /* the emulator runs on top: everything decorative stops while the window has no focus */
-body[data-window-focused='false'] .aero-float,
-body[data-window-focused='false'] .aero-pulse {
+body[data-window-focused='false'] .aero-float {
   animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .aero-float,
-  .aero-pulse,
   .aero-card-in,
   .aero-window-in,
-  .aero-toast-in,
   .aero-gel:focus::after {
     animation: none !important;
   }

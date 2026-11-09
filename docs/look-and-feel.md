@@ -11,7 +11,6 @@ orbs, bubbles and interface sounds. This page holds the rules, so a change does 
 | Sky, sun, rays, swoosh, hills and bubbles                | `src/frontend/components/molecules/AmbientBackdrop/`                     |
 | Vista style window used by every dialog                  | `src/frontend/components/molecules/Modal/`                               |
 | Sounds and the mute switch                               | `src/frontend/components/organisms/ButtonSound/sound.ts`, `SoundToggle/` |
-| Controller badge and connect balloon                     | `src/frontend/components/organisms/ControllerStatus/`                    |
 
 ## Rules
 
@@ -29,7 +28,7 @@ orbs, bubbles and interface sounds. This page holds the rules, so a change does 
   halo, a soft glow and a 4.5% lift, readable from the couch. A Windows XP Luna restyle was tried and rejected.
 - **Blue, not green.** The sky runs blue all the way down into blue water with glossy wave crests. Green hills were replaced because the screen read as mostly green.
 - **One Menu window, no footer, no Menu button.** The top bar holds only the platform tabs (no logo, no scroll
-  arrows). Search, Favorites, Time played, Refresh library, Sound, Settings and the controller badge live in the Menu
+  arrows). Search, Favorites, Time played, Refresh library, Sound and Settings live in the Menu
   window. Esc (or B) on the grid opens it, and so do ☰ and M; Y (/ on the keyboard) opens the search keyboard. Active
   filters show as chips under the tabs.
 - **Bare windows.** No red close caption: a click outside or back (Esc/B) closes them. The game window shows only
@@ -59,8 +58,8 @@ Windows sounds cannot ship, they belong to Microsoft.
 | Favorite on and off                    | `selection.wav`, `pop.wav`                |
 | Favorites or time played screen        | `toggle.wav`                              |
 | Game starts                            | `run.wav`                                 |
-| Controller connects, library refreshed | `accept.wav`                              |
-| Controller leaves, refresh failed      | `error.wav`                               |
+| Library refreshed                      | `accept.wav`                              |
+| Refresh failed                         | `error.wav`                               |
 | Typing in the search                   | `search-typing.wav`                       |
 
 The orb with the speaker mutes everything, and the choice is kept in `localStorage`. Electron runs with
@@ -69,4 +68,4 @@ The orb with the speaker mutes everything, and the choice is kept in `localStora
 ## Controller
 
 Any controller with the standard layout works: A select, B back, X favorite, Y search, LB/RB platforms, ☰ Menu (on
-the keyboard: Enter, Esc, F, /, Q/E, M). The Menu window shows which controller is plugged in. When a controller connects or leaves, a balloon shows up at the top with a sound.
+the keyboard: Enter, Esc, F, /, Q/E, M). There is no controller badge and no connect balloon; both were removed on request.
