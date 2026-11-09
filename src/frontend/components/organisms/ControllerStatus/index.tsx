@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { playSound } from '@/components/organisms/ButtonSound/sound';
 import { useInputContext } from '@/global/contexts/ContextInputProvider';
-import { GamepadKind } from '@/hooks/useGamepad';
 import { tailwindMerge } from '@/libs/tailwindMerge';
-import { controllerName, Hint, hintsFor } from './controllerLabels';
+import { controllerName } from './controllerLabels';
 
 const TOAST_DURATION_IN_MS = 3200;
 
@@ -98,27 +97,5 @@ export const ControllerStatus = () => {
       <span>{first ? controllerName(first.kind) : 'Sem controle'}</span>
       {connectedGamepads.length > 1 ? <span>+{connectedGamepads.length - 1}</span> : undefined}
     </div>
-  );
-};
-
-const HintKey = ({ hint }: { hint: Hint }) => (
-  <span className="flex items-center gap-2">
-    <span className={`aero-key aero-key-${hint.tone}`}>{hint.key}</span>
-    <span className="text-size1 font-semibold text-white [text-shadow:0_1px_1px_rgb(0_30_70/0.7)]">{hint.label}</span>
-  </span>
-);
-
-/** Bottom glass bar with the buttons of the controller in hand, or the keys when there is none. */
-export const ControllerHints = () => {
-  const { connectedGamepads, inputMode } = useInputContext();
-  const kind: GamepadKind | null = connectedGamepads[0]?.kind ?? null;
-  const source = kind && inputMode !== 'keyboard' ? kind : 'keyboard';
-
-  return (
-    <footer className="aero-bar-blue relative z-30 flex items-center justify-center gap-7 px-8 py-2">
-      {hintsFor(source).map((hint) => (
-        <HintKey key={hint.label} hint={hint} />
-      ))}
-    </footer>
   );
 };

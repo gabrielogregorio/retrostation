@@ -12,7 +12,7 @@ orbs, bubbles and interface sounds. This page holds the rules, so a change does 
 | Logo                                                     | `src/frontend/components/molecules/AeroLogo/`                            |
 | Vista style window used by every dialog                  | `src/frontend/components/molecules/Modal/`                               |
 | Sounds and the mute switch                               | `src/frontend/components/organisms/ButtonSound/sound.ts`, `SoundToggle/` |
-| Controller badge, connect balloon and button hints       | `src/frontend/components/organisms/ControllerStatus/`                    |
+| Controller badge and connect balloon                     | `src/frontend/components/organisms/ControllerStatus/`                    |
 
 ## Rules
 
@@ -28,10 +28,10 @@ orbs, bubbles and interface sounds. This page holds the rules, so a change does 
   inputs look the same.
 - **Game cards stay clean.** No floor reflection and no white gloss over the cover; the focus is a thin blue ring and
   a 1 px lift. Stronger versions read as forced, and a Windows XP Luna restyle was tried and rejected.
-- **Blue, not green.** The sky runs blue all the way down into blue water with glossy wave crests; the hint bar is
-  blue glass. Green hills were replaced because the screen read as mostly green.
-- **One Menu window.** The top bar holds only the logo, the platform tabs, the controller badge and the Menu button.
-  Search, Favorites, Time played, Refresh library, Sound and Settings live in the Menu window. ☰ (M on the keyboard)
+- **Blue, not green.** The sky runs blue all the way down into blue water with glossy wave crests. Green hills were replaced because the screen read as mostly green.
+- **One Menu window, no footer.** The top bar holds only the logo, the platform tabs and the Menu button (text only).
+  Search, Favorites, Time played, Refresh library, Sound, Settings and the controller badge live in the Menu window.
+  There is no hint bar at the bottom; it was removed on request. ☰ (M on the keyboard)
   opens it, Y (/ on the keyboard) opens the search keyboard. Active filters show as chips under the tabs.
 - **Entry animations use `backwards`, never `both`.** A held last frame pins `transform` and the card no longer lifts
   on focus.
@@ -64,6 +64,5 @@ The orb with the speaker mutes everything, and the choice is kept in `localStora
 
 ## Controller
 
-Any controller with the standard layout works. The hint bar at the bottom prints the buttons of the controller in
-hand: A, B, X, Y, LB, RB and ☰ for Xbox; ✕, ◯, □, △, L1, R1 and Options for PlayStation; the keys when there is no
-controller. When a controller connects or leaves, a balloon shows up at the top with a sound.
+Any controller with the standard layout works: A select, B back, X favorite, Y search, LB/RB platforms, ☰ Menu (on
+the keyboard: Enter, Esc, F, /, Q/E, M). The Menu window shows which controller is plugged in. When a controller connects or leaves, a balloon shows up at the top with a sound.

@@ -120,20 +120,6 @@ body {
 }
 
 /* bottom bar: blue glass, so the foot of the screen is not a white strip */
-.aero-bar-blue {
-  border-top: 1px solid rgb(255 255 255 / 0.8);
-  background: linear-gradient(
-    180deg,
-    rgb(120 190 245 / 0.95) 0%,
-    rgb(58 140 220 / 0.95) 50%,
-    rgb(30 105 190 / 0.97) 51%,
-    rgb(40 120 205 / 0.97) 100%
-  );
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.55),
-    0 -8px 20px -12px rgb(0 50 110 / 0.45);
-}
-
 /* ---------- gel buttons ---------- */
 
 .aero-gel {
