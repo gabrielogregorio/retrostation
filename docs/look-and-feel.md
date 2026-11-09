@@ -9,7 +9,6 @@ orbs, bubbles and interface sounds. This page holds the rules, so a change does 
 | -------------------------------------------------------- | ------------------------------------------------------------------------ |
 | Colors, gel, glass, orbs, focus halo, window, animations | `src/frontend/aero.css`                                                  |
 | Sky, sun, rays, swoosh, hills and bubbles                | `src/frontend/components/molecules/AmbientBackdrop/`                     |
-| Logo                                                     | `src/frontend/components/molecules/AeroLogo/`                            |
 | Vista style window used by every dialog                  | `src/frontend/components/molecules/Modal/`                               |
 | Sounds and the mute switch                               | `src/frontend/components/organisms/ButtonSound/sound.ts`, `SoundToggle/` |
 | Controller badge and connect balloon                     | `src/frontend/components/organisms/ControllerStatus/`                    |
@@ -29,7 +28,7 @@ orbs, bubbles and interface sounds. This page holds the rules, so a change does 
 - **Game cards stay clean.** No floor reflection and no white gloss over the cover; the focus is a thin blue ring and
   a 1 px lift. Stronger versions read as forced, and a Windows XP Luna restyle was tried and rejected.
 - **Blue, not green.** The sky runs blue all the way down into blue water with glossy wave crests. Green hills were replaced because the screen read as mostly green.
-- **One Menu window, no footer, no Menu button.** The top bar holds only the logo and the platform tabs (no scroll
+- **One Menu window, no footer, no Menu button.** The top bar holds only the platform tabs (no logo, no scroll
   arrows). Search, Favorites, Time played, Refresh library, Sound, Settings and the controller badge live in the Menu
   window. Esc (or B) on the grid opens it, and so do ☰ and M; Y (/ on the keyboard) opens the search keyboard. Active
   filters show as chips under the tabs.

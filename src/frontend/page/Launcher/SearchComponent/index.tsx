@@ -19,7 +19,6 @@ import { ControllerStatus, ControllerToast } from '@/components/organisms/Contro
 import { Modal } from '@/components/molecules/Modal';
 import { VirtualKeyboard } from '@/components/organisms/VirtualKeyboard';
 import { tailwindMerge } from '@/libs/tailwindMerge';
-import { AeroLogo } from '@/components/molecules/AeroLogo';
 import { SoundToggle } from '@/components/organisms/SoundToggle';
 import {
   FILE_PATH_DESCRIPTIONS,
@@ -459,16 +458,9 @@ export const SearchComponent = ({ gamesByPlatform }: { gamesByPlatform: GamesTyp
         </Modal.Content>
       </Modal.Root>
 
-      <header className="aero-bar relative z-40 px-8 pb-2 pt-3">
-        <div className="flex items-center justify-between gap-4">
-          <AeroLogo />
-
-          <ControllerToast />
-        </div>
-
-        <div className="mt-1">
-          <PlataformList />
-        </div>
+      <header className="aero-bar relative z-40 px-8 pb-1 pt-2">
+        <ControllerToast />
+        <PlataformList />
 
         <ActiveFilters
           input={input}
