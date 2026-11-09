@@ -23,15 +23,23 @@ const isVisible = (element: HTMLElement) => {
   return rect.width > 0 && rect.height > 0;
 };
 
+const findOpenDialogs = () => Array.from(document.querySelectorAll<HTMLElement>('[role="dialog"]')).filter(isVisible);
+
+export const isDialogOpen = () => findOpenDialogs().length > 0;
+
 /**
- * Controle e teclado navegam a tela inteira, do mesmo jeito: grade, busca,
- * plataformas e atalhos. A única prisão é um dialog aberto, para o foco não
- * escapar para a interface atrás dele.
+ * Controle e teclado ficam presos à grade de jogos (`data-nav-root`): abas trocam
+ * com LB/RB e o resto mora no Menu. Um dialog aberto vira a prisão, para o foco
+ * não escapar para a interface atrás dele.
  */
 export const getNavigationRoot = (): Document | HTMLElement => {
-  const dialogs = Array.from(document.querySelectorAll<HTMLElement>('[role="dialog"]')).filter(isVisible);
+  const dialogs = findOpenDialogs();
 
-  return dialogs.length ? dialogs[dialogs.length - 1] : document;
+  if (dialogs.length) {
+    return dialogs[dialogs.length - 1];
+  }
+
+  return document.querySelector<HTMLElement>('[data-nav-root]') ?? document;
 };
 
 export const getFocusables = (root: Document | HTMLElement = getNavigationRoot()): HTMLElement[] =>

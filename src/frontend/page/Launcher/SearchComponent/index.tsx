@@ -14,6 +14,7 @@ import { usePaginationContext } from '@/global/contexts/ContextPaginationProvide
 import { useInputAction, useInputContext } from '@/global/contexts/ContextInputProvider';
 import { GamesType } from '@/types/all';
 import { PlataformList } from '@/page/Launcher/PlataformList';
+import { isDialogOpen } from '@/utils/spatialNavigation';
 import { ControllerStatus, ControllerToast } from '@/components/organisms/ControllerStatus';
 import { Modal } from '@/components/molecules/Modal';
 import { VirtualKeyboard } from '@/components/organisms/VirtualKeyboard';
@@ -208,6 +209,12 @@ export const SearchComponent = ({ gamesByPlatform }: { gamesByPlatform: GamesTyp
 
       if (input) {
         setInput('');
+        return true;
+      }
+
+      // nada para fechar na grade: Esc (ou B) abre o Menu, como a pausa de um jogo
+      if (!isDialogOpen()) {
+        setMenuIsOpened(true);
         return true;
       }
 
@@ -456,17 +463,7 @@ export const SearchComponent = ({ gamesByPlatform }: { gamesByPlatform: GamesTyp
         <div className="flex items-center justify-between gap-4">
           <AeroLogo />
 
-          <div className="flex items-center gap-3">
-            <ControllerToast />
-
-            <ButtonWithSound
-              onClick={() => setMenuIsOpened(true)}
-              title="Menu"
-              aria-label="abrir o menu"
-              className="aero-gel aero-gel-blue aero-focus flex items-center gap-2 px-5 py-[7px] text-size2 font-semibold">
-              Menu
-            </ButtonWithSound>
-          </div>
+          <ControllerToast />
         </div>
 
         <div className="mt-1">

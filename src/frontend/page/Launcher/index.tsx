@@ -55,6 +55,7 @@ export const Launcher = ({ isLoaded }: { isLoaded: () => void }) => {
 
       <main
         data-scroll-container="true"
+        data-nav-root="true"
         className="aero-scrollbar relative z-10 flex-1 overflow-y-auto px-8 pb-10 pt-2">
         <Games runnersByFolderAvailableInThisPlatform={runnersByFolderAvailableInThisPlatform} />
       </main>

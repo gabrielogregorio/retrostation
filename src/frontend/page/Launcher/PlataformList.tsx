@@ -9,20 +9,6 @@ import { PATH_API_PLATFORMS_ASSETS_FOLDER } from '@/config/index';
 import { resolveRelativePaths } from '@/utils/resolveRelativePaths';
 import { PlatformsType } from '@/types/all';
 
-const IconArrow = ({ className = '' }: { className?: string }) => (
-  <svg
-    className={tailwindMerge(className)}
-    stroke="currentColor"
-    fill="currentColor"
-    strokeWidth="0"
-    viewBox="0 0 512 512"
-    height="1em"
-    width="1em"
-    xmlns="http://www.w3.org/2000/svg">
-    <path d="M217.9 256L345 129c9.4-9.4 9.4-24.6 0-33.9-9.4-9.4-24.6-9.3-34 0L167 239c-9.1 9.1-9.3 23.7-.7 33.1L310.9 417c4.7 4.7 10.9 7 17 7s12.3-2.3 17-7c9.4-9.4 9.4-24.6 0-33.9L217.9 256z" />
-  </svg>
-);
-
 const IconAllPlatforms = () => (
   <svg viewBox="0 0 24 24" className="size-6 text-[#1a63cf]" fill="none" stroke="currentColor" strokeWidth="1.8">
     <rect x="3" y="3" width="7.5" height="7.5" rx="2" />
@@ -39,9 +25,6 @@ export const PlataformList = () => {
   const { globalData } = useGlobalDataContext();
   const scrollRef = useRef<HTMLDivElement>(null);
   const selectedRef = useRef<HTMLButtonElement>(null);
-
-  const scrollLeft = () => scrollRef.current?.scrollBy({ left: -520, behavior: 'smooth' });
-  const scrollRight = () => scrollRef.current?.scrollBy({ left: 520, behavior: 'smooth' });
 
   // sem resetPagination aqui: a memória de cada aba devolve a página certa
   const selectPlatform = useCallback(
@@ -90,16 +73,9 @@ export const PlataformList = () => {
 
   return (
     <div className="relative flex items-center" key="parts">
-      <ButtonWithSound
-        onClick={scrollLeft}
-        aria-label="rolar plataformas para a esquerda"
-        className="aero-orb aero-focus absolute left-1 z-20 size-[40px]">
-        <IconArrow className="text-size4" />
-      </ButtonWithSound>
-
       <div
         ref={scrollRef}
-        className="horizontal-hidden-scrollbar flex w-full items-center gap-3 overflow-x-auto px-[60px] py-3">
+        className="horizontal-hidden-scrollbar flex w-full items-center gap-3 overflow-x-auto px-1 py-3">
         {orderedPlatforms.map((platform) => {
           const isSelected =
             platform === null ? filters.platform === null : filters.platform?.folder === platform.folder;
@@ -139,13 +115,6 @@ export const PlataformList = () => {
           );
         })}
       </div>
-
-      <ButtonWithSound
-        onClick={scrollRight}
-        aria-label="rolar plataformas para a direita"
-        className="aero-orb aero-focus absolute right-1 z-20 size-[40px]">
-        <IconArrow className="rotate-180 text-size4" />
-      </ButtonWithSound>
     </div>
   );
 };
