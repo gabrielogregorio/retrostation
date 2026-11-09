@@ -4,6 +4,7 @@ import { ButtonWithSound } from '@/components/organisms/ButtonSound';
 import { GameRun } from '@/components/organisms/GamePlayer/GameRun';
 import { PATH_API_GAME_ASSETS_FOLDER } from '@/config/index';
 import { useInputAction } from '@/global/contexts/ContextInputProvider';
+import { useUserData } from '@/global/contexts/ContextUserDataProvider';
 import { Icon } from '@/icons/index';
 import { GamesType, RunnersByFolderType } from '@/types/all';
 import { resolveRelativePaths } from '@/utils/resolveRelativePaths';
@@ -25,6 +26,11 @@ export const GamePlayer = ({
   isOpen,
   runnersByFolderAvailableInThisPlatform = [],
 }: Props) => {
+  const { userData } = useUserData();
+  // passive star only: X (controller) / F (keyboard) toggles it, there is no button to focus
+  const isFavorite = Boolean(
+    game?.files.some((file) => userData.favoriteGamePaths.includes(file.gameRelativePathOrFolder)),
+  );
   const gameImage = game?.image ? resolveRelativePaths(`${PATH_API_GAME_ASSETS_FOLDER}${game.image}`) : null;
 
   // ◯ / Esc fecham a página do jogo antes de qualquer outro atalho
@@ -45,10 +51,9 @@ export const GamePlayer = ({
     <Modal.Root isOpen={isOpen} onClose={onClose}>
       <Modal.DialogPanel
         windowTitle={game?.name}
-        onClose={onClose}
         className="h-[88vh] w-[min(1240px,92vw)]"
         bodyClassName="overflow-hidden">
-        <Modal.Content className="aero-scrollbar relative flex-1 overflow-y-auto px-10 py-8">
+        <Modal.Content className="aero-scrollbar relative flex-1 overflow-y-auto overflow-x-hidden px-10 py-8">
           {/* the cover, blurred and faded, tints the window like a wallpaper */}
           {gameImage ? (
             <img
@@ -95,20 +100,10 @@ export const GamePlayer = ({
             <div className="flex min-w-0 flex-1 flex-col">
               <Modal.DialogTitle className="text-[38px] font-semibold leading-tight tracking-tight text-[color:var(--aero-ink)] [text-shadow:0_1px_0_#fff]">
                 {game?.name}
+                {isFavorite ? (
+                  <Icon.Star className="ml-3 inline size-8 fill-[#ffd23f] stroke-[#a77700] align-[-2px]" />
+                ) : undefined}
               </Modal.DialogTitle>
-
-              <div className="mt-3 flex flex-wrap items-center gap-3">
-                <ButtonWithSound
-                  className="aero-gel aero-focus flex items-center gap-2 px-4 py-[6px] text-size1 font-semibold"
-                  onClick={() => window.electron.openFolder(`../content/games/${game?.folder}`)}>
-                  <Icon.ComputerDesktop />
-                  {game?.folder}
-                </ButtonWithSound>
-
-                <span className="aero-gel px-4 py-[6px] text-size1 text-[color:var(--aero-ink-soft)]">
-                  {game?.files.length} {game?.files.length === 1 ? 'arquivo' : 'arquivos'}
-                </span>
-              </div>
 
               {game?.description ? (
                 <Modal.Description className="mt-5 max-w-[760px] select-none text-size2 leading-relaxed text-[color:var(--aero-ink-soft)]">
@@ -122,6 +117,7 @@ export const GamePlayer = ({
                     key={file.id}
                     file={file}
                     runnersByFolderAvailableInThisPlatform={runnersByFolderAvailableInThisPlatform}
+                    showFileName={(game?.files.length ?? 0) > 1}
                   />
                 ))}
               </div>
