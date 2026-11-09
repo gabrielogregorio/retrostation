@@ -25,13 +25,16 @@ orbs, bubbles and interface sounds. This page holds the rules, so a change does 
   `--gel-red`) passes WCAG AA with white text. The top half is decoration.
 - **One focus halo** (`.aero-focus`) for mouse, keyboard, touch and controller. Hovering focuses the element, so all
   inputs look the same.
-- **Game cards stay clean.** No floor reflection and no white gloss over the cover; the focus is a thin blue ring and
-  a 1 px lift. Stronger versions read as forced, and a Windows XP Luna restyle was tried and rejected.
+- **Game cards stay clean.** No floor reflection and no white gloss over the cover; the focus is a 3 px blue ring with a white
+  halo, a soft glow and a 4.5% lift, readable from the couch. A Windows XP Luna restyle was tried and rejected.
 - **Blue, not green.** The sky runs blue all the way down into blue water with glossy wave crests. Green hills were replaced because the screen read as mostly green.
 - **One Menu window, no footer, no Menu button.** The top bar holds only the platform tabs (no logo, no scroll
   arrows). Search, Favorites, Time played, Refresh library, Sound, Settings and the controller badge live in the Menu
   window. Esc (or B) on the grid opens it, and so do ☰ and M; Y (/ on the keyboard) opens the search keyboard. Active
   filters show as chips under the tabs.
+- **Bare windows.** No red close caption: a click outside or back (Esc/B) closes them. The game window shows only
+  the cover, the description and the play buttons; favorite is X (F on the keyboard), shown as a passive star by the
+  title.
 - **Controller and keyboard stay in the game grid.** Spatial navigation is scoped to `[data-nav-root]` (the `<main>`
   grid), or to the open dialog. The tabs change with LB/RB (Q/E); they are mouse targets only.
 - **Entry animations use `backwards`, never `both`.** A held last frame pins `transform` and the card no longer lifts
