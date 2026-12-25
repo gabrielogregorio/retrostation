@@ -1,7 +1,9 @@
 # Look and feel
 
-Retrostation uses the Frutiger Aero look of the late 2000s: a light sky, grass hills, glass panels, gel buttons, round
+Retrostation uses the Frutiger Aero look of the late 2000s: a light sky, blue water, glass panels, gel buttons, round
 orbs, bubbles and interface sounds. This page holds the rules, so a change does not undo a decision that was measured.
+
+![The game grid](platform.webp)
 
 ## Where it lives
 
@@ -42,6 +44,12 @@ orbs, bubbles and interface sounds. This page holds the rules, so a change does 
   turns solid.
 - **Fonts:** `Segoe UI` when the system has it, then `Selawik`, then the system font. Segoe UI is never embedded,
   because its license does not allow it.
+
+The menu and the game page, as windows:
+
+![The menu](menu.webp)
+
+![The page of a game](game.webp)
 
 ## Sounds
 

@@ -34,9 +34,7 @@ What changed for whoever uses the app, and why.
 
 ### Added
 
-- A bar at the bottom with the buttons of the controller in hand (Xbox, PlayStation or keyboard), a badge with the
-  connected controller and a balloon when one connects or leaves.
-
+- A demo GIF and new screenshots of every screen in the README, with the table of buttons for each controller.
 - CI, CodeQL, Dependabot, release automation with Linux and Windows builds, and a smoke test that opens the packaged
   app and limits its memory.
 - License, security policy, accessibility notes, and contribution and support guides. The README is now in English.

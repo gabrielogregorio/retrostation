@@ -11,7 +11,7 @@ A console-style launcher that organizes your retro games and emulators, for Wind
 ![Node](https://img.shields.io/badge/Node-24-339933?logo=node.js&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-![The platform running](./docs/platform.webp)
+![Retrostation in use: platforms, game page, search and time played](./docs/demo.gif)
 
 </div>
 
@@ -24,7 +24,48 @@ keyboard or gamepad.
 > them, for legal reasons. You add the games and images and do the setup described below. The project exists for
 > backup, historical preservation and nostalgia.
 
+> The library in these images is a joke made for the demo: most of those games never came out for those consoles, and only the interface is real. No game or cover ships with the app. Names and covers belong to their owners.
+
 The setup can be automated with external scripts, but that is outside the scope of this repository.
+
+## Using it
+
+Every platform is a tab, and "Todos" shows the whole library:
+
+![The whole library](docs/platform.webp)
+
+One platform at a time:
+
+![A single platform](docs/platform-ps5.webp)
+
+Open a game to see its description and the runners that play it:
+
+![The page of a game](docs/game.webp)
+
+Search works across every platform. With a gamepad or touch, there is a keyboard on the screen:
+
+![The keyboard on the screen](docs/keyboard.webp)
+
+![The result of a search](docs/search.webp)
+
+The menu holds the search, the favorites, the time played, the refresh button, the sound and the settings:
+
+![The menu](docs/menu.webp)
+
+The time played puts the games you play the most first, with the Flash ones at the end:
+
+![Time played](docs/time-played.webp)
+
+| Action          | PlayStation | Xbox    | Keyboard            |
+| --------------- | ----------- | ------- | ------------------- |
+| Move            | D-pad       | D-pad   | Arrows or W A S D   |
+| Select          | Cross       | A       | Enter               |
+| Back            | Circle      | B       | Esc                 |
+| Favorite        | Square      | X       | F                   |
+| Search          | Triangle    | Y       | /                   |
+| Change platform | L1 / R1     | LB / RB | Q / E               |
+| Scroll a page   | L2 / R2     | LT / RT | Page Up / Page Down |
+| Menu            | Options     | Menu    | M                   |
 
 ## Set up on a new PC
 
@@ -128,9 +169,13 @@ The Retrostation binaries. Do not touch this folder.
 ### config
 
 - `descriptions.json`: descriptions of your games.
-- `plataforms.json`: the platforms you have, with images in `assets/platforms`.
+- `platforms.json`: the platforms you have, with images in `assets/platforms`.
 - `runnersByFolder.json`: the runners or emulators of each folder.
 - `user.json`: your favorite games and the play time of each game file.
+
+In the menu, "Configurações" opens each of these files and folders:
+
+![Quick options](docs/quick-options.webp)
 
 #### Mapping files in runnersByFolder.json
 
@@ -167,12 +212,12 @@ old formats, where each game was made of several files.
 
 `$gamePath` is replaced by the path of the game. Clicking play with Ruffle:
 
-![Playing with Ruffle](docs/playWithRuffleExample.png)
+![Playing with Ruffle](docs/play-with-ruffle.webp)
 
 turns the command into this one and runs it on your PC:
 
 ```text
-../content/runners/ruffle-nightly-2024_12_05-windows-x86_64/ruffle.exe ../content/games/SWF_FLASH/flashPlayerGameExample.swf
+../content/runners/ruffle-nightly-2024_12_05-windows-x86_64/ruffle.exe ../content/games/SWF_FLASH/Cuphead.swf
 ```
 
 #### Mapping folders in runnersByFolder.json
