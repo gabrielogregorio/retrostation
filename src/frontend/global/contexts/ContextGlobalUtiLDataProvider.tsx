@@ -26,8 +26,13 @@ export const ContextGlobalDataProvider = ({ children }: contextGlobalData) => {
     runnersByFolder: [],
   });
 
+  const [loadError, setLoadError] = useState<Error | null>(null);
+
   useEffect(() => {
-    window.electron.getGlobalData().then((data: GlobalDataType) => setUpdateGlobalData(data));
+    window.electron
+      .getGlobalData()
+      .then((data: GlobalDataType) => setUpdateGlobalData(data))
+      .catch(setLoadError);
 
     const unsubscribe = window.electron.whenGameDataUpdated((updatedData) => {
       setUpdateGlobalData((prev) => ({
@@ -42,6 +47,11 @@ export const ContextGlobalDataProvider = ({ children }: contextGlobalData) => {
   }, []);
 
   const value = useMemo(() => ({ setUpdateGlobalData, globalData }), [globalData]);
+
+  // thrown here so the error screen shows it: a rejected promise alone would leave an empty launcher
+  if (loadError) {
+    throw loadError;
+  }
 
   return <ContextGlobalData value={value}>{children}</ContextGlobalData>;
 };

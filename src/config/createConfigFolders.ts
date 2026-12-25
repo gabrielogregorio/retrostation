@@ -29,8 +29,6 @@ const getResourcePath = (...paths: string[]) => {
   return path.join(basePath, ...paths);
 };
 
-const getLocalPath = () => (app.isPackaged ? '' : '../'); // FIXME: HERE
-
 export function copyIfNotExistsAndDirEmpty(fromPath: string, toRelativePath: string) {
   const toFullPath = path.resolve(getLocalRunNode(), toRelativePath);
 
@@ -59,36 +57,33 @@ export const createConfig = () => {
   console.log('createConfig: MOVING_FILES');
 
   console.log('FROM::', getResourcePath('initialSetup', 'flashPlayer.webp'));
-  console.log(
-    'TO::',
-    path.resolve(getLocalRunNode(), `${getLocalPath()}${PATH_PLATFORM_ASSETS_FOLDER}/flashPlayer.webp`),
-  );
+  console.log('TO::', path.resolve(getLocalRunNode(), `${PATH_PLATFORM_ASSETS_FOLDER}/flashPlayer.webp`));
 
   copyIfNotExistsAndDirEmpty(
     getResourcePath('initialSetup', 'flashPlayer.webp'),
-    `${getLocalPath()}${PATH_PLATFORM_ASSETS_FOLDER}/flashPlayer.webp`,
+    `${PATH_PLATFORM_ASSETS_FOLDER}/flashPlayer.webp`,
   );
   copyIfNotExistsAndDirEmpty(
     getResourcePath('initialSetup', 'flashPlayerGameExample.swf'),
-    `${getLocalPath()}${PATH_CONTENT_GAMES_FOLDER}/SWF_FLASH/flashPlayerGameExample.swf`,
+    `${PATH_CONTENT_GAMES_FOLDER}/SWF_FLASH/flashPlayerGameExample.swf`,
   );
 
   copyIfNotExistsAndDirEmpty(
     getResourcePath('initialSetup', 'msdos.webp'),
-    `${getLocalPath()}${PATH_PLATFORM_ASSETS_FOLDER}/msdos.webp`,
+    `${PATH_PLATFORM_ASSETS_FOLDER}/msdos.webp`,
   );
   copyIfNotExistsAndDirEmpty(
     getResourcePath('initialSetup', 'exampleMsDosGame.exe'),
-    `${getLocalPath()}${PATH_CONTENT_GAMES_FOLDER}/EXE_MSDOS/exampleMsDosGame/anyName.exe`,
+    `${PATH_CONTENT_GAMES_FOLDER}/EXE_MSDOS/exampleMsDosGame/anyName.exe`,
   );
 
   copyIfNotExistsAndDirEmpty(
     getResourcePath('initialSetup', 'flashPlayerGameExample.webp'),
-    `${getLocalPath()}${PATH_GAME_ASSETS_FOLDER}/SWF_FLASH/flashPlayerGameExample.webp`,
+    `${PATH_GAME_ASSETS_FOLDER}/SWF_FLASH/flashPlayerGameExample.webp`,
   );
 
   copyIfNotExistsAndDirEmpty(
     getResourcePath('initialSetup', 'exampleMsDosGame.webp'),
-    `${getLocalPath()}${PATH_GAME_ASSETS_FOLDER}/EXE_MSDOS/exampleMsDosGame.webp`,
+    `${PATH_GAME_ASSETS_FOLDER}/EXE_MSDOS/exampleMsDosGame.webp`,
   );
 };

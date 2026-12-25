@@ -9,13 +9,15 @@ Retrostation is built for the couch, so it is strong on input and weak on screen
   switching platforms.
 - **Mouse and touch:** hovering moves the same focus ring that the keyboard and the gamepad use.
 - **Text input without a keyboard:** a virtual keyboard works with the gamepad.
+
+  ![The keyboard on the screen](keyboard.webp)
+
+- **Reduced motion:** with `prefers-reduced-motion`, the bubbles stay still and the entry animations are skipped.
 - **Lint:** the `airbnb` preset turns on the `jsx-a11y` rules, and `react/button-has-type` fails without a `type`.
 
 ## What does not work yet
 
 - **Screen readers were not tested.** Only part of the controls has an `aria-label`.
-- **No `lang` attribute** in `src/frontend/index.html`, so a screen reader has to guess the language.
-- **`prefers-reduced-motion` is ignored.** Animations always run.
 - **No axe or Lighthouse in CI.** The smoke test only proves that the screen renders.
 - **The UI is in Portuguese only.** There is no i18n yet, and the Linux and Windows builds keep only the `pt-BR` locale
   of Chromium.

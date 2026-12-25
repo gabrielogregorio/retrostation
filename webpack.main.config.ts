@@ -1,6 +1,5 @@
 import type { Configuration } from 'webpack';
 import { rules } from './webpack.rules';
-import { plugins } from './webpack.plugins';
 import { resolve } from './webpack.resolve';
 
 export const mainConfig: Configuration = {
@@ -15,6 +14,5 @@ export const mainConfig: Configuration = {
   },
   // mode: 'production',
   // devtool: false,
-  plugins,
   resolve,
 };

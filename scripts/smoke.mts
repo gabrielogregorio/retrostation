@@ -1,7 +1,8 @@
 // Opens the packaged app, proves the screen rendered and measures what it costs in real use.
 // Needs a build in out/bin and a display. On CI: xvfb-run -a npm run smoke
-import { spawn } from 'node:child_process';
-import { appendFileSync, readFileSync, readdirSync } from 'node:fs';
+// With --dev it opens the development mode instead, which has its own preload bundle, and only checks the screen.
+import { type ChildProcess, spawn } from 'node:child_process';
+import { appendFileSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 
@@ -19,6 +20,7 @@ const MILLISECONDS_PER_SECOND = 1000;
 const STAT_UTIME_INDEX = 11;
 const STAT_STIME_INDEX = 12;
 const STAT_PARENT_INDEX = 1;
+const EXPECTED_TITLE = 'Retrostation';
 // Only these tabs: other buttons open folders in the file manager of the real desktop or start games.
 const PLATFORM_TAB_SELECTOR = '.horizontal-hidden-scrollbar button';
 
@@ -26,7 +28,8 @@ const memoryLimitMb = Number(process.env.SMOKE_MEMORY_LIMIT_MB ?? DEFAULT_MEMORY
 const debugPort = Number(process.env.SMOKE_DEBUG_PORT ?? DEFAULT_DEBUG_PORT);
 const appFolder = path.resolve('out', 'bin');
 const appFile = process.platform === 'win32' ? 'retrostation.exe' : 'retrostation';
-const canMeasure = process.platform === 'linux';
+const isDevelopmentMode = process.argv.includes('--dev');
+const canMeasure = process.platform === 'linux' && !isDevelopmentMode;
 
 type PageSession = {
   evaluate: (expression: string) => Promise<unknown>;
@@ -92,16 +95,18 @@ const measureCpuTicks = (rootProcessId: number): number => {
   return totalTicks;
 };
 
+// The title only exists after the preload ran. A debugger attached before that stops the preload, and the app opens broken.
 const findPageSocketUrl = async (): Promise<string> => {
   const deadline = Date.now() + STARTUP_TIMEOUT_MS;
 
   while (Date.now() < deadline) {
     try {
       const targets = (await (await fetch(`http://127.0.0.1:${debugPort}/json`)).json()) as {
+        title: string;
         type: string;
         webSocketDebuggerUrl: string;
       }[];
-      const page = targets.find((target) => target.type === 'page');
+      const page = targets.find((target) => target.type === 'page' && target.title === EXPECTED_TITLE);
 
       if (page) {
         return page.webSocketDebuggerUrl;
@@ -180,7 +185,12 @@ const waitForPlatformTabs = async (page: PageSession): Promise<void> => {
     await sleep(POLL_INTERVAL_MS);
   }
 
-  throw new Error(`no platform tab reached the screen. Uncaught: ${page.exceptions.join(' | ') || 'none'}`);
+  const address = await page.evaluate('window.location.href');
+  const visibleText = await page.evaluate('document.body.innerText');
+
+  throw new Error(
+    `no platform tab reached the screen. Address: ${address}. Text: "${visibleText}". Uncaught: ${page.exceptions.join(' | ') || 'none'}`,
+  );
 };
 
 const walkPlatformTabs = async (page: PageSession, rootProcessId: number): Promise<number> => {
@@ -221,13 +231,40 @@ const report = (peakMemoryMb: number, idleCpuPercent: number): void => {
   }
 };
 
-const main = async (): Promise<void> => {
-  const app = spawn(
-    path.join(appFolder, appFile),
-    ['--no-sandbox', '--disable-gpu', `--remote-debugging-port=${debugPort}`],
-    // Without a session bus nothing the app does can reach the desktop, even under a virtual display.
-    { cwd: appFolder, env: { ...process.env, DBUS_SESSION_BUS_ADDRESS: 'disabled:' }, stdio: 'ignore' },
+const appArguments = ['--no-sandbox', '--disable-gpu', `--remote-debugging-port=${debugPort}`];
+// Without a session bus nothing the app does can reach the desktop, even under a virtual display.
+const appEnvironment = { ...process.env, DBUS_SESSION_BUS_ADDRESS: 'disabled:' };
+
+const startPackagedApp = () =>
+  spawn(path.join(appFolder, appFile), appArguments, { cwd: appFolder, env: appEnvironment, stdio: 'ignore' });
+
+const startDevelopmentApp = () => {
+  const dataAnchor = path.resolve('out', 'smoke-dev', 'bin');
+  mkdirSync(dataAnchor, { recursive: true });
+
+  return spawn(
+    process.execPath,
+    ['node_modules/@electron-forge/cli/dist/electron-forge.js', 'start', '--', ...appArguments],
+    {
+      // its own group, because Electron is a grandchild and has to end together with Forge
+      detached: true,
+      env: { ...appEnvironment, ELECTRON_DISABLE_SANDBOX: '1', RETROSTATION_DATA_ANCHOR: dataAnchor },
+      stdio: 'ignore',
+    },
   );
+};
+
+const stopApp = (app: ChildProcess): void => {
+  if (isDevelopmentMode && app.pid && process.platform !== 'win32') {
+    process.kill(-app.pid);
+    return;
+  }
+
+  app.kill();
+};
+
+const main = async (): Promise<void> => {
+  const app = isDevelopmentMode ? startDevelopmentApp() : startPackagedApp();
 
   try {
     if (!app.pid) {
@@ -241,7 +278,7 @@ const main = async (): Promise<void> => {
 
     if (canMeasure) {
       report(peakMemoryMb, await measureIdleCpuPercent(app.pid));
-    } else {
+    } else if (!isDevelopmentMode) {
       console.warn('memory and CPU are only measured on Linux, because they come from /proc');
     }
 
@@ -257,7 +294,7 @@ const main = async (): Promise<void> => {
 
     console.log('smoke test passed');
   } finally {
-    app.kill();
+    stopApp(app);
   }
 };
 

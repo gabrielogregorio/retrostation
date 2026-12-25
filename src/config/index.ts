@@ -22,6 +22,7 @@ export const FILE_PATH_USER = `${LOCAL_FILES}config/user.json`;
 
 // ================ CACHE ===============
 export const FILE_PATH_GAMES = `${LOCAL_FILES}cache/games.json`;
+export const FILE_PATH_GAMES_WITHOUT_IMAGE = `${LOCAL_FILES}cache/games-without-image.txt`;
 
 // =============== GENERICS ===============
 // Faixa dinâmica (49152-65535), fora do alcance de servidores de dev.

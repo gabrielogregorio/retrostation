@@ -48,6 +48,8 @@ Run what the change can break: lint for a config tweak, unit for logic, the smok
   also starts the app with `DBUS_SESSION_BUS_ADDRESS=disabled:`. Never widen that selector.
 - **The smoke test waits for the platform tabs, not for a text.** It used to look for the logo, and removing the logo from
   the header broke CI with a working app.
+- **The preload has its own webpack config.** The hot reload client asks for `events`, the Electron sandbox refuses it, the
+  bridge does not load and `npm run dev` opens blank. The packaged app has no such client, so only `smoke:dev` sees it.
 - **Forge 8 changed the main entry** to `.webpack/main/index.cjs`.
 - **No `backdrop-filter` in the interface.** A 6 px blur on the top bar, over the moving bubbles, took the idle CPU of
   the smoke test from 29% to 103% of a core. Use the fake glass of `aero.css`. Look and feel rules are in
