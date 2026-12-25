@@ -7,6 +7,13 @@ Both formats are dead: no current system runs them on its own, and Adobe ended F
 | MS-DOS | [DOSBox-X](https://dosbox-x.com/) | `EXE_MSDOS`               | One folder, with all its files |
 | Flash  | [Ruffle](https://ruffle.rs/)      | `SWF_FLASH`               | One `.swf` file                |
 
+## Where to find games
+
+- **MS-DOS:** [My Abandonware](https://www.myabandonware.com) keeps thousands of games that left the stores. Some of them came back: when its page points to a store, buy the game there.
+- **Flash:** [Flash Games](https://flash-games.io/) runs them in the browser, with a list of the [most played](https://flash-games.io/hot-games), and [Flashpoint](https://flashpointarchive.org/) preserves them for offline use.
+
+Abandoned does not mean without an owner. If a game is still sold or supported, buy it.
+
 ## MS-DOS
 
 ### DOSBox-X on Linux
