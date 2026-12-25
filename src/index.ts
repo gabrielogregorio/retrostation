@@ -1,12 +1,11 @@
 import { app, BrowserWindow, dialog, ipcMain, shell } from 'electron';
-import { exec } from 'child_process';
 import fs from 'fs';
 import { Worker } from 'worker_threads';
 import path from 'path';
 import { createConfig } from '@/config/createConfigFolders';
 import { EVENT_NAMES } from '@/config/eventNames';
 import { dispatchGameDataUpdated } from '@/events/dispatchGameDataUpdated';
-import { GamesType, GlobalDataType } from '@/types/all';
+import { GamesType, GlobalDataType, RunCliCommandType } from '@/types/all';
 import { getOsVersion } from '@/backend/getVBersion';
 import { readUserData, saveUserData } from '@/loaders/user';
 import { readDescriptionsData } from '@/loaders/descriptions';
@@ -16,7 +15,8 @@ import { readPlatformsData } from '@/loaders/platforms';
 import { readRunnersByFoldersData } from '@/loaders/runnerByFolder';
 import { startStaticFilesServer } from '@/backend/server';
 import { DEFAULT_API_PORT, FILE_PATH_GAMES_WITHOUT_IMAGE } from '@/config/index';
-import { getLocalRunNode, getStaticDir, resolveFromLibrary, resolveRunnerCommand } from '@/backend/utils';
+import { startRunner } from '@/backend/runner';
+import { getLocalRunNode, getStaticDir, resolveFromLibrary } from '@/backend/utils';
 
 console.log('STARTING RETROSTATION');
 
@@ -134,33 +134,20 @@ ipcMain.handle('openWithFileSelected', async (_event, relativePathToOpen: string
   await openFromLibrary(path.dirname(relativePathToOpen));
 });
 
-ipcMain.on(EVENT_NAMES.runCliCommands, (event, payload) => {
-  console.log(`CLI: ${payload.command}`);
+ipcMain.on(EVENT_NAMES.runCliCommands, async (event, payload: RunCliCommandType) => {
+  console.log(`CLI: ${payload.command}`, payload.variables);
 
   event.reply(EVENT_NAMES.runnerWasStarted, { path: payload.path });
 
-  const absoluteCommand = resolveRunnerCommand(payload.command);
-  console.log(`CLI: PATH RESOLVED: ${absoluteCommand}`);
+  const { exitCode, output, startError } = await startRunner(payload.command, payload.variables);
 
-  const processCliCommand = exec(
-    absoluteCommand,
-    { cwd: getLocalRunNode() },
-    (error: Error | null, stdout: string, stderr: string) => {
-      if (error) {
-        console.error('❌ ### ERROR ####❌');
-        console.error(error);
-        console.error('❌ ### ERROR ####❌');
-        event.reply(EVENT_NAMES.commandOutputResponse, `Erro: ${stderr}`);
-        return;
-      }
+  if (startError) {
+    showOpenError(payload.command, startError.message);
+  }
 
-      event.reply(EVENT_NAMES.commandOutputResponse, `Saída: ${stdout}`);
-    },
-  );
-
-  processCliCommand.on('close', () => {
-    event.reply(EVENT_NAMES.runnerHasStopped, { path: payload.path });
-  });
+  const hasFailed = Boolean(startError) || exitCode !== 0;
+  event.reply(EVENT_NAMES.commandOutputResponse, `${hasFailed ? 'Erro' : 'Saída'}: ${output}`);
+  event.reply(EVENT_NAMES.runnerHasStopped, { path: payload.path });
 });
 
 /**

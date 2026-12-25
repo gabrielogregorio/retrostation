@@ -67,3 +67,10 @@ export type GlobalDataType = {
   platforms: PlatformsType[];
   runnersByFolder: RunnersByFolderType[];
 };
+
+export type RunCliCommandType = {
+  /** the command of runnersByFolder.json, with its `$name` parts still in place */
+  command: string;
+  variables: Record<string, string>;
+  path: string;
+};

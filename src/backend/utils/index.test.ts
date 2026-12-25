@@ -1,7 +1,7 @@
 /* eslint-disable import/no-extraneous-dependencies */
 import { afterEach, beforeEach, describe, expect, it } from '@jest/globals';
 import path from 'path';
-import { resolveFromLibrary, resolveRunnerCommand } from './index';
+import { resolveFromLibrary, resolveRunnerExecutable } from './index';
 
 const LIBRARY = path.resolve('/library');
 
@@ -18,13 +18,13 @@ describe('library paths', () => {
     expect(resolveFromLibrary('../config/user.json')).toBe(path.join(LIBRARY, 'config', 'user.json'));
   });
 
-  it('gives the full path to a runner of the library and keeps its arguments', () => {
-    const runner = path.join(LIBRARY, 'content', 'runner.AppImage');
-
-    expect(resolveRunnerCommand('../content/runner.AppImage "game.zip"')).toBe(`${runner} "game.zip"`);
+  it('gives the full path to a runner of the library', () => {
+    expect(resolveRunnerExecutable('../content/runner.AppImage')).toBe(
+      path.join(LIBRARY, 'content', 'runner.AppImage'),
+    );
   });
 
   it('does not touch a system command', () => {
-    expect(resolveRunnerCommand('flatpak run com.dosbox_x.DOSBox-X')).toBe('flatpak run com.dosbox_x.DOSBox-X');
+    expect(resolveRunnerExecutable('flatpak')).toBe('flatpak');
   });
 });

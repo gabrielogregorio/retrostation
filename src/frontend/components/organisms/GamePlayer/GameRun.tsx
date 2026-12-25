@@ -24,8 +24,8 @@ export const GameRun = ({ file, runnersByFolderAvailableInThisPlatform, showFile
 
   const isFavorite = userData.favoriteGamePaths.includes(file.gameRelativePathOrFolder);
 
-  const handleRunCommand = (command: string) => {
-    window.electron.runCliCommand({ command, path: file.gameRelativePathOrFolder });
+  const handleRunCommand = (command: string, variables: Record<string, string>) => {
+    window.electron.runCliCommand({ command, variables, path: file.gameRelativePathOrFolder });
   };
 
   const handleAddGamePlayed = () => {
@@ -39,9 +39,9 @@ export const GameRun = ({ file, runnersByFolderAvailableInThisPlatform, showFile
     });
   };
 
-  const handleStartGame = (command: string) => {
+  const handleStartGame = (command: string, variables: Record<string, string>) => {
     playSound('run');
-    handleRunCommand(command);
+    handleRunCommand(command, variables);
     handleAddGamePlayed();
   };
 
@@ -85,15 +85,14 @@ export const GameRun = ({ file, runnersByFolderAvailableInThisPlatform, showFile
                     if (file.type === 'file') {
                       const parts = file.gameRelativePathOrFolder.split('/');
                       const filename = parts[parts.length - 1];
-                      handleStartGame(
-                        runner.command
-                          .replace('$gamePath', `${PATH_CONTENT_GAMES_FOLDER}${file.gameRelativePath}`)
-                          .replace('$fileName', filename),
-                      );
+                      handleStartGame(runner.command, {
+                        gamePath: `${PATH_CONTENT_GAMES_FOLDER}${file.gameRelativePath}`,
+                        fileName: filename,
+                      });
                     } else {
-                      handleStartGame(
-                        runner.command.replace('$gameFolder', `${PATH_CONTENT_GAMES_FOLDER}${file.gameRelativeFolder}`),
-                      );
+                      handleStartGame(runner.command, {
+                        gameFolder: `${PATH_CONTENT_GAMES_FOLDER}${file.gameRelativeFolder}`,
+                      });
                     }
                   }}
                   // the big green gel button, the "Play" of the era

@@ -249,6 +249,14 @@ The same rules apply, with one important change:
 ../content/runners/mingw-dosbox/dosbox-x.exe ../content/games/EXE_MSDOS/mygame/
 ```
 
+#### MS-DOS and Flash
+
+Ready entries for DOSBox-X and Ruffle are in [docs/msdos-and-flash.md](docs/msdos-and-flash.md). If DOSBox-X came from Flatpak and the library is on a USB stick or another disk, it opens but does not find the game until you give it access to that place.
+
+#### What the command can use
+
+No shell reads the command: quotes keep spaces together, but `&&`, `|`, `*` and environment variables do not work. On Windows, a `.bat` runner has to start with `cmd.exe /c`.
+
 ### cache
 
 The result of the scan that runs when you press the refresh button, with the location, descriptions and images of the
@@ -286,7 +294,7 @@ Where `runners` and `games` live:
 - `content/runners/mingw-dosbox/dosbox-x.exe`
 - `content/runners/ruffle-nightly-2024_12_05-windows-x86_64/ruffle.exe`
 - `content/games/SWF_FLASH/pinguinsWars.swf`
-- `content/games/DOS_MSDOS/GAME_NAME/unknowNameExample.exe`
+- `content/games/EXE_MSDOS/GAME_NAME/unknowNameExample.exe`
 
 ### retrostation.bat and retrostation.sh
 

@@ -25,6 +25,8 @@ What changed for whoever uses the app, and why.
 - Favorites and play time were lost when the app ran from a folder other than the library. They are now saved in it.
 - The buttons that open folders and files, and the games themselves, depended on the folder the app was started from.
   A path that cannot be opened now shows a message.
+- Games with `$` in the name did not open, because a shell read the name. No shell is used anymore, so the name of a file
+  can never run a command, and a runner that does not start shows a message.
 - A runner that is a system command, such as `flatpak`, was looked for inside the library.
 - A damaged data file no longer stops the app: it is kept with the `.broken` ending, and saving is safe against an
   unplugged USB stick.
@@ -34,6 +36,7 @@ What changed for whoever uses the app, and why.
 
 ### Added
 
+- Tips for MS-DOS and Flash in `docs/msdos-and-flash.md`, with ready entries and the Flatpak permission of DOSBox-X.
 - A demo GIF and new screenshots of every screen in the README, with the table of buttons for each controller.
 - CI, CodeQL, Dependabot, release automation with Linux and Windows builds, and a smoke test that opens the packaged
   app and limits its memory.

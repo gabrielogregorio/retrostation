@@ -14,5 +14,5 @@ export const getStaticDir = () => process.env.RETROSTATION_STATIC_DIR || path.jo
 export const resolveFromLibrary = (relativePath: string) => path.resolve(getLocalRunNode(), relativePath);
 
 /** A runner inside the library gets its full path. A system command, such as flatpak, stays as it is. */
-export const resolveRunnerCommand = (command: string) =>
-  command.trim().startsWith('.') ? resolveFromLibrary(command.trim()) : command;
+export const resolveRunnerExecutable = (executable: string) =>
+  executable.startsWith('.') ? resolveFromLibrary(executable) : executable;

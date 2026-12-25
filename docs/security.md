@@ -23,11 +23,11 @@ vulnerability". Include the version, the steps and the impact.
 
 Trust in this app rests on the content being local. Do not load game folders or configuration you do not trust.
 
-| Point                                | Why it matters                                                                      |
-| ------------------------------------ | ----------------------------------------------------------------------------------- |
-| Commands run through a shell         | `runnersByFolder.json` is executed as a command line, so that file can run anything |
-| `webSecurity: false` and CSP removed | Needed to load local assets today, but the renderer has no second barrier           |
-| `--no-sandbox` in the Linux launcher | exFAT cannot hold the setuid `chrome-sandbox`, so Chromium runs without its sandbox |
+| Point                                | Why it matters                                                                                                                                  |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| The runners file chooses programs    | `runnersByFolder.json` says which programs run, so that file can run anything. No shell is involved, and the name of a game is only an argument |
+| `webSecurity: false` and CSP removed | Needed to load local assets today, but the renderer has no second barrier                                                                       |
+| `--no-sandbox` in the Linux launcher | exFAT cannot hold the setuid `chrome-sandbox`, so Chromium runs without its sandbox                                                             |
 
 ## Accepted risks
 

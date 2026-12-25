@@ -2,7 +2,7 @@
 
 import { contextBridge, ipcRenderer } from 'electron';
 import { UserType } from './frontend/types/user';
-import { GamesType } from './frontend/types/all';
+import { GamesType, RunCliCommandType } from './frontend/types/all';
 import { EVENT_NAMES } from '@/config/eventNames';
 
 const apiPortArgument = process.argv.find((argument) => argument.startsWith('--api-port='));
@@ -11,7 +11,7 @@ const ApiBridge = {
   /** porta real do servidor de assets, decidida no processo principal */
   apiPort: Number(apiPortArgument?.replace('--api-port=', '')) || undefined,
 
-  runCliCommand: (props: { command: string; path: string }) => ipcRenderer.send(EVENT_NAMES.runCliCommands, props),
+  runCliCommand: (props: RunCliCommandType) => ipcRenderer.send(EVENT_NAMES.runCliCommands, props),
   whenRunCliCommandRespond: (callback: (output: string) => void) => {
     const listener = (_event, output) => callback(output);
 

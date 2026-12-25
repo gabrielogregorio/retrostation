@@ -18,6 +18,6 @@ module.exports = {
 
   // The floor only goes up. It sits at today's value, and the goal is 100%.
   coverageThreshold: {
-    global: { branches: 3.7, functions: 3.7, lines: 7.4, statements: 7.6 },
+    global: { branches: 6.6, functions: 7.4, lines: 9.7, statements: 10.3 },
   },
 };
