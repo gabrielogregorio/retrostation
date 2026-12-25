@@ -3,6 +3,9 @@ import express from 'express';
 import { PATH_ASSETS_FOLDER } from '@/config/index';
 import { getLocalRunNode, getStaticDir } from '@/backend/utils';
 
+// Loopback only: the rest of the network has no reason to read the assets.
+const LOOPBACK_ADDRESS = '127.0.0.1';
+
 type Props = {
   port: number;
   /** recebe a porta em que o servidor realmente subiu */
@@ -21,11 +24,11 @@ export const startStaticFilesServer = ({ port, serverIsStarted }: Props) => {
   server.use('/static', express.static(staticPath));
 
   const listenOn = (desiredPort: number) => {
-    const listener = server.listen(desiredPort, () => {
+    const listener = server.listen(desiredPort, LOOPBACK_ADDRESS, () => {
       const address = listener.address();
       const actualPort = typeof address === 'object' && address ? address.port : desiredPort;
 
-      console.log(`SERVER: Running in http://localhost:${actualPort}`);
+      console.log(`SERVER: Running in http://${LOOPBACK_ADDRESS}:${actualPort}`);
       serverIsStarted(actualPort);
     });
 

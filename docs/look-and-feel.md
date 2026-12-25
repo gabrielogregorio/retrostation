@@ -48,19 +48,19 @@ orbs, bubbles and interface sounds. This page holds the rules, so a change does 
 The sounds come from Kenney's Interface Sounds pack, which is CC0 (`src/frontend/static/sounds/LICENSE-kenney.txt`).
 Windows sounds cannot ship, they belong to Microsoft.
 
-| Moment                                 | Sound                                     |
-| -------------------------------------- | ----------------------------------------- |
-| App opens                              | `home-open.wav`                           |
-| Focus moves                            | `hover.wav`, quiet and throttled to 60 ms |
-| Click                                  | `click.wav`                               |
-| Platform tab                           | `tab.wav`                                 |
-| Window opens and closes                | `modal-open.wav`, `modal-close.wav`       |
-| Favorite on and off                    | `selection.wav`, `pop.wav`                |
-| Favorites or time played screen        | `toggle.wav`                              |
-| Game starts                            | `run.wav`                                 |
-| Library refreshed                      | `accept.wav`                              |
-| Refresh failed                         | `error.wav`                               |
-| Typing in the search                   | `search-typing.wav`                       |
+| Moment                          | Sound                                     |
+| ------------------------------- | ----------------------------------------- |
+| App opens                       | `home-open.wav`                           |
+| Focus moves                     | `hover.wav`, quiet and throttled to 60 ms |
+| Click                           | `click.wav`                               |
+| Platform tab                    | `tab.wav`                                 |
+| Window opens and closes         | `modal-open.wav`, `modal-close.wav`       |
+| Favorite on and off             | `selection.wav`, `pop.wav`                |
+| Favorites or time played screen | `toggle.wav`                              |
+| Game starts                     | `run.wav`                                 |
+| Library refreshed               | `accept.wav`                              |
+| Refresh failed                  | `error.wav`                               |
+| Typing in the search            | `search-typing.wav`                       |
 
 The orb with the speaker mutes everything, and the choice is kept in `localStorage`. Electron runs with
 `autoplayPolicy: 'no-user-gesture-required'`, so the opening sound plays before the first click.

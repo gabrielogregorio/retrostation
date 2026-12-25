@@ -5,6 +5,7 @@ module.exports = {
   testPathIgnorePatterns: ['<rootDir>/node_modules/', '<rootDir>/dist/', '<rootDir>/out/', '<rootDir>/.webpack/'],
 
   moduleNameMapper: {
+    '^@/(backend|config)/(.*)$': '<rootDir>/src/$1/$2',
     '\\.(jpg|ico|jpeg|png|gif|eot|otf|webp|svg|ttf|woff|woff2|mp4|webm|wav|mp3|m4a|aac|oga)$':
       '<rootDir>/__mocks__/fileMock.js',
   },
@@ -14,6 +15,6 @@ module.exports = {
 
   // The floor only goes up. It sits at today's value, and the goal is 100%.
   coverageThreshold: {
-    global: { branches: 2.4, functions: 2.1, lines: 3.7, statements: 4 },
+    global: { branches: 3.5, functions: 3.3, lines: 6.1, statements: 6.4 },
   },
 };

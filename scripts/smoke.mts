@@ -19,7 +19,6 @@ const MILLISECONDS_PER_SECOND = 1000;
 const STAT_UTIME_INDEX = 11;
 const STAT_STIME_INDEX = 12;
 const STAT_PARENT_INDEX = 1;
-const EXPECTED_TITLE = 'Retrostation';
 // Only these tabs: other buttons open folders in the file manager of the real desktop or start games.
 const PLATFORM_TAB_SELECTOR = '.horizontal-hidden-scrollbar button';
 
@@ -164,13 +163,13 @@ const openPageSession = async (socketUrl: string): Promise<PageSession> => {
   };
 };
 
-const waitForTitle = async (page: PageSession): Promise<void> => {
+// The tabs prove that React rendered and that the main process answered. A text on the screen may leave in a redesign.
+const waitForPlatformTabs = async (page: PageSession): Promise<void> => {
+  const countTabs = `document.querySelectorAll(${JSON.stringify(PLATFORM_TAB_SELECTOR)}).length`;
   const deadline = Date.now() + STARTUP_TIMEOUT_MS;
 
   while (Date.now() < deadline) {
-    const text = String(await page.evaluate('document.body.innerText'));
-
-    if (text.includes(EXPECTED_TITLE)) {
+    if (Number(await page.evaluate(countTabs)) > 0) {
       return;
     }
 
@@ -181,17 +180,12 @@ const waitForTitle = async (page: PageSession): Promise<void> => {
     await sleep(POLL_INTERVAL_MS);
   }
 
-  throw new Error(`"${EXPECTED_TITLE}" never reached the screen. Uncaught: ${page.exceptions.join(' | ') || 'none'}`);
+  throw new Error(`no platform tab reached the screen. Uncaught: ${page.exceptions.join(' | ') || 'none'}`);
 };
 
 const walkPlatformTabs = async (page: PageSession, rootProcessId: number): Promise<number> => {
-  const countTabs = `document.querySelectorAll(${JSON.stringify(PLATFORM_TAB_SELECTOR)}).length`;
   const selectTabs = `document.querySelectorAll(${JSON.stringify(PLATFORM_TAB_SELECTOR)}).forEach((tab) => tab.click())`;
   let peakMemoryMb = 0;
-
-  if (Number(await page.evaluate(countTabs)) === 0) {
-    throw new Error('the launcher shows no platform tab');
-  }
 
   for (let round = 0; round < USAGE_ROUNDS; round += 1) {
     await page.evaluate(selectTabs);
@@ -242,7 +236,7 @@ const main = async (): Promise<void> => {
 
     const page = await openPageSession(await findPageSocketUrl());
 
-    await waitForTitle(page);
+    await waitForPlatformTabs(page);
     const peakMemoryMb = await walkPlatformTabs(page, app.pid);
 
     if (canMeasure) {

@@ -82,7 +82,7 @@ run next to the first one.
 
 - **Unit:** Jest. Coverage is low, because the project grew on manual tests, so the floor in `jest.config.js` sits at
   the current value. It only goes up, and the goal is 100%.
-- **Smoke:** `scripts/smoke.mts` opens the packaged app, fails if the launcher does not reach the screen or the page
+- **Smoke:** `scripts/smoke.mts` opens the packaged app, fails if the platform tabs do not reach the screen or the page
   throws an uncaught error, walks the platform tabs and fails above 500 MB of memory (PSS of the whole app). Idle CPU
   is reported only. It clicks nothing but the platform tabs, because the other buttons open the file manager or start
   games.

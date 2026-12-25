@@ -15,6 +15,9 @@ run_step() {
 run_step "Types" npm run --silent typecheck
 run_step "ESLint" npm run --silent lint
 run_step "Prettier" npm run --silent format:check
+run_step "Prettier in the workflows" node node_modules/prettier/bin/prettier.cjs --check ".github/**/*.yml"
+run_step "Audit of what ships with the app" npm audit --omit=dev
+run_step "Audit of the build tools" npm audit --audit-level=high
 run_step "Unit tests with the coverage floor" npm run --silent unit:coverage
 
 if [[ "${RUN_E2E:-0}" == "1" ]]; then
