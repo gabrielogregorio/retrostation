@@ -11,7 +11,7 @@ A console-style launcher that organizes your retro games and emulators, for Wind
 ![Node](https://img.shields.io/badge/Node-24-339933?logo=node.js&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-![Retrostation in use: platforms, game page, search and time played](./docs/demo.gif)
+![Retrostation in use, in a simulated environment: platforms, game page, search and time played](./docs/demo.gif)
 
 </div>
 
@@ -24,7 +24,9 @@ keyboard or gamepad.
 > them, for legal reasons. You add the games and images and do the setup described below. The project exists for
 > backup, historical preservation and nostalgia.
 
-> The library in these images is a joke made for the demo: most of those games never came out for those consoles, and only the interface is real. No game or cover ships with the app. Names and covers belong to their owners.
+> **About the images:** the GIF and the screenshots were made in a simulated environment. The game files are empty and the emulator is a fake script that only waits. The pictures on the covers come from real MS-DOS and Flash games, and belong to their owners. None of them ships with the app.
+
+> **About piracy:** I do not support the piracy of games that can still be obtained legally or that their developers still support. Whenever possible, choose to buy your games. I do: mine come from the store of my own PS5 and from Steam. Retrostation is for the games that were left behind, such as the MS-DOS and Flash ones, and for the ones you already own.
 
 The setup can be automated with external scripts, but that is outside the scope of this repository.
 
@@ -36,7 +38,7 @@ Every platform is a tab, and "Todos" shows the whole library:
 
 One platform at a time:
 
-![A single platform](docs/platform-ps5.webp)
+![A single platform](docs/platform-msdos.webp)
 
 Open a game to see its description and the runners that play it:
 
@@ -217,7 +219,7 @@ old formats, where each game was made of several files.
 turns the command into this one and runs it on your PC:
 
 ```text
-../content/runners/ruffle-nightly-2024_12_05-windows-x86_64/ruffle.exe ../content/games/SWF_FLASH/Cuphead.swf
+../content/runners/ruffle-nightly-2024_12_05-windows-x86_64/ruffle.exe "../content/games/SWF_FLASH/Fireboy and Watergirl.swf"
 ```
 
 #### Mapping folders in runnersByFolder.json
@@ -304,7 +306,8 @@ The files that start the app. The Linux one passes `--no-sandbox`: see [docs/sec
 
 - [The importance of emulation in the world of games (pt-BR)](https://www.youtube.com/watch?v=XUDbvaZBX9w)
 - [Flash games](https://archive.org/details/450jogos-bestgames)
-- [Abandonware](https://www.myabandonware.com)
+- [My Abandonware](https://www.myabandonware.com), old games that are no longer sold, MS-DOS above all
+- [Flash Games](https://flash-games.io/), Flash games to play in the browser, with a list of the [most played](https://flash-games.io/hot-games)
 - [RetroArch cores](https://buildbot.libretro.com/nightly/windows/x86_64/latest/)
 - [Flash archive](https://flashpointarchive.org/)
 - [More Flash games](https://archive.org/details/softwarelibrary_flash_games)
@@ -330,7 +333,7 @@ even if abandoned.
 
 This project makes it easier to manage old games, such as those from Flash and MS-DOS CDs, and only shows how to set
 them up, without any game, ROM, emulator or copyrighted material. The images in the examples are for demonstration
-only, in low quality. All use is the responsibility of the end user.
+only, in low quality, taken in a simulated environment with empty game files. All use is the responsibility of the end user.
 
 ## License
 
