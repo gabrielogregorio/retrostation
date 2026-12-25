@@ -1,5 +1,6 @@
-import { app, BrowserWindow, ipcMain, shell } from 'electron';
+import { app, BrowserWindow, dialog, ipcMain, shell } from 'electron';
 import { exec } from 'child_process';
+import fs from 'fs';
 import { Worker } from 'worker_threads';
 import path from 'path';
 import { createConfig } from '@/config/createConfigFolders';
@@ -10,11 +11,12 @@ import { getOsVersion } from '@/backend/getVBersion';
 import { readUserData, saveUserData } from '@/loaders/user';
 import { readDescriptionsData } from '@/loaders/descriptions';
 import { readGamesData } from '@/loaders/games';
+import { saveGamesWithoutImage } from '@/loaders/gamesWithoutImage';
 import { readPlatformsData } from '@/loaders/platforms';
 import { readRunnersByFoldersData } from '@/loaders/runnerByFolder';
 import { startStaticFilesServer } from '@/backend/server';
-import { DEFAULT_API_PORT } from '@/config/index';
-import { getLocalRunNode } from '@/backend/utils';
+import { DEFAULT_API_PORT, FILE_PATH_GAMES_WITHOUT_IMAGE } from '@/config/index';
+import { getLocalRunNode, getStaticDir, resolveFromLibrary, resolveRunnerCommand } from '@/backend/utils';
 
 console.log('STARTING RETROSTATION');
 
@@ -88,12 +90,48 @@ const createWindow = (): void => {
 // # ================== CUSTOM EVENTS =============== #
 // #####################################################
 
-ipcMain.handle('openFolder', async (_event, relativePathToOpen) => {
-  await shell.openPath(path.resolve('./', relativePathToOpen));
+const showOpenError = (pathToOpen: string, reason: string) => {
+  console.error(`OPEN: ${pathToOpen}: ${reason}`);
+  dialog.showMessageBox({
+    type: 'error',
+    title: 'Retrostation',
+    message: 'Não foi possível abrir',
+    detail: `${pathToOpen}\n\n${reason}`,
+  });
+};
+
+const openFromLibrary = async (relativePath: string) => {
+  const pathToOpen = resolveFromLibrary(relativePath);
+
+  if (!fs.existsSync(pathToOpen)) {
+    showOpenError(pathToOpen, 'O arquivo ou a pasta não existe.');
+    return;
+  }
+
+  const reason = await shell.openPath(pathToOpen);
+
+  if (reason) {
+    showOpenError(pathToOpen, reason);
+  }
+};
+
+ipcMain.handle('openFolder', (_event, relativePathToOpen: string) => openFromLibrary(relativePathToOpen));
+
+ipcMain.handle('openGamesWithoutImage', () => {
+  saveGamesWithoutImage(readGamesData());
+
+  return openFromLibrary(FILE_PATH_GAMES_WITHOUT_IMAGE);
 });
 
-ipcMain.handle('openWithFileSelected', async (_event, relativePathToOpen) => {
-  await shell.showItemInFolder(path.resolve('./', relativePathToOpen));
+ipcMain.handle('openWithFileSelected', async (_event, relativePathToOpen: string) => {
+  const pathToOpen = resolveFromLibrary(relativePathToOpen);
+
+  if (fs.existsSync(pathToOpen)) {
+    shell.showItemInFolder(pathToOpen);
+    return;
+  }
+
+  await openFromLibrary(path.dirname(relativePathToOpen));
 });
 
 ipcMain.on(EVENT_NAMES.runCliCommands, (event, payload) => {
@@ -101,20 +139,24 @@ ipcMain.on(EVENT_NAMES.runCliCommands, (event, payload) => {
 
   event.reply(EVENT_NAMES.runnerWasStarted, { path: payload.path });
 
-  const absoluteCommand = path.resolve(getLocalRunNode(), payload.command);
+  const absoluteCommand = resolveRunnerCommand(payload.command);
   console.log(`CLI: PATH RESOLVED: ${absoluteCommand}`);
 
-  const processCliCommand = exec(absoluteCommand, (error: Error | null, stdout: string, stderr: string) => {
-    if (error) {
-      console.error('❌ ### ERROR ####❌');
-      console.error(error);
-      console.error('❌ ### ERROR ####❌');
-      event.reply(EVENT_NAMES.commandOutputResponse, `Erro: ${stderr}`);
-      return;
-    }
+  const processCliCommand = exec(
+    absoluteCommand,
+    { cwd: getLocalRunNode() },
+    (error: Error | null, stdout: string, stderr: string) => {
+      if (error) {
+        console.error('❌ ### ERROR ####❌');
+        console.error(error);
+        console.error('❌ ### ERROR ####❌');
+        event.reply(EVENT_NAMES.commandOutputResponse, `Erro: ${stderr}`);
+        return;
+      }
 
-    event.reply(EVENT_NAMES.commandOutputResponse, `Saída: ${stdout}`);
-  });
+      event.reply(EVENT_NAMES.commandOutputResponse, `Saída: ${stdout}`);
+    },
+  );
 
   processCliCommand.on('close', () => {
     event.reply(EVENT_NAMES.runnerHasStopped, { path: payload.path });
@@ -128,7 +170,10 @@ ipcMain.on(EVENT_NAMES.runCliCommands, (event, payload) => {
 ipcMain.on(EVENT_NAMES.runScrapper, (event) => {
   console.log('SCRAPPER: START');
 
-  const pathWorkerScrapper = path.resolve(getLocalRunNode(), './static/workers/backend/scrapper.js');
+  const pathWorkerScrapper = path.join(
+    app.isPackaged ? path.join(getLocalRunNode(), 'static') : getStaticDir(),
+    'workers/backend/scrapper.js',
+  );
 
   console.log('SCRAPPER: PATH WORKER', pathWorkerScrapper);
   const wc = event.sender;

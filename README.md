@@ -72,6 +72,7 @@ symlinks.
 | `npm run unit`             | Unit tests                                                   |
 | `npm run unit:coverage`    | Unit tests with the coverage floor                           |
 | `npm run smoke`            | Opens the build from `out/` and checks the screen and memory |
+| `npm run smoke:dev`        | Opens the development mode and checks the screen             |
 | `./run-tests.sh`           | Everything above that CI runs, except the smoke test         |
 | `RUN_E2E=1 ./run-tests.sh` | The same, plus the package and the smoke test                |
 
@@ -215,6 +216,23 @@ Common name patterns are grouped under one image and description, and each one c
 - `pinguinwars.swf`
 - `pinguinwars (br).swf`
 - `pinguinwars [v2].swf`
+
+#### Games without image
+
+In the menu, open "Configurações" and press "Abrir lista de games sem imagem". The app writes `cache/games-without-image.txt` and opens it. The list has one block per folder of games, with how many are missing:
+
+```text
+Games sem imagem: 3
+
+[SFC_SUPER_NINTENDO] 1
+Aero the Acro-Bat
+
+[SWF_FLASH] 2
+Another Game
+Pinguin Wars
+```
+
+To fix one, put the image in `assets/games/<folder>/` with the name of the game, such as `assets/games/SWF_FLASH/Pinguin Wars.webp`, and press the refresh button. The file is written again each time you press the button, so do not edit it.
 
 ### content
 

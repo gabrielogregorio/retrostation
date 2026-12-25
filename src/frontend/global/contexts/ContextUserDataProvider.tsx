@@ -18,8 +18,13 @@ type contextRunnerIsUserData = {
 export const ContextUserDataProvider = ({ children }: contextRunnerIsUserData) => {
   const [userData, setUserData] = useState<UserType | null>(null);
 
+  const [loadError, setLoadError] = useState<Error | null>(null);
+
   useEffect(() => {
-    window.electron.getUserData().then((data: UserType) => setUserData(data));
+    window.electron
+      .getUserData()
+      .then((data: UserType) => setUserData(data))
+      .catch(setLoadError);
 
     const unsubscribe = window.electron.whenUserDataUpdate((updatedData) => {
       setUserData(updatedData);
@@ -29,6 +34,11 @@ export const ContextUserDataProvider = ({ children }: contextRunnerIsUserData) =
   }, []);
 
   const value = useMemo(() => ({ setUserData, userData }), [userData]);
+
+  if (loadError) {
+    throw loadError;
+  }
+
   return <ContextUserData value={value}>{children}</ContextUserData>;
 };
 

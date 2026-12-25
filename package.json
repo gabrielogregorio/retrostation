@@ -19,6 +19,7 @@
     "unit": "node node_modules/jest/bin/jest.js",
     "unit:coverage": "node node_modules/jest/bin/jest.js --coverage",
     "smoke": "node scripts/smoke.mts",
+    "smoke:dev": "npm run build:workers && node scripts/smoke.mts --dev",
     "package": "node node_modules/@electron-forge/cli/dist/electron-forge.js package",
     "publish": "node node_modules/@electron-forge/cli/dist/electron-forge.js publish"
   },

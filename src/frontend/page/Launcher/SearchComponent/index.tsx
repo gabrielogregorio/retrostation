@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ButtonWithSound } from '@/components/organisms/ButtonSound';
 import { useFiltersContext } from '@/global/contexts/ContextFiltersProvider';
 import { useGlobalDataContext } from '@/global/contexts/ContextGlobalUtiLDataProvider';
@@ -152,11 +152,6 @@ export const SearchComponent = ({ gamesByPlatform }: { gamesByPlatform: GamesTyp
     setMenuIsOpened(false);
     open();
   }, []);
-  const gamesWithoutImages = useMemo(
-    () => gamesFiltered.filter((game) => !game.image).map((game) => game.name),
-    [gamesFiltered],
-  );
-
   const toggleScreen = useCallback(
     (screen: 'favorites' | 'time-game') => {
       playSound('toggle');
@@ -311,6 +306,10 @@ export const SearchComponent = ({ gamesByPlatform }: { gamesByPlatform: GamesTyp
               <Icon.Json /> Abrir cache de games, games.json
             </ButtonWithSound>
 
+            <ButtonWithSound onClick={() => window.electron.openGamesWithoutImage()} className={QUICK_OPTION_CLASS}>
+              <Icon.Json /> Abrir lista de games sem imagem
+            </ButtonWithSound>
+
             {SEPARATOR}
 
             <ButtonWithSound
@@ -324,19 +323,6 @@ export const SearchComponent = ({ gamesByPlatform }: { gamesByPlatform: GamesTyp
               className={QUICK_OPTION_CLASS}>
               <Icon.Emulator /> Abrir pasta de emuladores
             </ButtonWithSound>
-
-            <div className="mt-6 flex flex-col">
-              <div className="text-size1 text-[color:var(--aero-ink-soft)]">
-                Games sem imagem nesse filtro: {gamesWithoutImages.length}
-              </div>
-
-              <textarea
-                rows={8}
-                readOnly
-                className="aero-scrollbar mt-2 rounded-lg border border-[#7fb2e0] bg-white p-3 text-[color:var(--aero-ink)] shadow-[inset_0_2px_4px_rgba(0,50,110,0.15)]"
-                value={gamesWithoutImages.join('\n')}
-              />
-            </div>
           </Modal.DialogPanel>
         </Modal.Content>
       </Modal.Root>

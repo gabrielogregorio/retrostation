@@ -79,6 +79,7 @@ const ApiBridge = {
   },
 
   openFolder: (relativePathToOpen: string) => ipcRenderer.invoke('openFolder', relativePathToOpen),
+  openGamesWithoutImage: () => ipcRenderer.invoke('openGamesWithoutImage'),
   openWithFileSelected: (relativePathToOpen: string) => ipcRenderer.invoke('openWithFileSelected', relativePathToOpen),
 };
 

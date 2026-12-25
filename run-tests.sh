@@ -25,8 +25,10 @@ if [[ "${RUN_E2E:-0}" == "1" ]]; then
   run_step "Package" npm run --silent package
   if [[ -n "${DISPLAY:-}" ]]; then
     run_step "Smoke test" npm run --silent smoke
+    run_step "Smoke test of the development mode" npm run --silent smoke:dev
   else
     run_step "Smoke test" xvfb-run -a npm run --silent smoke
+    run_step "Smoke test of the development mode" xvfb-run -a npm run --silent smoke:dev
   fi
 fi
 
