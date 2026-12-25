@@ -72,6 +72,15 @@ const createWindow = (): void => {
     callback({ responseHeaders: details.responseHeaders });
   });
 
+  // The interface is a single local page: it opens no window, goes to no other address and asks for no permission.
+  mainWindow.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+  mainWindow.webContents.on('will-navigate', (event, url) => {
+    if (url !== mainWindow.webContents.getURL()) {
+      event.preventDefault();
+    }
+  });
+  mainWindow.webContents.session.setPermissionRequestHandler((_webContents, _permission, callback) => callback(false));
+
   mainWindow.loadURL(MAIN_WINDOW_WEBPACK_ENTRY);
 };
 
